@@ -209,7 +209,7 @@ export default function Navbar() {
               </div>
             </Link>
 
-            {/* Desktop Navigation Links */}
+            {/* Desktop Navigation Links (Tanpa E-Library) */}
             <div className="hidden md:flex items-center space-x-1 lg:space-x-1.5">
               <Link
                 href="/"
@@ -241,16 +241,6 @@ export default function Navbar() {
               >
                 Jadwal Seminggu
               </button>
-              <Link
-                href="/library"
-                className={`px-3.5 py-1.5 rounded-full text-xs lg:text-[13px] transition-all ${
-                  pathname.startsWith('/library')
-                    ? 'bg-[#1D70B8] text-white font-bold shadow-xs'
-                    : 'font-medium text-slate-600 hover:text-[#1D70B8] hover:bg-[#EBF5FF]/70'
-                }`}
-              >
-                E-Library
-              </Link>
               <Link
                 href="/#pengumuman"
                 className="px-3.5 py-1.5 rounded-full text-xs lg:text-[13px] font-medium text-slate-600 hover:text-[#1D70B8] hover:bg-[#EBF5FF]/70 transition-all"
@@ -361,7 +351,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Floating Bottom Navigation Bar for Mobile */}
+        {/* Floating Bottom Navigation Bar for Mobile (Tanpa E-Library) */}
         {mounted && !pathname?.startsWith('/login') && createPortal(
           <nav
             aria-label="Navigasi Cepat Mobile"
@@ -395,15 +385,11 @@ export default function Navbar() {
               </button>
 
               <Link
-                href="/library"
-                className={`min-h-[46px] rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-all ${
-                  pathname.startsWith('/library')
-                    ? 'bg-white text-[#1D70B8] shadow-xs'
-                    : 'text-slate-200 hover:text-white hover:bg-white/10'
-                }`}
+                href="/#pengumuman"
+                className="min-h-[46px] rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-all text-slate-200 hover:text-white hover:bg-white/10"
               >
-                <BookOpen className="w-4 h-4" />
-                <span>E-Library</span>
+                <Bell className="w-4 h-4" />
+                <span>Info Kelas</span>
               </Link>
 
               <Link
