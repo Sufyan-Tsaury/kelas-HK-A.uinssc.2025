@@ -106,7 +106,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${jakarta.className} min-h-screen w-full overflow-x-hidden flex flex-col bg-white text-stone-900 antialiased selection:bg-[#9d5f2f]/20 selection:text-[#753e1f] font-sans`}>
+      <body
+        className={`${jakarta.className} min-h-screen w-full overflow-x-hidden flex flex-col bg-[#F4F7FA] text-[#0F2942] antialiased selection:bg-[#1D70B8]/15 selection:text-[#0B3B66] font-sans`}
+      >
         <Navbar />
         <main className="flex-1 w-full flex flex-col">{children}</main>
         <Footer />
