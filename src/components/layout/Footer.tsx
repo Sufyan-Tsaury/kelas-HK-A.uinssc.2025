@@ -15,9 +15,8 @@ import {
 } from 'lucide-react';
 
 // Konfigurasi Nomor Helpdesk:
-// Untuk mengganti nomor helpdesk di masa depan, ubah nilai pada dua variabel di bawah ini:
-export const HELPDESK_PHONE_DISPLAY = '+62 831-8389-4058'; // Tampilan teks nomor telepon
-export const HELPDESK_PHONE_WA = '6283183894058';         // Format WhatsApp (angka saja tanpa simbol +, spasi, atau strip)
+export const HELPDESK_PHONE_DISPLAY = '+62 831-8389-4058';
+export const HELPDESK_PHONE_WA = '6283183894058';
 
 export default function Footer() {
   const pathname = usePathname();
@@ -37,16 +36,12 @@ export default function Footer() {
   }
 
   return (
-    <footer className="w-full bg-[#241800] text-[#E6DAC1] border-t border-[#4A3200] no-print mt-auto relative overflow-hidden pb-20 md:pb-0">
-      {/* Subtle ambient glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-32 bg-radial from-[#785406]/25 via-transparent to-transparent pointer-events-none blur-2xl" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
-        {/* Top Section: Brand & Quick Action Badges */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-10 border-b border-white/[0.08]">
-          {/* Identity */}
+    <footer className="w-full bg-white text-[#0F2942] border-t border-slate-200 no-print mt-auto relative pb-20 md:pb-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Top Section: Brand & Helpdesk Pill ala SSCASN */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-200/80">
           <div className="flex items-center space-x-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-[#4A3200] border border-[#C8962E]/45 p-1 shadow-lg flex-shrink-0 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-[#0B3B66] border border-[#1D70B8]/30 p-1.5 shadow-xs flex-shrink-0 flex items-center justify-center">
               <img
                 src="/logo.png"
                 alt="Logo HK A 2025"
@@ -55,74 +50,76 @@ export default function Footer() {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h3 className="text-base font-bold text-white tracking-tight">
+                <h3 className="text-base font-extrabold text-[#0F2942] tracking-tight">
                   HK A 2025
                 </h3>
-                <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#4A3200] text-[#FCE4A6] border border-[#C8962E]/35">
-                  Syariah
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
+                  Fakultas Syariah
                 </span>
               </div>
-              <p className="text-xs text-[#C5B492] font-medium">
-                Fakultas Syariah • UIN Siber Syekh Nurjati Cirebon
+              <p className="text-xs text-slate-500 font-medium mt-0.5">
+                UIN Siber Syekh Nurjati Cirebon • Cyber Islamic University
               </p>
             </div>
           </div>
 
-          {/* Quick Action Badges (Helpdesk & Location) */}
           <div className="flex flex-wrap items-center gap-2.5">
             <a
               href={`https://wa.me/${HELPDESK_PHONE_WA}?text=Halo%20Admin%20HK%20A%202025,%20saya%20ingin%20bertanya:`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-[#382600] hover:bg-[#4A3200] border border-[#785406]/60 text-xs text-[#F6EFE0] hover:text-white transition-all group"
+              className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-[#EBF5FF] hover:bg-[#1D70B8] border border-[#D0E4F7] text-xs text-[#1D70B8] hover:text-white font-semibold transition-all group"
             >
-              <Phone className="w-3.5 h-3.5 text-[#FCE4A6] group-hover:scale-110 transition-transform" />
-              <span>Helpdesk: <strong className="font-mono text-white font-medium">{HELPDESK_PHONE_DISPLAY}</strong></span>
-              <ArrowUpRight className="w-3 h-3 text-[#C5B492] group-hover:text-[#FCE4A6] transition-colors" />
+              <Phone className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
+              <span>Helpdesk: <strong className="font-mono">{HELPDESK_PHONE_DISPLAY}</strong></span>
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
             </a>
 
-            <div className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.08] text-xs text-[#C5B492]">
-              <MapPin className="w-3.5 h-3.5 text-[#C8962E]" />
+            <div className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-full bg-[#F4F7FA] border border-slate-200 text-xs text-slate-600 font-medium">
+              <MapPin className="w-3.5 h-3.5 text-[#1D70B8]" />
               <span>Cirebon, Jawa Barat</span>
             </div>
           </div>
         </div>
 
-        {/* Middle Section: Clean Grid Navigation */}
+        {/* Middle Section: Clean Grid with SSCASN Blue Line Section Headers */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8 py-10">
           {/* Col 1: Layanan Utama */}
           <div>
-            <h4 className="text-[11px] font-bold text-[#FCE4A6] uppercase tracking-widest mb-3.5">
-              Layanan Utama
-            </h4>
-            <ul className="space-y-2.5 text-xs text-[#C5B492]">
+            <div className="flex items-center space-x-2 mb-4">
+              <span className="w-4 h-0.5 bg-[#1D70B8] rounded-full" />
+              <h4 className="text-[11px] font-extrabold text-[#1D70B8] uppercase tracking-wider">
+                Layanan Utama
+              </h4>
+            </div>
+            <ul className="space-y-2.5 text-xs text-slate-600 font-medium">
               <li>
-                <Link href="/" className="hover:text-white transition-colors flex items-center group">
-                  <span className="group-hover:translate-x-0.5 transition-transform">Beranda Utama</span>
+                <Link href="/" className="hover:text-[#1D70B8] transition-colors inline-block">
+                  Beranda Utama
                 </Link>
               </li>
               <li>
-                <Link href="/#jadwal" className="hover:text-white transition-colors flex items-center group">
-                  <span className="group-hover:translate-x-0.5 transition-transform">Jadwal Kuliah Hari Ini</span>
+                <Link href="/#jadwal" className="hover:text-[#1D70B8] transition-colors inline-block">
+                  Jadwal Kuliah Hari Ini
                 </Link>
               </li>
               <li>
-                <Link href="/#matakuliah" className="hover:text-white transition-colors flex items-center group">
-                  <span className="group-hover:translate-x-0.5 transition-transform">Mata Kuliah & Tugas</span>
+                <Link href="/#matakuliah" className="hover:text-[#1D70B8] transition-colors inline-block">
+                  Mata Kuliah & Tugas
                 </Link>
               </li>
               <li>
                 <Link
                   href="/kuliah-online"
                   onClick={handleKuliahOnlineClick}
-                  className="hover:text-white transition-colors flex items-center group"
+                  className="hover:text-[#1D70B8] transition-colors inline-block"
                 >
-                  <span className="group-hover:translate-x-0.5 transition-transform">Kuliah Online (Meet Virtual)</span>
+                  Kuliah Online (Meet Virtual)
                 </Link>
               </li>
               <li>
-                <Link href="/#pengumuman" className="hover:text-white transition-colors flex items-center group">
-                  <span className="group-hover:translate-x-0.5 transition-transform">Informasi Kelas</span>
+                <Link href="/#pengumuman" className="hover:text-[#1D70B8] transition-colors inline-block">
+                  Informasi Kelas
                 </Link>
               </li>
             </ul>
@@ -130,28 +127,31 @@ export default function Footer() {
 
           {/* Col 2: Portal Akses */}
           <div>
-            <h4 className="text-[11px] font-bold text-[#FCE4A6] uppercase tracking-widest mb-3.5">
-              Portal Akses
-            </h4>
-            <ul className="space-y-2.5 text-xs text-[#C5B492]">
+            <div className="flex items-center space-x-2 mb-4">
+              <span className="w-4 h-0.5 bg-[#1D70B8] rounded-full" />
+              <h4 className="text-[11px] font-extrabold text-[#1D70B8] uppercase tracking-wider">
+                Portal Akses
+              </h4>
+            </div>
+            <ul className="space-y-2.5 text-xs text-slate-600 font-medium">
               <li>
-                <Link href="/mahasiswa" className="hover:text-white transition-colors flex items-center group">
-                  <span className="group-hover:translate-x-0.5 transition-transform">Portal Presensi Mahasiswa</span>
+                <Link href="/mahasiswa" className="hover:text-[#1D70B8] transition-colors inline-block">
+                  Portal Presensi Mahasiswa
                 </Link>
               </li>
               <li>
-                <Link href="/pj" className="hover:text-white transition-colors flex items-center group">
-                  <span className="group-hover:translate-x-0.5 transition-transform">Portal PJ Mata Kuliah</span>
+                <Link href="/pj" className="hover:text-[#1D70B8] transition-colors inline-block">
+                  Portal PJ Mata Kuliah
                 </Link>
               </li>
               <li>
-                <Link href="/admin" className="hover:text-white transition-colors flex items-center group">
-                  <span className="group-hover:translate-x-0.5 transition-transform">Portal Administrator</span>
+                <Link href="/admin" className="hover:text-[#1D70B8] transition-colors inline-block">
+                  Portal Administrator
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="hover:text-white transition-colors flex items-center group">
-                  <span className="group-hover:translate-x-0.5 transition-transform">Masuk / Autentikasi</span>
+                <Link href="/login" className="hover:text-[#1D70B8] transition-colors inline-block">
+                  Masuk / Autentikasi
                 </Link>
               </li>
             </ul>
@@ -159,49 +159,55 @@ export default function Footer() {
 
           {/* Col 3: Standar Sistem */}
           <div>
-            <h4 className="text-[11px] font-bold text-[#FCE4A6] uppercase tracking-widest mb-3.5">
-              Standar Sistem
-            </h4>
-            <ul className="space-y-2.5 text-xs text-[#C5B492]">
+            <div className="flex items-center space-x-2 mb-4">
+              <span className="w-4 h-0.5 bg-[#1D70B8] rounded-full" />
+              <h4 className="text-[11px] font-extrabold text-[#1D70B8] uppercase tracking-wider">
+                Standar Sistem
+              </h4>
+            </div>
+            <ul className="space-y-2.5 text-xs text-slate-600 font-medium">
               <li className="flex items-center space-x-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#FCE4A6] flex-shrink-0" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#1D70B8] flex-shrink-0" />
                 <span>Whitelist NIM Mahasiswa</span>
               </li>
               <li className="flex items-center space-x-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#FCE4A6] flex-shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#1D70B8] flex-shrink-0" />
                 <span>PIN Mandiri 6 Digit</span>
               </li>
               <li className="flex items-center space-x-2">
-                <Users className="w-3.5 h-3.5 text-[#FCE4A6] flex-shrink-0" />
+                <Users className="w-3.5 h-3.5 text-[#1D70B8] flex-shrink-0" />
                 <span>Otoritas Sesi PJ Kelas</span>
               </li>
               <li className="flex items-center space-x-2">
-                <BookOpen className="w-3.5 h-3.5 text-[#FCE4A6] flex-shrink-0" />
+                <BookOpen className="w-3.5 h-3.5 text-[#1D70B8] flex-shrink-0" />
                 <span>Repositori Berkas Kuliah</span>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Lembaga / Afiliasi */}
+          {/* Col 4: Institusi */}
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-            <h4 className="text-[11px] font-bold text-[#FCE4A6] uppercase tracking-widest mb-3.5">
-              Institusi
-            </h4>
-            <p className="text-xs text-[#C5B492] leading-relaxed">
+            <div className="flex items-center space-x-2 mb-4">
+              <span className="w-4 h-0.5 bg-[#1D70B8] rounded-full" />
+              <h4 className="text-[11px] font-extrabold text-[#1D70B8] uppercase tracking-wider">
+                Institusi
+              </h4>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed font-medium">
               Program Studi Hukum Keluarga, Fakultas Syariah, UIN Siber Syekh Nurjati Cirebon.
             </p>
-            <div className="mt-3 inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-[#382600] border border-[#785406]/50 text-[11px] text-[#FCE4A6]">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="mt-3 inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#EBF5FF] border border-[#D0E4F7] text-[11px] font-bold text-[#1D70B8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>Cyber Islamic University</span>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar: Clean Copyright & Status */}
-        <div className="pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#9E8B64]">
+        {/* Bottom Bar */}
+        <div className="pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <p>© {currentYear} Hukum Keluarga A 2025. All rights reserved.</p>
-          <div className="flex items-center space-x-2 text-[11px] text-stone-400">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          <div className="flex items-center space-x-2 text-[11px] font-medium text-slate-500">
+            <span className="inline-block w-2 h-2 rounded-full bg-emerald-500" />
             <span>Sistem Presensi & Repositori Digital Aktif</span>
           </div>
         </div>
