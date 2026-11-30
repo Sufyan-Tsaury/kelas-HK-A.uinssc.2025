@@ -4,16 +4,13 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
-  ShieldCheck,
   Users,
   BookOpen,
   UserPlus,
   Upload,
   Sparkles,
-  KeyRound,
   Trash2,
   Edit2,
-  FileText,
   Download,
   RotateCcw,
   CheckCircle2,
@@ -22,7 +19,6 @@ import {
   Plus,
   Bell,
   Database,
-  Calendar,
   CalendarDays,
   ChevronLeft,
   ChevronRight,
@@ -33,7 +29,6 @@ import {
   Save,
   Check,
   ArrowLeft,
-  Video,
   ExternalLink,
   Menu,
   X,
@@ -149,7 +144,7 @@ export default function AdminDashboard() {
   const [newMasterPin, setNewMasterPin] = useState('');
   const [pinNotice, setPinNotice] = useState<string | null>(null);
 
-  // Course Edit Modal State (Setting Nama, Dosen, Hari, Jam & Ruang)
+  // Course Edit Modal State
   const [editingCourse, setEditingCourse] = useState<Course | null>(null);
   const [editCourseCode, setEditCourseCode] = useState('');
   const [editCourseName, setEditCourseName] = useState('');
@@ -226,7 +221,6 @@ export default function AdminDashboard() {
       return;
     }
 
-    // Generate unique slug id
     const baseSlug = newCourseName
       .toLowerCase()
       .trim()
@@ -347,8 +341,8 @@ export default function AdminDashboard() {
 
   if (!auth) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-[#9d5f2f] border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-[70vh] flex items-center justify-center bg-[#F4F7FA]">
+        <div className="w-8 h-8 border-4 border-[#1D70B8] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -425,7 +419,6 @@ export default function AdminDashboard() {
           setUploadError(res.error || 'Tidak dapat membaca tabel mahasiswa dari PDF.');
         }
       } else {
-        // Assume text / csv
         const text = await file.text();
         const res = parseCsvRoster(text);
         if (res.length > 0) {
@@ -480,33 +473,33 @@ export default function AdminDashboard() {
 
   return (
     <>
-      <div className={`min-h-screen bg-[#fcfaf7] flex flex-col md:flex-row text-stone-800 ${showRevPrintModal ? 'print:hidden' : ''}`}>
+      <div className={`min-h-screen bg-[#F4F7FA] flex flex-col md:flex-row text-[#0F2942] ${showRevPrintModal ? 'print:hidden' : ''}`}>
         {/* MOBILE TOPBAR (Visible only on mobile/tablet) */}
-        <div className="md:hidden bg-white border-b border-stone-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-xs">
+        <div className="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-full bg-stone-950/90 border border-amber-500/50 p-0.5 shadow-2xs flex items-center justify-center flex-shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-[#0B3B66] border border-[#1D70B8]/50 p-1 shadow-2xs flex items-center justify-center flex-shrink-0">
               <img
                 src="/logo.png"
                 alt="Logo HK A 2025"
-                className="w-full h-full object-contain rounded-full"
+                className="w-full h-full object-contain rounded-lg"
               />
             </div>
             <div>
-              <h1 className="text-xs font-bold text-stone-900 leading-none">HK A 2025 Admin</h1>
-              <span className="text-[10px] text-stone-400">UIN Siber Syekh Nurjati Cirebon</span>
+              <h1 className="text-xs font-extrabold text-[#0F2942] leading-none">HK A 2025 Admin</h1>
+              <span className="text-[10px] text-slate-500 font-medium">UIN Siber Syekh Nurjati Cirebon</span>
             </div>
           </div>
           <div className="flex items-center space-x-2">
             <Link
               href="/"
-              className="px-2.5 py-1 text-[11px] font-semibold text-stone-600 bg-stone-100 rounded-lg hover:bg-stone-200"
+              className="px-2.5 py-1.5 text-[11px] font-bold text-[#1D70B8] bg-[#EBF5FF] border border-[#D0E4F7] rounded-xl hover:bg-sky-100"
             >
-              Web
+              Lihat Web
             </Link>
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
-              className="p-1.5 rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200 transition-colors"
+              className="p-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
               aria-label="Toggle Menu"
             >
               {mobileSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -517,36 +510,36 @@ export default function AdminDashboard() {
         {/* SIDEBAR KIRI (Desktop Fixed/Sticky, Mobile Drawer) */}
         {mobileSidebarOpen && (
           <div
-            className="fixed inset-0 bg-stone-900/50 z-40 md:hidden backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-[#0F2942]/50 z-40 md:hidden backdrop-blur-xs transition-opacity"
             onClick={() => setMobileSidebarOpen(false)}
           />
         )}
 
         <aside
-          className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-stone-200/90 flex flex-col justify-between transition-transform duration-200 ease-in-out md:translate-x-0 md:static md:h-screen md:sticky md:top-0 shrink-0 select-none shadow-[2px_0_12px_rgba(0,0,0,0.02)] print:hidden ${
+          className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200/90 flex flex-col justify-between transition-transform duration-200 ease-in-out md:translate-x-0 md:static md:h-screen md:sticky md:top-0 shrink-0 select-none shadow-[2px_0_12px_rgba(15,41,66,0.03)] print:hidden ${
             mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
           <div>
             {/* Sidebar Header Brand */}
-            <div className="p-5 border-b border-stone-100 flex items-center justify-between">
+            <div className="p-5 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-full bg-stone-950/90 border border-amber-500/50 p-0.5 shadow-sm flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#0B3B66] border border-[#1D70B8]/50 p-1 shadow-xs flex items-center justify-center flex-shrink-0">
                   <img
                     src="/logo.png"
                     alt="Logo HK A 2025"
-                    className="w-full h-full object-contain rounded-full"
+                    className="w-full h-full object-contain rounded-lg"
                   />
                 </div>
                 <div>
-                  <h2 className="text-sm font-bold text-stone-900 tracking-tight leading-none">HK A 2025</h2>
-                  <p className="text-[11px] text-stone-400 mt-1 font-medium">UIN Siber Syekh Nurjati Cirebon</p>
+                  <h2 className="text-sm font-extrabold text-[#0F2942] tracking-tight leading-none">HK A 2025</h2>
+                  <p className="text-[11px] text-slate-500 mt-1 font-medium">UIN Siber Syekh Nurjati Cirebon</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileSidebarOpen(false)}
-                className="md:hidden p-1 rounded-lg text-stone-400 hover:text-stone-700"
+                className="md:hidden p-1 rounded-lg text-slate-400 hover:text-slate-700"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -555,7 +548,7 @@ export default function AdminDashboard() {
             {/* Sidebar Navigation */}
             <div className="p-3.5 space-y-5">
               <div>
-                <div className="px-3 pb-2 text-[10px] font-bold text-stone-400 uppercase tracking-wider">
+                <div className="px-3 pb-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                   Manajemen Kelas
                 </div>
                 <nav className="space-y-1">
@@ -567,17 +560,17 @@ export default function AdminDashboard() {
                     }}
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
                       activeTab === 'PJ'
-                        ? 'bg-amber-50 text-[#8c4e24] shadow-xs border border-amber-200/60'
-                        : 'text-stone-600 hover:bg-stone-50 hover:text-stone-900 font-semibold'
+                        ? 'bg-[#EBF5FF] text-[#1D70B8] shadow-2xs border border-[#D0E4F7]'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2942] font-semibold'
                     }`}
                   >
                     <span className="flex items-center space-x-2.5">
-                      <BookOpen className={`w-4 h-4 ${activeTab === 'PJ' ? 'text-[#8c4e24]' : 'text-stone-400'}`} />
+                      <BookOpen className={`w-4 h-4 ${activeTab === 'PJ' ? 'text-[#1D70B8]' : 'text-slate-400'}`} />
                       <span>Mata Kuliah & PJ</span>
                     </span>
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        activeTab === 'PJ' ? 'bg-[#8c4e24] text-white' : 'bg-stone-100 text-stone-600'
+                        activeTab === 'PJ' ? 'bg-[#1D70B8] text-white' : 'bg-slate-100 text-slate-600'
                       }`}
                     >
                       {courses.length}
@@ -592,12 +585,12 @@ export default function AdminDashboard() {
                     }}
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
                       activeTab === 'REVISI_ABSENSI'
-                        ? 'bg-amber-50 text-[#8c4e24] shadow-xs border border-amber-200/60'
-                        : 'text-stone-600 hover:bg-stone-50 hover:text-stone-900 font-semibold'
+                        ? 'bg-[#EBF5FF] text-[#1D70B8] shadow-2xs border border-[#D0E4F7]'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2942] font-semibold'
                     }`}
                   >
                     <span className="flex items-center space-x-2.5">
-                      <CalendarDays className={`w-4 h-4 ${activeTab === 'REVISI_ABSENSI' ? 'text-[#8c4e24]' : 'text-stone-400'}`} />
+                      <CalendarDays className={`w-4 h-4 ${activeTab === 'REVISI_ABSENSI' ? 'text-[#1D70B8]' : 'text-slate-400'}`} />
                       <span>Kalender Presensi</span>
                     </span>
                   </button>
@@ -610,17 +603,17 @@ export default function AdminDashboard() {
                     }}
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
                       activeTab === 'STUDENTS'
-                        ? 'bg-amber-50 text-[#8c4e24] shadow-xs border border-amber-200/60'
-                        : 'text-stone-600 hover:bg-stone-50 hover:text-stone-900 font-semibold'
+                        ? 'bg-[#EBF5FF] text-[#1D70B8] shadow-2xs border border-[#D0E4F7]'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2942] font-semibold'
                     }`}
                   >
                     <span className="flex items-center space-x-2.5">
-                      <Users className={`w-4 h-4 ${activeTab === 'STUDENTS' ? 'text-[#8c4e24]' : 'text-stone-400'}`} />
+                      <Users className={`w-4 h-4 ${activeTab === 'STUDENTS' ? 'text-[#1D70B8]' : 'text-slate-400'}`} />
                       <span>Whitelist Mahasiswa</span>
                     </span>
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        activeTab === 'STUDENTS' ? 'bg-[#8c4e24] text-white' : 'bg-stone-100 text-stone-600'
+                        activeTab === 'STUDENTS' ? 'bg-[#1D70B8] text-white' : 'bg-slate-100 text-slate-600'
                       }`}
                     >
                       {students.length}
@@ -630,7 +623,7 @@ export default function AdminDashboard() {
               </div>
 
               <div>
-                <div className="px-3 pb-2 text-[10px] font-bold text-stone-400 uppercase tracking-wider">
+                <div className="px-3 pb-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                   Komunikasi & Sistem
                 </div>
                 <nav className="space-y-1">
@@ -642,17 +635,17 @@ export default function AdminDashboard() {
                     }}
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
                       activeTab === 'ANNOUNCEMENTS'
-                        ? 'bg-amber-50 text-[#8c4e24] shadow-xs border border-amber-200/60'
-                        : 'text-stone-600 hover:bg-stone-50 hover:text-stone-900 font-semibold'
+                        ? 'bg-[#EBF5FF] text-[#1D70B8] shadow-2xs border border-[#D0E4F7]'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2942] font-semibold'
                     }`}
                   >
                     <span className="flex items-center space-x-2.5">
-                      <Bell className={`w-4 h-4 ${activeTab === 'ANNOUNCEMENTS' ? 'text-[#8c4e24]' : 'text-stone-400'}`} />
+                      <Bell className={`w-4 h-4 ${activeTab === 'ANNOUNCEMENTS' ? 'text-[#1D70B8]' : 'text-slate-400'}`} />
                       <span>Papan Pengumuman</span>
                     </span>
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        activeTab === 'ANNOUNCEMENTS' ? 'bg-[#8c4e24] text-white' : 'bg-stone-100 text-stone-600'
+                        activeTab === 'ANNOUNCEMENTS' ? 'bg-[#1D70B8] text-white' : 'bg-slate-100 text-slate-600'
                       }`}
                     >
                       {announcements.length}
@@ -667,12 +660,12 @@ export default function AdminDashboard() {
                     }}
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
                       activeTab === 'SETTINGS'
-                        ? 'bg-amber-50 text-[#8c4e24] shadow-xs border border-amber-200/60'
-                        : 'text-stone-600 hover:bg-stone-50 hover:text-stone-900 font-semibold'
+                        ? 'bg-[#EBF5FF] text-[#1D70B8] shadow-2xs border border-[#D0E4F7]'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2942] font-semibold'
                     }`}
                   >
                     <span className="flex items-center space-x-2.5">
-                      <Database className={`w-4 h-4 ${activeTab === 'SETTINGS' ? 'text-[#8c4e24]' : 'text-stone-400'}`} />
+                      <Database className={`w-4 h-4 ${activeTab === 'SETTINGS' ? 'text-[#1D70B8]' : 'text-slate-400'}`} />
                       <span>Pengaturan & Backup</span>
                     </span>
                   </button>
@@ -683,28 +676,28 @@ export default function AdminDashboard() {
               <div className="pt-2">
                 <Link
                   href="/pj"
-                  className="w-full px-3 py-2.5 rounded-xl bg-stone-100 hover:bg-amber-100/70 text-[#8c4e24] text-xs font-bold transition-all flex items-center justify-between group"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F4F7FA] hover:bg-[#EBF5FF] text-[#1D70B8] border border-slate-200/80 hover:border-[#D0E4F7] text-xs font-bold transition-all flex items-center justify-between group"
                 >
                   <span className="flex items-center space-x-2">
-                    <Sparkles className="w-3.5 h-3.5 text-[#8c4e24]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#1D70B8]" />
                     <span>Mode PJ Presensi</span>
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1D70B8] group-hover:translate-x-0.5 transition-all" />
                 </Link>
               </div>
             </div>
           </div>
 
           {/* Sidebar Footer */}
-          <div className="p-3.5 border-t border-stone-100">
-            <div className="p-2.5 rounded-2xl bg-stone-50 border border-stone-200/70 flex items-center justify-between">
+          <div className="p-3.5 border-t border-slate-100">
+            <div className="p-2.5 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 flex items-center justify-between">
               <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded-xl bg-amber-100 text-[#783e18] font-black text-xs flex items-center justify-center border border-amber-200">
+                <div className="w-8 h-8 rounded-xl bg-[#EBF5FF] text-[#1D70B8] font-extrabold text-xs flex items-center justify-center border border-[#D0E4F7]">
                   AD
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-stone-900 truncate">Administrator</div>
-                  <div className="text-[10px] font-medium text-emerald-600 flex items-center space-x-1">
+                  <div className="text-xs font-bold text-[#0F2942] truncate">Administrator</div>
+                  <div className="text-[10px] font-semibold text-emerald-600 flex items-center space-x-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                     <span>Superadmin</span>
                   </div>
@@ -712,7 +705,7 @@ export default function AdminDashboard() {
               </div>
               <Link
                 href="/"
-                className="text-stone-400 hover:text-stone-700 p-1.5 rounded-lg hover:bg-stone-200/60 transition-colors"
+                className="text-slate-400 hover:text-[#1D70B8] p-1.5 rounded-lg hover:bg-white transition-colors"
                 title="Keluar ke Beranda"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -722,14 +715,14 @@ export default function AdminDashboard() {
         </aside>
 
         {/* MAIN CONTENT AREA (Kanan) */}
-        <main className="flex-1 min-w-0 flex flex-col bg-[#fcfaf7]">
+        <main className="flex-1 min-w-0 flex flex-col bg-[#F4F7FA]">
           {/* Topbar Minimalis */}
-          <header className="h-16 bg-white border-b border-stone-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-20 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+          <header className="h-16 bg-white border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-20 shadow-[0_1px_3px_rgba(15,41,66,0.03)]">
             <div className="flex items-center space-x-3">
-              <nav className="flex items-center space-x-2 text-xs text-stone-500 font-medium">
-                <span className="text-stone-400">Portal Admin</span>
-                <span className="text-stone-300">/</span>
-                <span className="font-bold text-stone-900">
+              <nav className="flex items-center space-x-2 text-xs text-slate-500 font-medium">
+                <span className="text-slate-400">Portal Admin</span>
+                <span className="text-slate-300">/</span>
+                <span className="font-bold text-[#0F2942]">
                   {activeTab === 'PJ' && 'Mata Kuliah & PJ'}
                   {activeTab === 'REVISI_ABSENSI' && 'Intervensi Presensi'}
                   {activeTab === 'STUDENTS' && 'Whitelist Mahasiswa'}
@@ -739,17 +732,17 @@ export default function AdminDashboard() {
               </nav>
             </div>
 
-            <div className="flex items-center space-x-3">
-              <span className="hidden sm:inline-flex text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 border border-stone-200">
-                Semester {activeSemester} (Ganjil)
+            <div className="flex items-center space-x-2.5">
+              <span className="hidden sm:inline-flex text-[11px] font-bold px-3 py-1 rounded-full bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
+                Semester {activeSemester} ({activeSemester % 2 === 1 ? 'Ganjil' : 'Genap'})
               </span>
               <Link
                 href="/"
                 target="_blank"
-                className="px-3 py-1.5 rounded-xl border border-stone-200 hover:border-amber-300 text-stone-700 hover:text-[#8c4e24] text-xs font-semibold hover:bg-amber-50/50 flex items-center space-x-1.5 transition-all shadow-2xs"
+                className="px-3.5 py-1.5 rounded-full border border-slate-200 hover:border-[#1D70B8] text-slate-700 hover:text-[#1D70B8] text-xs font-bold hover:bg-[#EBF5FF]/50 flex items-center space-x-1.5 transition-all"
               >
                 <span>Lihat Web</span>
-                <ExternalLink className="w-3 h-3 text-stone-400" />
+                <ExternalLink className="w-3 h-3 text-slate-400" />
               </Link>
             </div>
           </header>
@@ -763,16 +756,16 @@ export default function AdminDashboard() {
                 {/* Header Bersih & Rapi */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h1 className="text-2xl font-black text-stone-900 tracking-tight">
+                    <h1 className="text-2xl font-extrabold text-[#0F2942] tracking-tight">
                       Mata Kuliah & Penugasan PJ
                     </h1>
-                    <p className="text-xs text-stone-400 mt-0.5">
-                      Semester {activeSemester} (Ganjil) • {courses.length} Mata Kuliah Terdaftar
+                    <p className="text-xs text-slate-500 mt-0.5 font-medium">
+                      Semester {activeSemester} ({activeSemester % 2 === 1 ? 'Ganjil' : 'Genap'}) • {courses.length} Mata Kuliah Terdaftar
                     </p>
                   </div>
                   <button
                     onClick={() => setShowAddCourseModal(true)}
-                    className="px-4 py-2.5 bg-[#8c4e24] hover:bg-[#723f1c] text-white text-xs font-bold rounded-xl shadow-xs transition-all flex items-center space-x-2 active:scale-95 w-fit"
+                    className="btn-sscasn-primary px-4 py-2.5 text-xs font-bold rounded-full flex items-center space-x-2 active:scale-95 w-fit"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Tambah Mata Kuliah</span>
@@ -781,1972 +774,1946 @@ export default function AdminDashboard() {
 
                 {/* 3 Metric Cards Ringkas & Elegan */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-2xs flex items-center justify-between">
+                  <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
                     <div>
-                      <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wider">Total MK</span>
-                      <div className="text-2xl font-black text-stone-900 mt-0.5">{courses.length} MK</div>
+                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total MK</span>
+                      <div className="text-2xl font-extrabold text-[#0F2942] mt-0.5">{courses.length} MK</div>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#8c4e24] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] flex items-center justify-center">
                       <BookOpen className="w-5 h-5" />
                     </div>
                   </div>
 
-                  <div className="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-2xs flex items-center justify-between">
+                  <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
                     <div>
-                      <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wider">Total SKS</span>
-                      <div className="text-2xl font-black text-stone-900 mt-0.5">
+                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total SKS</span>
+                      <div className="text-2xl font-extrabold text-[#0F2942] mt-0.5">
                         {courses.reduce((acc, c) => acc + (c.sks || 0), 0)} SKS
                       </div>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#8c4e24] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] flex items-center justify-center">
                       <Sparkles className="w-5 h-5" />
                     </div>
                   </div>
 
-                  <div className="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-2xs flex items-center justify-between">
+                  <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
                     <div>
-                      <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wider">Mahasiswa Terdaftar</span>
-                      <div className="text-2xl font-black text-stone-900 mt-0.5">{students.length} Mahasiswa</div>
+                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Mahasiswa Terdaftar</span>
+                      <div className="text-2xl font-extrabold text-[#0F2942] mt-0.5">{students.length} Mahasiswa</div>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center">
                       <Users className="w-5 h-5" />
                     </div>
                   </div>
                 </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {courses.map((crs) => {
-              const assignedStudents = students.filter((s) => crs.pjNims.includes(s.nim));
-
-              return (
-                <div
-                  key={crs.id}
-                  className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm hover:border-[#9d5f2f] transition-all flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="flex items-center justify-between text-xs mb-2">
-                      <span className="font-mono font-bold text-[#9d5f2f] bg-amber-50 px-2 py-0.5 rounded">
-                        {crs.code}
-                      </span>
-                      <span className="text-[11px] font-semibold text-stone-500">
-                        {crs.sks} SKS • Smt {crs.semester || 3} • {crs.day}
-                      </span>
-                    </div>
-
-                    <h3 className="font-bold text-base text-stone-900 group-hover:text-[#9d5f2f] transition-colors mb-1">
-                      {crs.name}
-                    </h3>
-                    <p className="text-xs text-stone-600 mb-2">{crs.dosen}</p>
-
-                    {/* Schedule & Room info */}
-                    <div className="flex items-center space-x-2 text-[11px] text-stone-600 mb-3 bg-amber-50/70 p-2 rounded-xl border border-amber-200/60">
-                      <Clock className="w-3.5 h-3.5 text-[#9d5f2f] flex-shrink-0" />
-                      <span className="font-mono font-bold">{crs.time}</span>
-                      <span className="text-stone-300">•</span>
-                      <MapPin className="w-3.5 h-3.5 text-[#9d5f2f] flex-shrink-0" />
-                      <span className="font-semibold line-clamp-1">{crs.room}</span>
-                    </div>
-
-                    {/* Kuliah Online / Meet Status */}
-                    <div className="flex items-center justify-between text-[11px] p-2 rounded-xl bg-stone-50 border border-stone-200 mb-3">
-                      <span className="text-stone-500 font-medium">Link Kuliah:</span>
-                      {crs.meetingUrl && crs.meetingUrl.trim() ? (
-                        <a
-                          href={crs.meetingUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-emerald-700 font-bold hover:underline flex items-center gap-1"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                          <span>{detectMeetingPlatform(crs.meetingUrl).label} (Aktif)</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      ) : (
-                        <span className="text-stone-400 font-medium text-[11px]">⚪ Belum ada tautan</span>
-                      )}
-                    </div>
-
-                    {/* Assigned PJ List */}
-                    <div className="bg-stone-50 rounded-2xl p-3.5 border border-stone-100 space-y-2">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-stone-600 uppercase tracking-wider">
-                        <span>Penanggung Jawab ({assignedStudents.length})</span>
-                      </div>
-
-                      {assignedStudents.length === 0 ? (
-                        <p className="text-xs text-amber-700 italic py-1">
-                          Belum ada PJ yang ditugaskan.
-                        </p>
-                      ) : (
-                        <div className="space-y-1.5">
-                          {assignedStudents.map((st) => (
-                            <div
-                              key={st.nim}
-                              className="flex items-center justify-between p-2 rounded-xl bg-white border border-stone-200 text-xs shadow-2xs"
-                            >
-                              <div>
-                                <p className="font-bold text-stone-900">{st.name}</p>
-                                <p className="text-[10px] text-stone-400 font-mono">NIM: {st.nim}</p>
-                              </div>
-                              <button
-                                onClick={() => handleTogglePj(crs.id, st.nim)}
-                                title="Cabut Penugasan PJ"
-                                className="text-stone-400 hover:text-red-600 p-1"
-                              >
-                                ✕
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Action Buttons: 2x2 Grid Rapi & Kompak */}
-                  <div className="mt-4 pt-3 border-t border-stone-100 grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleOpenEditCourse(crs)}
-                      className="py-2 px-2.5 bg-[#8c4e24] hover:bg-[#723f1c] text-white text-xs font-bold rounded-xl shadow-xs transition-all flex items-center justify-center space-x-1.5 active:scale-95"
-                    >
-                      <Edit2 className="w-3.5 h-3.5" />
-                      <span>Edit Info</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setSelectedCourseForPj(crs)}
-                      className="py-2 px-2.5 bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold rounded-xl transition-all flex items-center justify-center space-x-1.5 active:scale-95"
-                    >
-                      <UserPlus className="w-3.5 h-3.5 text-[#8c4e24]" />
-                      <span>Atur PJ</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => handleOpenEnrollModal(crs)}
-                      className="py-2 px-2.5 bg-amber-50 hover:bg-amber-100 text-[#8c4e24] text-xs font-bold rounded-xl border border-amber-200/80 transition-all flex items-center justify-center space-x-1.5 shadow-2xs active:scale-95"
-                    >
-                      <Users className="w-3.5 h-3.5 text-[#8c4e24]" />
-                      <span>Peserta ({crs.enrolledStudentNims && crs.enrolledStudentNims.length > 0 ? crs.enrolledStudentNims.length : students.length})</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteCourse(crs)}
-                      className="py-2 px-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-xl border border-rose-200/80 transition-all flex items-center justify-center space-x-1.5 active:scale-95"
-                    >
-                      <Trash2 className="w-3.5 h-3.5 text-rose-600" />
-                      <span>Hapus MK</span>
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* TAB 2: INTERVENSI KALENDER ABSENSI */}
-      {activeTab === 'REVISI_ABSENSI' && (() => {
-        // 1. Calendar Calculations
-        const calYear = calendarMonth.getFullYear();
-        const calMonth = calendarMonth.getMonth();
-        const MONTH_NAMES_ID = [
-          'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-          'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-        ];
-        const DAY_NAMES_SHORT = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
-        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-        // Day index for the 1st of this month (Monday=0 ... Sunday=6)
-        const firstDayIdx = (new Date(calYear, calMonth, 1).getDay() + 6) % 7;
-
-        // 2. Selected Date Calculations
-        const parts = selectedRevDate.split('-').map(Number);
-        const selDateObj = parts.length === 3 ? new Date(parts[0], parts[1] - 1, parts[2]) : new Date();
-        const INDO_DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-        const selDayName = INDO_DAYS[selDateObj.getDay()];
-        const selDateFormatted = `${selDayName}, ${String(selDateObj.getDate()).padStart(2, '0')} ${MONTH_NAMES_ID[selDateObj.getMonth()]} ${selDateObj.getFullYear()}`;
-
-        // Sessions that exist on selectedRevDate
-        const dateSessions = sessions.filter((s) => s.date === selectedRevDate);
-
-        // Courses scheduled on selDayName OR has a session on selectedRevDate
-        const relevantCourses = courses.filter(
-          (c) =>
-            c.day.toLowerCase().trim() === selDayName.toLowerCase().trim() ||
-            dateSessions.some((s) => s.courseId === c.id)
-        );
-
-        // Active selected course
-        const activeRevCourse =
-          relevantCourses.find((c) => c.id === selectedRevCourseId) ||
-          relevantCourses[0] ||
-          courses[0];
-
-        // Active session for selected course on selectedRevDate
-        const activeRevSession =
-          dateSessions.find((s) => s.courseId === activeRevCourse?.id) || null;
-
-        // Active records for this session
-        const activeRevRecords = activeRevSession
-          ? records.filter((r) => r.sessionId === activeRevSession.id)
-          : [];
-
-        // Active course enrolled students (KRS filter)
-        const activeCourseStudents = (() => {
-          if (!activeRevCourse) return students;
-          if (activeRevCourse.enrolledStudentNims && activeRevCourse.enrolledStudentNims.length > 0) {
-            const cleanSet = new Set(activeRevCourse.enrolledStudentNims.map((n) => (n || '').trim()));
-            return students.filter((s) => cleanSet.has((s?.nim || '').trim()));
-          }
-          return students;
-        })();
-
-        // Counters
-        let hadirCount = 0;
-        let izinCount = 0;
-        let sakitCount = 0;
-        let dispensasiCount = 0;
-        let alpaCount = 0;
-
-        activeCourseStudents.forEach((st) => {
-          const r = activeRevRecords.find((rec) => rec.studentNim.trim() === st.nim.trim());
-          const stt = r ? r.status : 'ALPA';
-          if (stt === 'HADIR') hadirCount++;
-          else if (stt === 'IZIN') izinCount++;
-          else if (stt === 'SAKIT') sakitCount++;
-          else if (stt === 'DISPENSASI') dispensasiCount++;
-          else alpaCount++;
-        });
-
-        const totalStudents = activeCourseStudents.length;
-
-        // Handlers
-        const handlePrevMonth = () => {
-          setCalendarMonth(new Date(calYear, calMonth - 1, 1));
-        };
-
-        const handleNextMonth = () => {
-          setCalendarMonth(new Date(calYear, calMonth + 1, 1));
-        };
-
-        const handleJumpToday = () => {
-          const now = new Date();
-          setCalendarMonth(now);
-          setSelectedRevDate(getLocalDateString(now));
-        };
-
-        const handleStatusClick = (studentNim: string, newStatus: AttendanceStatus, notes?: string) => {
-          if (!activeRevSession || !activeRevCourse) return;
-          appStore.setAttendanceRecord(
-            activeRevSession.id,
-            activeRevCourse.id,
-            studentNim,
-            newStatus,
-            'ADMIN (Revisi)',
-            notes
-          );
-          setToastRev(`Presensi NIM ${studentNim} direvisi menjadi ${newStatus}!`);
-          setTimeout(() => setToastRev(null), 3000);
-        };
-
-        const handleMarkAllHadir = () => {
-          if (!activeRevSession || !activeRevCourse) return;
-          appStore.batchMarkAll(activeRevSession.id, activeRevCourse.id, 'HADIR', 'ADMIN (Revisi)');
-          setToastRev(`Semua ${activeCourseStudents.length} mahasiswa ditandai HADIR!`);
-          setTimeout(() => setToastRev(null), 3000);
-        };
-
-        const handleCreateSessionForDate = () => {
-          if (!activeRevCourse) return;
-          const courseSessions = sessions.filter((s) => s.courseId === activeRevCourse.id);
-          const nextMeetingNumber = courseSessions.length + 1;
-          const timeParts = activeRevCourse.time.replace('WIB', '').split('-');
-          const startTime = timeParts[0]?.trim() || '08:00';
-          const endTime = timeParts[1]?.trim() || '09:40';
-
-          const created = appStore.createSession({
-            courseId: activeRevCourse.id,
-            meetingNumber: nextMeetingNumber,
-            date: selectedRevDate,
-            startTime,
-            endTime,
-            topic: `Perkuliahan Pertemuan ke-${nextMeetingNumber}`,
-            dosenPresent: true,
-            isOpenForSelfCheckin: false,
-            createdByNim: auth.nim || 'ADMIN',
-          });
-
-          appStore.batchMarkAll(created.id, activeRevCourse.id, 'HADIR', 'ADMIN (Revisi)');
-          setSelectedRevCourseId(activeRevCourse.id);
-          setToastRev(`Sesi pertemuan ke-${nextMeetingNumber} berhasil dibuat untuk tanggal ${selectedRevDate}!`);
-          setTimeout(() => setToastRev(null), 3000);
-        };
-
-        const handleDeleteRevSession = () => {
-          if (!activeRevSession) return;
-          if (confirm(`Hapus sesi pertemuan tanggal ${selectedRevDate} untuk mata kuliah ${activeRevCourse.name}?`)) {
-            appStore.deleteSession(activeRevSession.id);
-            setToastRev('Sesi pertemuan berhasil dihapus.');
-            setTimeout(() => setToastRev(null), 3000);
-          }
-        };
-
-        const filteredRevStudents = activeCourseStudents
-          .filter(
-            (s) =>
-              s.name.toLowerCase().includes(searchRevStudent.toLowerCase()) ||
-              s.nim.includes(searchRevStudent)
-          )
-          .sort((a, b) => a.nim.trim().localeCompare(b.nim.trim(), undefined, { numeric: true }));
-
-        return (
-          <div className="space-y-6">
-            {/* Toast Feedback */}
-            {toastRev && (
-              <div className="p-4 bg-emerald-600 text-white rounded-2xl shadow-lg flex items-center justify-between text-xs font-bold animate-fade-in">
-                <div className="flex items-center space-x-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-200" />
-                  <span>{toastRev}</span>
-                </div>
-                <button onClick={() => setToastRev(null)} className="text-white/80 hover:text-white">✕</button>
-              </div>
-            )}
-
-            {/* Header Bersih & Rapi */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h1 className="text-2xl font-black text-stone-900 tracking-tight">
-                  Kalender Intervensi Presensi
-                </h1>
-                <p className="text-xs text-stone-400 mt-0.5">
-                  Pilih tanggal untuk melihat jadwal dan mengoreksi data presensi perkuliahan.
-                </p>
-              </div>
-
-              <div className="flex items-center space-x-2">
-                <button
-                  onClick={handleJumpToday}
-                  className="px-4 py-2 bg-white hover:bg-stone-50 text-stone-800 text-xs font-bold rounded-xl border border-stone-200 shadow-2xs transition-all flex items-center space-x-1.5 active:scale-95"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#8c4e24]" />
-                  <span>Lompat ke Hari Ini</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Layout Grid: Left Calendar Widget + Right Intervention Workspace */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              
-              {/* LEFT COLUMN: INTERACTIVE MONTHLY CALENDAR */}
-              <div className="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-sm space-y-4">
-                {/* Calendar Navigation Header */}
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-base font-black text-stone-900">
-                      {MONTH_NAMES_ID[calMonth]} {calYear}
-                    </h3>
-                    <p className="text-[11px] text-stone-400">Pilih tanggal perkuliahan</p>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <button
-                      onClick={handlePrevMonth}
-                      className="p-2 rounded-xl hover:bg-stone-100 text-stone-600 transition-colors"
-                      title="Bulan Sebelumnya"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={handleNextMonth}
-                      className="p-2 rounded-xl hover:bg-stone-100 text-stone-600 transition-colors"
-                      title="Bulan Berikutnya"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Day Names Header */}
-                <div className="grid grid-cols-7 gap-1 text-center font-bold text-[11px] text-stone-400 py-1 border-b border-stone-100">
-                  {DAY_NAMES_SHORT.map((dn, idx) => (
-                    <div key={idx} className={idx >= 5 ? 'text-rose-400' : ''}>{dn}</div>
-                  ))}
-                </div>
-
-                {/* Calendar Days Grid */}
-                <div className="grid grid-cols-7 gap-1.5 pt-1">
-                  {/* Empty cells for padding */}
-                  {Array.from({ length: firstDayIdx }).map((_, i) => (
-                    <div key={`empty-${i}`} className="h-10 rounded-xl bg-stone-50/50" />
-                  ))}
-
-                  {/* Month days */}
-                  {Array.from({ length: daysInMonth }).map((_, i) => {
-                    const dayNum = i + 1;
-                    const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
-                    const isSelected = dateStr === selectedRevDate;
-                    const isToday = dateStr === getLocalDateString();
-                    const daySessions = sessions.filter((s) => s.date === dateStr);
-                    const hasSession = daySessions.length > 0;
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {courses.map((crs) => {
+                    const assignedStudents = students.filter((s) => crs.pjNims.includes(s.nim));
 
                     return (
-                      <button
-                        key={dateStr}
-                        onClick={() => {
-                          setSelectedRevDate(dateStr);
-                          setSelectedRevCourseId('');
-                        }}
-                        className={`h-11 rounded-2xl flex flex-col items-center justify-center relative transition-all text-xs font-bold ${
-                          isSelected
-                            ? 'bg-[#9d5f2f] text-white shadow-md shadow-[#9d5f2f]/30 scale-105 z-10'
-                            : isToday
-                            ? 'bg-amber-50 text-[#9d5f2f] border-2 border-amber-400 hover:bg-amber-100'
-                            : hasSession
-                            ? 'bg-emerald-50/80 text-emerald-900 hover:bg-emerald-100 border border-emerald-200'
-                            : 'hover:bg-stone-100 text-stone-700'
-                        }`}
+                      <div
+                        key={crs.id}
+                        className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs hover:border-[#1D70B8]/60 hover:shadow-sm transition-all flex flex-col justify-between group"
                       >
-                        <span>{dayNum}</span>
-                        {/* Indicator dot if session exists */}
-                        {hasSession && (
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full mt-0.5 ${
-                              isSelected ? 'bg-amber-300' : 'bg-emerald-600'
-                            }`}
-                            title={`${daySessions.length} sesi absensi`}
-                          />
-                        )}
-                      </button>
+                        <div>
+                          <div className="flex items-center justify-between text-xs mb-2.5">
+                            <span className="font-mono font-bold text-[#1D70B8] bg-[#EBF5FF] border border-[#D0E4F7] px-2.5 py-0.5 rounded-md">
+                              {crs.code}
+                            </span>
+                            <span className="text-[11px] font-semibold text-slate-500">
+                              {crs.sks} SKS • Smt {crs.semester || 3} • {crs.day}
+                            </span>
+                          </div>
+
+                          <h3 className="font-extrabold text-base text-[#0F2942] group-hover:text-[#1D70B8] transition-colors mb-1">
+                            {crs.name}
+                          </h3>
+                          <p className="text-xs text-slate-600 mb-3 font-medium">{crs.dosen}</p>
+
+                          {/* Schedule & Room info */}
+                          <div className="flex items-center space-x-2 text-[11px] text-slate-700 mb-3 bg-[#F8FAFC] p-2.5 rounded-xl border border-slate-200/80">
+                            <Clock className="w-3.5 h-3.5 text-[#1D70B8] flex-shrink-0" />
+                            <span className="font-mono font-bold">{crs.time}</span>
+                            <span className="text-slate-300">•</span>
+                            <MapPin className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+                            <span className="font-semibold line-clamp-1">{crs.room}</span>
+                          </div>
+
+                          {/* Kuliah Online / Meet Status */}
+                          <div className="flex items-center justify-between text-[11px] p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 mb-3">
+                            <span className="text-slate-500 font-semibold">Link Kuliah:</span>
+                            {crs.meetingUrl && crs.meetingUrl.trim() ? (
+                              <a
+                                href={crs.meetingUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-emerald-700 font-bold hover:underline flex items-center gap-1"
+                              >
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                <span>{detectMeetingPlatform(crs.meetingUrl).label} (Aktif)</span>
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            ) : (
+                              <span className="text-slate-400 font-medium text-[11px]">Belum ada tautan</span>
+                            )}
+                          </div>
+
+                          {/* Assigned PJ List */}
+                          <div className="bg-[#F4F7FA] rounded-xl p-3.5 border border-slate-200/70 space-y-2">
+                            <div className="flex items-center justify-between text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">
+                              <span>Penanggung Jawab ({assignedStudents.length})</span>
+                            </div>
+
+                            {assignedStudents.length === 0 ? (
+                              <p className="text-xs text-[#1D70B8] italic py-1 font-medium">
+                                Belum ada PJ yang ditugaskan.
+                              </p>
+                            ) : (
+                              <div className="space-y-1.5">
+                                {assignedStudents.map((st) => (
+                                  <div
+                                    key={st.nim}
+                                    className="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200 text-xs shadow-2xs"
+                                  >
+                                    <div>
+                                      <p className="font-bold text-[#0F2942]">{st.name}</p>
+                                      <p className="text-[10px] text-slate-400 font-mono">NIM: {st.nim}</p>
+                                    </div>
+                                    <button
+                                      onClick={() => handleTogglePj(crs.id, st.nim)}
+                                      title="Cabut Penugasan PJ"
+                                      className="text-slate-400 hover:text-rose-600 p-1 rounded-lg hover:bg-rose-50 transition-colors"
+                                    >
+                                      ✕
+                                    </button>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Action Buttons: 2x2 Grid Rapi & Kompak */}
+                        <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleOpenEditCourse(crs)}
+                            className="btn-sscasn-primary py-2 px-2.5 text-xs font-bold rounded-xl flex items-center justify-center space-x-1.5 active:scale-95"
+                          >
+                            <Edit2 className="w-3.5 h-3.5" />
+                            <span>Edit Info</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => setSelectedCourseForPj(crs)}
+                            className="btn-sscasn-secondary py-2 px-2.5 text-xs font-bold rounded-xl flex items-center justify-center space-x-1.5 active:scale-95"
+                          >
+                            <UserPlus className="w-3.5 h-3.5 text-[#1D70B8]" />
+                            <span>Atur PJ</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleOpenEnrollModal(crs)}
+                            className="py-2 px-2.5 bg-[#EBF5FF] hover:bg-sky-100 text-[#1D70B8] text-xs font-bold rounded-xl border border-[#D0E4F7] transition-all flex items-center justify-center space-x-1.5 active:scale-95"
+                          >
+                            <Users className="w-3.5 h-3.5 text-[#1D70B8]" />
+                            <span>Peserta ({crs.enrolledStudentNims && crs.enrolledStudentNims.length > 0 ? crs.enrolledStudentNims.length : students.length})</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteCourse(crs)}
+                            className="py-2 px-2.5 bg-[#FFF1F2] hover:bg-rose-100 text-[#E11D48] text-xs font-bold rounded-xl border border-rose-200 transition-all flex items-center justify-center space-x-1.5 active:scale-95"
+                          >
+                            <Trash2 className="w-3.5 h-3.5 text-[#E11D48]" />
+                            <span>Hapus MK</span>
+                          </button>
+                        </div>
+                      </div>
                     );
                   })}
                 </div>
-
-                {/* Calendar Legend */}
-                <div className="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between text-[11px] text-stone-500 gap-2">
-                  <div className="flex items-center space-x-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                    <span>Ada Sesi Absensi</span>
-                  </div>
-                  <div className="flex items-center space-x-1.5">
-                    <span className="w-2.5 h-2.5 rounded-md border-2 border-amber-400 bg-amber-50" />
-                    <span>Hari Ini</span>
-                  </div>
-                  <div className="flex items-center space-x-1.5">
-                    <span className="w-2.5 h-2.5 rounded-md bg-[#9d5f2f]" />
-                    <span>Terpilih</span>
-                  </div>
-                </div>
               </div>
+            )}
 
-              {/* RIGHT COLUMN: ATTENDANCE REVISION WORKSPACE */}
-              <div className="lg:col-span-7 space-y-5">
-                {/* Active Date Header Card */}
-                <div className="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-sm space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
+            {/* TAB 2: INTERVENSI KALENDER ABSENSI */}
+            {activeTab === 'REVISI_ABSENSI' && (() => {
+              const calYear = calendarMonth.getFullYear();
+              const calMonth = calendarMonth.getMonth();
+              const MONTH_NAMES_ID = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+              ];
+              const DAY_NAMES_SHORT = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+              const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+              const firstDayIdx = (new Date(calYear, calMonth, 1).getDay() + 6) % 7;
+
+              const parts = selectedRevDate.split('-').map(Number);
+              const selDateObj = parts.length === 3 ? new Date(parts[0], parts[1] - 1, parts[2]) : new Date();
+              const INDO_DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+              const selDayName = INDO_DAYS[selDateObj.getDay()];
+              const selDateFormatted = `${selDayName}, ${String(selDateObj.getDate()).padStart(2, '0')} ${MONTH_NAMES_ID[selDateObj.getMonth()]} ${selDateObj.getFullYear()}`;
+
+              const dateSessions = sessions.filter((s) => s.date === selectedRevDate);
+
+              const relevantCourses = courses.filter(
+                (c) =>
+                  c.day.toLowerCase().trim() === selDayName.toLowerCase().trim() ||
+                  dateSessions.some((s) => s.courseId === c.id)
+              );
+
+              const activeRevCourse =
+                relevantCourses.find((c) => c.id === selectedRevCourseId) ||
+                relevantCourses[0] ||
+                courses[0];
+
+              const activeRevSession =
+                dateSessions.find((s) => s.courseId === activeRevCourse?.id) || null;
+
+              const activeRevRecords = activeRevSession
+                ? records.filter((r) => r.sessionId === activeRevSession.id)
+                : [];
+
+              const activeCourseStudents = (() => {
+                if (!activeRevCourse) return students;
+                if (activeRevCourse.enrolledStudentNims && activeRevCourse.enrolledStudentNims.length > 0) {
+                  const cleanSet = new Set(activeRevCourse.enrolledStudentNims.map((n) => (n || '').trim()));
+                  return students.filter((s) => cleanSet.has((s?.nim || '').trim()));
+                }
+                return students;
+              })();
+
+              let hadirCount = 0;
+              let izinCount = 0;
+              let sakitCount = 0;
+              let dispensasiCount = 0;
+              let alpaCount = 0;
+
+              activeCourseStudents.forEach((st) => {
+                const r = activeRevRecords.find((rec) => rec.studentNim.trim() === st.nim.trim());
+                const stt = r ? r.status : 'ALPA';
+                if (stt === 'HADIR') hadirCount++;
+                else if (stt === 'IZIN') izinCount++;
+                else if (stt === 'SAKIT') sakitCount++;
+                else if (stt === 'DISPENSASI') dispensasiCount++;
+                else alpaCount++;
+              });
+
+              const handlePrevMonth = () => {
+                setCalendarMonth(new Date(calYear, calMonth - 1, 1));
+              };
+
+              const handleNextMonth = () => {
+                setCalendarMonth(new Date(calYear, calMonth + 1, 1));
+              };
+
+              const handleJumpToday = () => {
+                const now = new Date();
+                setCalendarMonth(now);
+                setSelectedRevDate(getLocalDateString(now));
+              };
+
+              const handleStatusClick = (studentNim: string, newStatus: AttendanceStatus, notes?: string) => {
+                if (!activeRevSession || !activeRevCourse) return;
+                appStore.setAttendanceRecord(
+                  activeRevSession.id,
+                  activeRevCourse.id,
+                  studentNim,
+                  newStatus,
+                  'ADMIN (Revisi)',
+                  notes
+                );
+                setToastRev(`Presensi NIM ${studentNim} direvisi menjadi ${newStatus}!`);
+                setTimeout(() => setToastRev(null), 3000);
+              };
+
+              const handleMarkAllHadir = () => {
+                if (!activeRevSession || !activeRevCourse) return;
+                appStore.batchMarkAll(activeRevSession.id, activeRevCourse.id, 'HADIR', 'ADMIN (Revisi)');
+                setToastRev(`Semua ${activeCourseStudents.length} mahasiswa ditandai HADIR!`);
+                setTimeout(() => setToastRev(null), 3000);
+              };
+
+              const handleCreateSessionForDate = () => {
+                if (!activeRevCourse) return;
+                const courseSessions = sessions.filter((s) => s.courseId === activeRevCourse.id);
+                const nextMeetingNumber = courseSessions.length + 1;
+                const timeParts = activeRevCourse.time.replace('WIB', '').split('-');
+                const startTime = timeParts[0]?.trim() || '08:00';
+                const endTime = timeParts[1]?.trim() || '09:40';
+
+                const created = appStore.createSession({
+                  courseId: activeRevCourse.id,
+                  meetingNumber: nextMeetingNumber,
+                  date: selectedRevDate,
+                  startTime,
+                  endTime,
+                  topic: `Perkuliahan Pertemuan ke-${nextMeetingNumber}`,
+                  dosenPresent: true,
+                  isOpenForSelfCheckin: false,
+                  createdByNim: auth.nim || 'ADMIN',
+                });
+
+                appStore.batchMarkAll(created.id, activeRevCourse.id, 'HADIR', 'ADMIN (Revisi)');
+                setSelectedRevCourseId(activeRevCourse.id);
+                setToastRev(`Sesi pertemuan ke-${nextMeetingNumber} berhasil dibuat untuk tanggal ${selectedRevDate}!`);
+                setTimeout(() => setToastRev(null), 3000);
+              };
+
+              const handleDeleteRevSession = () => {
+                if (!activeRevSession) return;
+                if (confirm(`Hapus sesi pertemuan tanggal ${selectedRevDate} untuk mata kuliah ${activeRevCourse.name}?`)) {
+                  appStore.deleteSession(activeRevSession.id);
+                  setToastRev('Sesi pertemuan berhasil dihapus.');
+                  setTimeout(() => setToastRev(null), 3000);
+                }
+              };
+
+              const filteredRevStudents = activeCourseStudents
+                .filter(
+                  (s) =>
+                    s.name.toLowerCase().includes(searchRevStudent.toLowerCase()) ||
+                    s.nim.includes(searchRevStudent)
+                )
+                .sort((a, b) => a.nim.trim().localeCompare(b.nim.trim(), undefined, { numeric: true }));
+
+              return (
+                <div className="space-y-6">
+                  {/* Toast Feedback */}
+                  {toastRev && (
+                    <div className="p-4 bg-emerald-600 text-white rounded-2xl shadow-lg flex items-center justify-between text-xs font-bold animate-fade-in">
                       <div className="flex items-center space-x-2">
-                        <span className="text-xs font-black px-3 py-1 rounded-full bg-[#9d5f2f] text-white">
-                          📅 {selDateFormatted}
-                        </span>
-                        <span className="text-xs font-bold text-stone-500">
-                          {dateSessions.length} Sesi Terbuka
-                        </span>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-200" />
+                        <span>{toastRev}</span>
                       </div>
-                      <h3 className="text-base sm:text-lg font-black text-stone-900 mt-2">
-                        Jadwal & Presensi Hari {selDayName}
-                      </h3>
+                      <button onClick={() => setToastRev(null)} className="text-white/80 hover:text-white">✕</button>
+                    </div>
+                  )}
+
+                  {/* Header Bersih & Rapi */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <h1 className="text-2xl font-extrabold text-[#0F2942] tracking-tight">
+                        Kalender Intervensi Presensi
+                      </h1>
+                      <p className="text-xs text-slate-500 mt-0.5 font-medium">
+                        Pilih tanggal untuk melihat jadwal dan mengoreksi data presensi perkuliahan.
+                      </p>
                     </div>
 
-                    {/* Quick Date Picker */}
                     <div className="flex items-center space-x-2">
-                      <span className="text-xs text-stone-500 font-medium">Ubah Tanggal:</span>
-                      <input
-                        type="date"
-                        value={selectedRevDate}
-                        onChange={(e) => {
-                          if (e.target.value) {
-                            setSelectedRevDate(e.target.value);
-                            setSelectedRevCourseId('');
-                          }
-                        }}
-                        className="bg-stone-50 border border-stone-300 rounded-xl px-2 py-1 text-xs font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#9d5f2f]"
-                      />
+                      <button
+                        onClick={handleJumpToday}
+                        className="btn-sscasn-secondary px-4 py-2 text-xs font-bold rounded-full flex items-center space-x-1.5 active:scale-95"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 text-[#1D70B8]" />
+                        <span>Lompat ke Hari Ini</span>
+                      </button>
                     </div>
                   </div>
 
-                  {/* Course Selector for Selected Day */}
-                  {relevantCourses.length === 0 ? (
-                    <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-center text-xs text-stone-500">
-                      Tidak ada jadwal kuliah reguler pada hari {selDayName}. Anda dapat memilih mata kuliah lain di bawah jika ada kelas pengganti.
-                    </div>
-                  ) : (
-                    <div>
-                      <span className="text-xs font-bold text-stone-700 block mb-2">
-                        Pilih Mata Kuliah Hari {selDayName}:
-                      </span>
-                      <div className="flex flex-wrap gap-2">
-                        {relevantCourses.map((c) => {
-                          const isCur = c.id === activeRevCourse?.id;
-                          const hasSess = dateSessions.some((s) => s.courseId === c.id);
+                  {/* Layout Grid: Left Calendar Widget + Right Intervention Workspace */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    {/* LEFT COLUMN: INTERACTIVE MONTHLY CALENDAR */}
+                    <div className="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs space-y-4">
+                      {/* Calendar Navigation Header */}
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <h3 className="text-base font-extrabold text-[#0F2942]">
+                            {MONTH_NAMES_ID[calMonth]} {calYear}
+                          </h3>
+                          <p className="text-[11px] text-slate-400 font-medium">Pilih tanggal perkuliahan</p>
+                        </div>
+                        <div className="flex items-center space-x-1">
+                          <button
+                            onClick={handlePrevMonth}
+                            className="p-2 rounded-xl hover:bg-[#EBF5FF] text-slate-600 hover:text-[#1D70B8] transition-colors"
+                            title="Bulan Sebelumnya"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                          </button>
+                          <button
+                            onClick={handleNextMonth}
+                            className="p-2 rounded-xl hover:bg-[#EBF5FF] text-slate-600 hover:text-[#1D70B8] transition-colors"
+                            title="Bulan Berikutnya"
+                          >
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Day Names Header */}
+                      <div className="grid grid-cols-7 gap-1 text-center font-bold text-[11px] text-slate-400 py-1 border-b border-slate-100">
+                        {DAY_NAMES_SHORT.map((dn, idx) => (
+                          <div key={idx} className={idx >= 5 ? 'text-rose-500' : ''}>{dn}</div>
+                        ))}
+                      </div>
+
+                      {/* Calendar Days Grid */}
+                      <div className="grid grid-cols-7 gap-1.5 pt-1">
+                        {Array.from({ length: firstDayIdx }).map((_, i) => (
+                          <div key={`empty-${i}`} className="h-10 rounded-xl bg-slate-50/70" />
+                        ))}
+
+                        {Array.from({ length: daysInMonth }).map((_, i) => {
+                          const dayNum = i + 1;
+                          const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+                          const isSelected = dateStr === selectedRevDate;
+                          const isToday = dateStr === getLocalDateString();
+                          const daySessions = sessions.filter((s) => s.date === dateStr);
+                          const hasSession = daySessions.length > 0;
 
                           return (
                             <button
-                              key={c.id}
-                              onClick={() => setSelectedRevCourseId(c.id)}
-                              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 ${
-                                isCur
-                                  ? 'bg-stone-900 text-white shadow-md'
-                                  : 'bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-200'
+                              key={dateStr}
+                              onClick={() => {
+                                setSelectedRevDate(dateStr);
+                                setSelectedRevCourseId('');
+                              }}
+                              className={`h-11 rounded-xl flex flex-col items-center justify-center relative transition-all text-xs font-bold ${
+                                isSelected
+                                  ? 'bg-[#1D70B8] text-white shadow-md shadow-[#1D70B8]/25 scale-105 z-10'
+                                  : isToday
+                                  ? 'bg-[#EBF5FF] text-[#1D70B8] border-2 border-[#1D70B8] hover:bg-sky-100'
+                                  : hasSession
+                                  ? 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200'
+                                  : 'hover:bg-slate-100 text-slate-700'
                               }`}
                             >
-                              <span>{c.name}</span>
-                              {hasSess ? (
-                                <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-500 text-white font-black">
-                                  ✓ Sesi Ada
-                                </span>
-                              ) : (
-                                <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-stone-200 text-stone-600">
-                                  Kosong
-                                </span>
+                              <span>{dayNum}</span>
+                              {hasSession && (
+                                <span
+                                  className={`w-1.5 h-1.5 rounded-full mt-0.5 ${
+                                    isSelected ? 'bg-sky-200' : 'bg-emerald-600'
+                                  }`}
+                                  title={`${daySessions.length} sesi absensi`}
+                                />
                               )}
                             </button>
                           );
                         })}
                       </div>
-                    </div>
-                  )}
-                </div>
 
-                {/* ACTIVE COURSE INTERVENTION WORKSPACE */}
-                {activeRevCourse && (
-                  <div className="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-sm space-y-5">
-                    {/* Course Details & Actions Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900">
-                            {activeRevCourse.code} • {activeRevCourse.sks} SKS
-                          </span>
-                          <span className="text-xs text-stone-500 font-mono">
-                            {activeRevCourse.time} • {activeRevCourse.room}
-                          </span>
+                      {/* Calendar Legend */}
+                      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-[11px] text-slate-500 gap-2 font-medium">
+                        <div className="flex items-center space-x-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                          <span>Ada Sesi Absensi</span>
                         </div>
-                        <h4 className="text-base font-black text-stone-900 mt-1">
-                          {activeRevCourse.name}
-                        </h4>
-                        <p className="text-xs text-stone-500">
-                          Dosen Pengampu: <strong>{activeRevCourse.dosen}</strong>
-                        </p>
+                        <div className="flex items-center space-x-1.5">
+                          <span className="w-2.5 h-2.5 rounded-md border-2 border-[#1D70B8] bg-[#EBF5FF]" />
+                          <span>Hari Ini</span>
+                        </div>
+                        <div className="flex items-center space-x-1.5">
+                          <span className="w-2.5 h-2.5 rounded-md bg-[#1D70B8]" />
+                          <span>Terpilih</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* RIGHT COLUMN: ATTENDANCE REVISION WORKSPACE */}
+                    <div className="lg:col-span-7 space-y-5">
+                      {/* Active Date Header Card */}
+                      <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs space-y-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <div>
+                            <div className="flex items-center space-x-2">
+                              <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#1D70B8] text-white">
+                                {selDateFormatted}
+                              </span>
+                              <span className="text-xs font-semibold text-slate-500">
+                                {dateSessions.length} Sesi Terbuka
+                              </span>
+                            </div>
+                            <h3 className="text-base sm:text-lg font-extrabold text-[#0F2942] mt-2">
+                              Jadwal & Presensi Hari {selDayName}
+                            </h3>
+                          </div>
+
+                          {/* Quick Date Picker */}
+                          <div className="flex items-center space-x-2">
+                            <span className="text-xs text-slate-500 font-semibold">Ubah Tanggal:</span>
+                            <input
+                              type="date"
+                              value={selectedRevDate}
+                              onChange={(e) => {
+                                if (e.target.value) {
+                                  setSelectedRevDate(e.target.value);
+                                  setSelectedRevCourseId('');
+                                }
+                              }}
+                              className="bg-[#F4F7FA] border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F2942] focus:outline-none focus:border-[#1D70B8]"
+                            />
+                          </div>
+                        </div>
+
+                        {/* Course Selector for Selected Day */}
+                        {relevantCourses.length === 0 ? (
+                          <div className="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200 text-center text-xs text-slate-500">
+                            Tidak ada jadwal kuliah reguler pada hari {selDayName}. Anda dapat memilih mata kuliah lain di bawah jika ada kelas pengganti.
+                          </div>
+                        ) : (
+                          <div>
+                            <span className="text-xs font-bold text-slate-700 block mb-2">
+                              Pilih Mata Kuliah Hari {selDayName}:
+                            </span>
+                            <div className="flex flex-wrap gap-2">
+                              {relevantCourses.map((c) => {
+                                const isCur = c.id === activeRevCourse?.id;
+                                const hasSess = dateSessions.some((s) => s.courseId === c.id);
+
+                                return (
+                                  <button
+                                    key={c.id}
+                                    onClick={() => setSelectedRevCourseId(c.id)}
+                                    className={`px-3.5 py-2 rounded-full text-xs font-bold transition-all flex items-center space-x-2 ${
+                                      isCur
+                                        ? 'bg-[#0B3B66] text-white shadow-xs'
+                                        : 'bg-[#F4F7FA] hover:bg-[#EBF5FF] text-slate-700 hover:text-[#1D70B8] border border-slate-200'
+                                    }`}
+                                  >
+                                    <span>{c.name}</span>
+                                    {hasSess ? (
+                                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500 text-white font-extrabold">
+                                        Sesi Ada
+                                      </span>
+                                    ) : (
+                                      <span className={`px-2 py-0.5 rounded-full text-[10px] ${isCur ? 'bg-white/15 text-slate-200' : 'bg-white text-slate-500 border border-slate-200'}`}>
+                                        Kosong
+                                      </span>
+                                    )}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
                       </div>
 
-                      {/* Export / Print Actions if session exists */}
-                      {activeRevSession && (
-                        <div className="flex flex-wrap items-center gap-2">
-                          <button
-                            onClick={() => setShowRevPrintModal(true)}
-                            className="px-3 py-1.5 bg-stone-900 hover:bg-black text-white text-xs font-semibold rounded-xl transition-all flex items-center space-x-1.5 shadow-xs"
-                          >
-                            <Printer className="w-3.5 h-3.5 text-amber-400" />
-                            <span>Cetak PDF</span>
-                          </button>
-                          <button
-                            onClick={() =>
-                              exportSingleSessionCsv(
-                                activeRevCourse,
-                                activeRevSession,
-                                activeCourseStudents,
-                                activeRevRecords
-                              )
-                            }
-                            className="px-3 py-1.5 bg-white border border-stone-300 hover:bg-stone-50 text-stone-700 text-xs font-semibold rounded-xl shadow-xs transition-colors flex items-center space-x-1.5"
-                          >
-                            <Download className="w-3.5 h-3.5 text-emerald-700" />
-                            <span>Unduh CSV</span>
-                          </button>
+                      {/* ACTIVE COURSE INTERVENTION WORKSPACE */}
+                      {activeRevCourse && (
+                        <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs space-y-5">
+                          {/* Course Details & Actions Header */}
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                            <div>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
+                                  {activeRevCourse.code} • {activeRevCourse.sks} SKS
+                                </span>
+                                <span className="text-xs text-slate-500 font-mono font-semibold">
+                                  {activeRevCourse.time} • {activeRevCourse.room}
+                                </span>
+                              </div>
+                              <h4 className="text-base font-extrabold text-[#0F2942] mt-1.5">
+                                {activeRevCourse.name}
+                              </h4>
+                              <p className="text-xs text-slate-500">
+                                Dosen Pengampu: <strong className="text-slate-700">{activeRevCourse.dosen}</strong>
+                              </p>
+                            </div>
+
+                            {/* Export / Print Actions if session exists */}
+                            {activeRevSession && (
+                              <div className="flex flex-wrap items-center gap-2">
+                                <button
+                                  onClick={() => setShowRevPrintModal(true)}
+                                  className="px-3.5 py-1.5 bg-[#0B3B66] hover:bg-[#092d4f] text-white text-xs font-bold rounded-full transition-all flex items-center space-x-1.5 shadow-2xs"
+                                >
+                                  <Printer className="w-3.5 h-3.5 text-sky-300" />
+                                  <span>Cetak PDF</span>
+                                </button>
+                                <button
+                                  onClick={() =>
+                                    exportSingleSessionCsv(
+                                      activeRevCourse,
+                                      activeRevSession,
+                                      activeCourseStudents,
+                                      activeRevRecords
+                                    )
+                                  }
+                                  className="btn-sscasn-secondary px-3.5 py-1.5 text-xs font-bold rounded-full flex items-center space-x-1.5"
+                                >
+                                  <Download className="w-3.5 h-3.5 text-emerald-600" />
+                                  <span>Unduh CSV</span>
+                                </button>
+                              </div>
+                            )}
+                          </div>
+
+                          {/* CASE 1: SESSION EXISTS */}
+                          {activeRevSession ? (
+                            <div className="space-y-4">
+                              {/* Session Metadata Banner */}
+                              <div className="p-4 rounded-xl bg-[#EBF5FF]/70 border border-[#D0E4F7] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                                <div>
+                                  <div className="flex items-center space-x-2 font-bold text-[#0F2942]">
+                                    <span className="px-2.5 py-0.5 rounded-full bg-[#1D70B8] text-white text-[11px]">
+                                      Pertemuan Ke-{activeRevSession.meetingNumber}
+                                    </span>
+                                    <span>{activeRevSession.topic}</span>
+                                  </div>
+                                  <p className="text-slate-600 text-[11px] mt-1 font-medium">
+                                    Waktu: {activeRevSession.startTime} - {activeRevSession.endTime} WIB • Dosen Hadir: {activeRevSession.dosenPresent ? 'Ya' : 'Tidak'}
+                                  </p>
+                                </div>
+
+                                <div className="flex items-center space-x-2">
+                                  <button
+                                    onClick={handleDeleteRevSession}
+                                    className="px-3 py-1.5 text-[#E11D48] bg-white hover:bg-rose-50 border border-rose-200 rounded-full text-xs font-bold transition-colors flex items-center space-x-1"
+                                    title="Hapus sesi ini"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                    <span>Hapus Sesi</span>
+                                  </button>
+                                </div>
+                              </div>
+
+                              {/* Status Summary Counters & Bulk Mark Hadir */}
+                              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F4F7FA] border border-slate-200">
+                                <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                                  <span className="font-bold text-slate-600 mr-1 text-[11px]">Rekap:</span>
+                                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-[11px]">
+                                    Hadir: {hadirCount}
+                                  </span>
+                                  <span className="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 font-bold text-[11px]">
+                                    Izin: {izinCount}
+                                  </span>
+                                  <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[11px]">
+                                    Sakit: {sakitCount}
+                                  </span>
+                                  <span className="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-900 font-bold text-[11px]">
+                                    Dispen: {dispensasiCount}
+                                  </span>
+                                  <span className="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 font-bold text-[11px]">
+                                    Alfa: {alpaCount}
+                                  </span>
+                                </div>
+
+                                <button
+                                  onClick={handleMarkAllHadir}
+                                  className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full text-xs font-bold transition-all shadow-2xs flex items-center space-x-1.5 self-start sm:self-auto"
+                                >
+                                  <Check className="w-3.5 h-3.5" />
+                                  <span>Tandai Semua Hadir</span>
+                                </button>
+                              </div>
+
+                              {/* Student Search */}
+                              <div className="relative">
+                                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                                <input
+                                  type="text"
+                                  placeholder="Cari nama atau NIM mahasiswa yang ingin direvisi..."
+                                  value={searchRevStudent}
+                                  onChange={(e) => setSearchRevStudent(e.target.value)}
+                                  className="w-full pl-9 pr-4 py-2 rounded-full bg-[#F4F7FA] border border-slate-200 text-xs focus:bg-white focus:border-[#1D70B8] focus:outline-none"
+                                />
+                              </div>
+
+                              {/* Student Attendance List Table for Revision */}
+                              <div className="border border-slate-200 rounded-2xl overflow-hidden">
+                                <div className="max-h-96 overflow-y-auto">
+                                  <table className="w-full text-left text-xs">
+                                    <thead className="bg-[#F4F7FA] text-slate-600 font-bold uppercase tracking-wider text-[10px] sticky top-0 z-10 border-b border-slate-200">
+                                      <tr>
+                                        <th className="py-2.5 px-3 text-center w-10">No</th>
+                                        <th className="py-2.5 px-3 w-28">NIM</th>
+                                        <th className="py-2.5 px-3">Nama Mahasiswa</th>
+                                        <th className="py-2.5 px-3 text-center w-12">L/P</th>
+                                        <th className="py-2.5 px-3 text-center">Intervensi Status</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-slate-100 bg-white">
+                                      {filteredRevStudents.map((st, index) => {
+                                        const rec = activeRevRecords.find(
+                                          (r) => r.studentNim.trim() === st.nim.trim()
+                                        );
+                                        const curStatus = rec ? rec.status : 'ALPA';
+
+                                        return (
+                                          <tr key={st.nim} className="hover:bg-[#F8FAFC] transition-colors">
+                                            <td className="py-2.5 px-3 text-center text-slate-400 text-[11px]">
+                                              {index + 1}
+                                            </td>
+                                            <td className="py-2.5 px-3 font-mono text-[#1D70B8] font-bold">
+                                              {st.nim}
+                                            </td>
+                                            <td className="py-2.5 px-3 font-semibold text-[#0F2942]">
+                                              <div>{st.name}</div>
+                                              {rec?.verifiedBy && (
+                                                <span className="text-[10px] font-normal text-slate-400">
+                                                  Oleh: {rec.verifiedBy}
+                                                </span>
+                                              )}
+                                            </td>
+                                            <td className="py-2.5 px-3 text-center text-slate-500 font-semibold text-[11px]">
+                                              {st.gender}
+                                            </td>
+                                            <td className="py-2 px-3 text-center">
+                                              <div className="inline-flex items-center gap-1 bg-[#F4F7FA] p-1 rounded-xl border border-slate-200">
+                                                {(['HADIR', 'IZIN', 'SAKIT', 'DISPENSASI', 'ALPA'] as AttendanceStatus[]).map((statusOption) => {
+                                                  const isSelected = curStatus === statusOption;
+                                                  return (
+                                                    <button
+                                                      key={statusOption}
+                                                      onClick={() => handleStatusClick(st.nim, statusOption, rec?.notes)}
+                                                      className={`px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all ${
+                                                        isSelected
+                                                          ? statusOption === 'HADIR'
+                                                            ? 'bg-emerald-600 text-white shadow-2xs'
+                                                            : statusOption === 'IZIN'
+                                                            ? 'bg-[#1D70B8] text-white shadow-2xs'
+                                                            : statusOption === 'SAKIT'
+                                                            ? 'bg-amber-500 text-white shadow-2xs'
+                                                            : statusOption === 'DISPENSASI'
+                                                            ? 'bg-purple-600 text-white shadow-2xs'
+                                                            : 'bg-[#E11D48] text-white shadow-2xs'
+                                                          : 'text-slate-600 hover:text-[#0F2942] hover:bg-white'
+                                                      }`}
+                                                    >
+                                                      {statusOption === 'DISPENSASI' ? 'DISPEN' : statusOption}
+                                                    </button>
+                                                  );
+                                                })}
+                                              </div>
+                                            </td>
+                                          </tr>
+                                        );
+                                      })}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            </div>
+                          ) : (
+                            /* CASE 2: NO SESSION YET FOR THIS COURSE ON SELECTED DATE */
+                            <div className="py-12 px-6 rounded-2xl border-2 border-dashed border-slate-200 text-center space-y-4 bg-[#F8FAFC]">
+                              <div className="w-12 h-12 rounded-2xl bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] flex items-center justify-center mx-auto">
+                                <CalendarDays className="w-6 h-6" />
+                              </div>
+                              <div>
+                                <h4 className="text-base font-extrabold text-[#0F2942]">
+                                  Belum Ada Sesi Presensi Tercatat
+                                </h4>
+                                <p className="text-xs text-slate-500 max-w-md mx-auto mt-1">
+                                  Mata kuliah <strong className="text-[#0F2942]">{activeRevCourse.name}</strong> belum memiliki berita acara atau lembar presensi pada tanggal <strong className="text-[#0F2942]">{selDateFormatted}</strong>.
+                                </p>
+                              </div>
+                              <button
+                                onClick={handleCreateSessionForDate}
+                                className="btn-sscasn-primary px-5 py-2.5 text-xs font-bold rounded-full inline-flex items-center space-x-2"
+                              >
+                                <Plus className="w-4 h-4" />
+                                <span>Buka / Buat Sesi Presensi untuk Tanggal Ini</span>
+                              </button>
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
+                  </div>
+                </div>
+              );
+            })()}
 
-                    {/* CASE 1: SESSION EXISTS */}
-                    {activeRevSession ? (
-                      <div className="space-y-4">
-                        {/* Session Metadata Banner */}
-                        <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                          <div>
-                            <div className="flex items-center space-x-2 font-bold text-amber-950">
-                              <span className="px-2 py-0.5 rounded bg-amber-200 text-amber-900">
-                                Pertemuan Ke-{activeRevSession.meetingNumber}
-                              </span>
-                              <span>{activeRevSession.topic}</span>
+            {/* TAB 3: WHITELIST MAHASISWA & UPLOAD PDF */}
+            {activeTab === 'STUDENTS' && (
+              <div className="space-y-6">
+                {/* Header Bersih & Rapi */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h1 className="text-2xl font-extrabold text-[#0F2942] tracking-tight">
+                      Whitelist Mahasiswa
+                    </h1>
+                    <p className="text-xs text-slate-500 mt-0.5 font-medium">
+                      Total {students.length} Mahasiswa Terdaftar di HK A 2025
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <button
+                      onClick={() => setShowUploadModal(true)}
+                      className="btn-sscasn-secondary px-4 py-2.5 text-xs font-bold rounded-full flex items-center space-x-1.5 active:scale-95"
+                    >
+                      <Upload className="w-4 h-4 text-[#1D70B8]" />
+                      <span>Unggah PDF / CSV</span>
+                    </button>
+
+                    <button
+                      onClick={() => setShowAddStudentModal(true)}
+                      className="btn-sscasn-primary px-4 py-2.5 text-xs font-bold rounded-full flex items-center space-x-1.5 active:scale-95"
+                    >
+                      <Plus className="w-4 h-4" />
+                      <span>Tambah Mahasiswa</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Student Table Card */}
+                <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+                  <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="relative w-full sm:w-72">
+                      <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="text"
+                        placeholder="Cari nama atau NIM mahasiswa..."
+                        value={searchStudent}
+                        onChange={(e) => setSearchStudent(e.target.value)}
+                        className="w-full pl-9 pr-3 py-2 text-xs rounded-full bg-[#F4F7FA] border border-slate-200 focus:bg-white focus:outline-none focus:border-[#1D70B8]"
+                      />
+                    </div>
+                    <span className="text-xs text-slate-500 font-medium">
+                      Total: <strong className="text-[#0F2942]">{students.length} Mahasiswa</strong> Terdaftar
+                    </span>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs border-collapse">
+                      <thead>
+                        <tr className="bg-[#F4F7FA] border-b border-slate-200 text-slate-600 font-bold uppercase text-[11px]">
+                          <th className="py-3 px-3 text-center w-12">No</th>
+                          <th className="py-3 px-3 w-32">NIM</th>
+                          <th className="py-3 px-3">Nama Lengkap</th>
+                          <th className="py-3 px-3 text-center w-14">L/P</th>
+                          <th className="py-3 px-3 text-center w-28">Status PIN</th>
+                          <th className="py-3 px-3">PJ Mata Kuliah</th>
+                          <th className="py-3 px-3 text-center w-36">Tindakan</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {filteredStudents.map((st, idx) => {
+                          const pjForCourses = courses.filter((c) => c.pjNims.includes(st.nim));
+
+                          return (
+                            <tr key={st.nim} className="hover:bg-[#EBF5FF]/40 transition-colors">
+                              <td className="py-3 px-3 text-center text-slate-400 font-mono">
+                                {idx + 1}
+                              </td>
+                              <td className="py-3 px-3 font-mono font-bold text-[#1D70B8]">
+                                {st.nim}
+                              </td>
+                              <td className="py-3 px-3 font-bold text-[#0F2942]">
+                                {st.name}
+                              </td>
+                              <td className="py-3 px-3 text-center text-slate-500 font-semibold">
+                                {st.gender}
+                              </td>
+                              <td className="py-3 px-3 text-center">
+                                {st.isPinSet ? (
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                                    PIN Aktif
+                                  </span>
+                                ) : (
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">
+                                    Belum Dibuat
+                                  </span>
+                                )}
+                              </td>
+                              <td className="py-3 px-3">
+                                {pjForCourses.length === 0 ? (
+                                  <span className="text-slate-400 text-[11px]">-</span>
+                                ) : (
+                                  <div className="flex flex-wrap gap-1">
+                                    {pjForCourses.map((c) => (
+                                      <span
+                                        key={c.id}
+                                        className="px-2.5 py-0.5 bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] rounded-full text-[10px] font-bold"
+                                      >
+                                        {c.name}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
+                              </td>
+                              <td className="py-3 px-3 text-center">
+                                <div className="inline-flex items-center space-x-1.5">
+                                  {st.isPinSet && (
+                                    <button
+                                      onClick={() => handleResetPin(st)}
+                                      title="Reset PIN Keamanan (Beri kesempatan mahasiswa buat PIN baru)"
+                                      className="p-1.5 text-slate-500 hover:text-[#1D70B8] hover:bg-[#EBF5FF] rounded-lg transition-colors"
+                                    >
+                                      <RotateCcw className="w-3.5 h-3.5" />
+                                    </button>
+                                  )}
+                                  <button
+                                    onClick={() => handleDeleteStudent(st)}
+                                    title="Hapus dari Whitelist"
+                                    className="p-1.5 text-slate-400 hover:text-[#E11D48] hover:bg-rose-50 rounded-lg transition-colors"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 4: PENGUMUMAN KELAS */}
+            {activeTab === 'ANNOUNCEMENTS' && (
+              <div className="space-y-6">
+                {/* Header Bersih & Rapi */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h1 className="text-2xl font-extrabold text-[#0F2942] tracking-tight">
+                      Papan Pengumuman Kelas
+                    </h1>
+                    <p className="text-xs text-slate-500 mt-0.5 font-medium">
+                      {announcements.length} Pengumuman Terbit
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setShowAnnModal(true)}
+                    className="btn-sscasn-primary px-4 py-2.5 text-xs font-bold rounded-full flex items-center space-x-1.5 active:scale-95 w-fit"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>Buat Pengumuman Baru</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {announcements.map((ann) => (
+                    <div
+                      key={ann.id}
+                      className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between text-xs mb-2.5">
+                          <span className="font-bold px-2.5 py-0.5 rounded-full text-[10px] bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
+                            {ann.category}
+                          </span>
+                          <span className="text-slate-400 font-mono text-[11px]">{ann.date}</span>
+                        </div>
+                        <h3 className="font-extrabold text-sm text-[#0F2942] mb-1.5">{ann.title}</h3>
+                        <p className="text-xs text-slate-600 leading-relaxed">{ann.content}</p>
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                        <span>Diposting oleh: {ann.author}</span>
+                        <button
+                          onClick={() => appStore.deleteAnnouncement(ann.id)}
+                          className="text-slate-400 hover:text-[#E11D48] p-1 rounded-lg hover:bg-rose-50 transition-colors"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* TAB 5: PENGATURAN & BACKUP */}
+            {activeTab === 'SETTINGS' && (
+              <div className="space-y-6">
+                {/* Header Bersih & Rapi */}
+                <div>
+                  <h1 className="text-2xl font-extrabold text-[#0F2942] tracking-tight">
+                    Pengaturan & Pencadangan Data
+                  </h1>
+                  <p className="text-xs text-slate-500 mt-0.5 font-medium">
+                    Kelola semester akademik berjalan, keamanan password admin, dan pencadangan basis data.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Semester Setting */}
+                  <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs space-y-4">
+                    <div>
+                      <h3 className="text-base font-extrabold text-[#0F2942]">Pengaturan Semester Akademik</h3>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        Semester aktif saat ini:{' '}
+                        <span className="font-bold text-[#1D70B8] bg-[#EBF5FF] border border-[#D0E4F7] px-2.5 py-0.5 rounded-full">
+                          Semester {activeSemester}
+                        </span>
+                      </p>
+                    </div>
+
+                    {semesterNotice && (
+                      <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-semibold">
+                        {semesterNotice}
+                      </div>
+                    )}
+
+                    <div className="space-y-3 text-xs">
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">Pilih Semester Berjalan</label>
+                        <select
+                          value={activeSemester}
+                          onChange={(e) => setActiveSemester(Number(e.target.value))}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] text-[#0F2942] font-semibold bg-white"
+                        >
+                          {[1, 2, 3, 4, 5, 6, 7, 8].map((sem) => (
+                            <option key={sem} value={sem}>
+                              Semester {sem} {sem === 3 ? '(Semester Sekarang)' : ''}
+                            </option>
+                          ))}
+                        </select>
+                        <p className="text-[11px] text-slate-400 mt-1">
+                          Mengubah semester di sini akan otomatis memperbarui statistik beranda dan header website untuk semester depan.
+                        </p>
+                      </div>
+                      <button
+                        onClick={async () => {
+                          await appStore.setActiveSemester(activeSemester);
+                          setSemesterNotice(`Semester berhasil diubah menjadi Semester ${activeSemester}!`);
+                          setTimeout(() => setSemesterNotice(null), 3500);
+                        }}
+                        className="btn-sscasn-primary px-5 py-2.5 font-bold rounded-full"
+                      >
+                        Simpan Semester Aktif
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Change Admin PIN */}
+                  <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs space-y-4">
+                    <div>
+                      <h3 className="text-base font-extrabold text-[#0F2942]">Ganti Password Master Admin</h3>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        Password saat ini:{' '}
+                        <code className="bg-[#F4F7FA] border border-slate-200 px-2 py-0.5 rounded font-mono text-[#0F2942]">
+                          {adminPin}
+                        </code>
+                      </p>
+                    </div>
+
+                    {pinNotice && (
+                      <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-semibold">
+                        {pinNotice}
+                      </div>
+                    )}
+
+                    <div className="space-y-3 text-xs">
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">Password Admin Baru</label>
+                        <input
+                          type="text"
+                          placeholder="Masukkan password baru..."
+                          value={newMasterPin}
+                          onChange={(e) => setNewMasterPin(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] font-mono"
+                        />
+                      </div>
+                      <button
+                        onClick={() => {
+                          if (newMasterPin.trim().length < 4) {
+                            alert('Password admin minimal 4 karakter.');
+                            return;
+                          }
+                          appStore.setAdminPin(newMasterPin.trim());
+                          setPinNotice('Password Admin Master berhasil diperbarui!');
+                          setNewMasterPin('');
+                        }}
+                        className="px-5 py-2.5 bg-[#0B3B66] hover:bg-[#092d4f] text-white font-bold rounded-full transition-colors"
+                      >
+                        Simpan Password Baru
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Database Backup & Restore */}
+                  <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs space-y-4">
+                    <div>
+                      <h3 className="text-base font-extrabold text-[#0F2942]">Pencadangan & Pemulihan Data</h3>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        Simpan seluruh basis data (mahasiswa, PJ, presensi, materi) sebagai file JSON.
+                      </p>
+                    </div>
+
+                    <div className="space-y-3 text-xs">
+                      <button
+                        onClick={() => {
+                          const data = appStore.exportJson();
+                          const blob = new Blob([data], { type: 'application/json' });
+                          const url = URL.createObjectURL(blob);
+                          const a = document.createElement('a');
+                          a.href = url;
+                          a.download = `Backup_HK_A_2025_${new Date().toISOString().split('T')[0]}.json`;
+                          a.click();
+                        }}
+                        className="w-full py-2.5 btn-sscasn-secondary font-bold rounded-full flex items-center justify-center space-x-2"
+                      >
+                        <Download className="w-4 h-4 text-[#1D70B8]" />
+                        <span>Unduh File Cadangan Basis Data (JSON)</span>
+                      </button>
+
+                      <button
+                        onClick={() => {
+                          if (confirm('PERINGATAN: Reset ke data bawaan awal 30 mahasiswa HK A 2025? Perubahan manual akan dikembalikan ke kondisi awal.')) {
+                            appStore.resetToDefault();
+                            alert('Basis data berhasil direset ke data default.');
+                          }
+                        }}
+                        className="w-full py-2.5 border border-rose-200 bg-[#FFF1F2] text-[#E11D48] hover:bg-rose-100 font-bold rounded-full transition-colors"
+                      >
+                        Reset Basis Data ke Kondisi Awal
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* MODAL: ASSIGN PJ FOR A COURSE */}
+            {selectedCourseForPj && (
+              <div className="fixed inset-0 z-50 bg-[#0F2942]/50 backdrop-blur-xs flex items-center justify-center p-4">
+                <div className="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+                  {/* Header */}
+                  <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between">
+                    <div>
+                      <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full text-sky-100 font-bold">
+                        {selectedCourseForPj.code}
+                      </span>
+                      <h3 className="text-base font-extrabold mt-1.5">
+                        Penugasan PJ: {selectedCourseForPj.name}
+                      </h3>
+                      <p className="text-xs text-sky-100/90 mt-0.5">
+                        Centang mahasiswa dari daftar di bawah untuk menjadikannya PJ mata kuliah ini.
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setSelectedCourseForPj(null)}
+                      className="bg-white/95 hover:bg-white text-[#0F2942] w-8 h-8 rounded-xl flex items-center justify-center"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Search Input */}
+                  <div className="p-3 border-b border-slate-200 bg-[#F4F7FA]">
+                    <div className="relative">
+                      <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="text"
+                        placeholder="Cari mahasiswa untuk ditugaskan..."
+                        value={pjModalSearch}
+                        onChange={(e) => setPjModalSearch(e.target.value)}
+                        className="w-full pl-9 pr-3 py-2 text-xs rounded-full border border-slate-200 focus:outline-none focus:border-[#1D70B8] bg-white"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Student Checkbox List */}
+                  <div className="p-4 overflow-y-auto flex-1 space-y-1.5">
+                    {students
+                      .filter(
+                        (s) =>
+                          s.name.toLowerCase().includes(pjModalSearch.toLowerCase()) ||
+                          s.nim.includes(pjModalSearch)
+                      )
+                      .sort((a, b) => a.nim.trim().localeCompare(b.nim.trim(), undefined, { numeric: true }))
+                      .map((st) => {
+                        const isChecked = selectedCourseForPj.pjNims.includes(st.nim);
+
+                        return (
+                          <label
+                            key={st.nim}
+                            className={`flex items-center justify-between p-3 rounded-2xl border cursor-pointer transition-all ${
+                              isChecked
+                                ? 'bg-[#EBF5FF]/80 border-[#1D70B8] text-[#0F2942]'
+                                : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
+                            }`}
+                          >
+                            <div className="flex items-center space-x-3">
+                              <input
+                                type="checkbox"
+                                checked={isChecked}
+                                onChange={() => handleTogglePj(selectedCourseForPj.id, st.nim)}
+                                className="w-4 h-4 rounded text-[#1D70B8] focus:ring-[#1D70B8]"
+                              />
+                              <div>
+                                <p className="font-bold text-xs">{st.name}</p>
+                                <p className="text-[10px] text-slate-400 font-mono">NIM: {st.nim}</p>
+                              </div>
                             </div>
-                            <p className="text-amber-800 text-[11px] mt-1">
-                              Waktu: {activeRevSession.startTime} - {activeRevSession.endTime} WIB • Dosen Hadir: {activeRevSession.dosenPresent ? 'Ya' : 'Tidak'}
-                            </p>
-                          </div>
+                            {isChecked && (
+                              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#1D70B8] text-white">
+                                Ditugaskan PJ
+                              </span>
+                            )}
+                          </label>
+                        );
+                      })}
+                  </div>
 
-                          <div className="flex items-center space-x-2">
-                            <button
-                              onClick={handleDeleteRevSession}
-                              className="px-2.5 py-1 text-rose-700 hover:bg-rose-100 rounded-lg text-xs font-semibold transition-colors flex items-center space-x-1"
-                              title="Hapus sesi ini"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                              <span>Hapus Sesi</span>
-                            </button>
-                          </div>
+                  {/* Footer */}
+                  <div className="p-4 bg-[#F4F7FA] border-t border-slate-200 flex justify-end">
+                    <button
+                      onClick={() => setSelectedCourseForPj(null)}
+                      className="btn-sscasn-primary px-6 py-2 rounded-full text-xs font-bold"
+                    >
+                      Selesai
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* MODAL: UNGGAH PDF / CSV ROSTER */}
+            {showUploadModal && (
+              <div className="fixed inset-0 z-50 bg-[#0F2942]/50 backdrop-blur-xs flex items-center justify-center p-4">
+                <div className="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200">
+                  {/* Header */}
+                  <div className="sscasn-hero-bg p-5 text-white flex items-center justify-between">
+                    <div>
+                      <h3 className="text-base font-extrabold">Unggah PDF Daftar Kelas / SK Mahasiswa</h3>
+                      <p className="text-xs text-sky-100/90 mt-0.5">
+                        Sistem otomatis mengekstrak NIM dan Nama mahasiswa langsung di browser.
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => {
+                        setShowUploadModal(false);
+                        setParsedPreview([]);
+                        setUploadError(null);
+                      }}
+                      className="bg-white/95 hover:bg-white text-[#0F2942] w-8 h-8 rounded-xl flex items-center justify-center"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Content */}
+                  <div className="p-6 overflow-y-auto space-y-4 flex-1 text-xs">
+                    <div className="border-2 border-dashed border-slate-300 hover:border-[#1D70B8] rounded-2xl p-6 text-center transition-colors bg-[#F8FAFC]">
+                      <Upload className="w-8 h-8 text-[#1D70B8] mx-auto mb-2" />
+                      <p className="font-bold text-[#0F2942]">
+                        Pilih file PDF atau CSV (Daftar Mahasiswa)
+                      </p>
+                      <p className="text-[11px] text-slate-500 mt-1 mb-3">
+                        Mendukung berkas SK, pembagian kelompok, atau daftar absensi resmi UIN SSC.
+                      </p>
+                      <input
+                        type="file"
+                        accept=".pdf,.csv,.txt"
+                        onChange={handleFileUpload}
+                        className="block mx-auto text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#1D70B8] file:text-white hover:file:bg-[#155a96]"
+                      />
+                    </div>
+
+                    {isParsing && (
+                      <div className="text-center py-4 text-xs text-slate-500 font-medium">
+                        Sedang membaca berkas dan mengekstrak tabel mahasiswa...
+                      </div>
+                    )}
+
+                    {uploadError && (
+                      <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs flex items-center space-x-2">
+                        <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-600" />
+                        <span>{uploadError}</span>
+                      </div>
+                    )}
+
+                    {parsedPreview.length > 0 && (
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="font-bold text-[#0F2942]">
+                            Pratinjau Hasil Pembacaan: {parsedPreview.length} Mahasiswa
+                          </span>
+                          <span className="text-[11px] text-emerald-700 font-bold">
+                            Berhasil diurai
+                          </span>
                         </div>
 
-                        {/* Status Summary Counters & Bulk Mark Hadir */}
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3 rounded-2xl bg-stone-50 border border-stone-200">
-                          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                            <span className="font-bold text-stone-600 mr-1 text-[11px]">Rekap:</span>
-                            <span className="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold text-[11px]">
-                              Hadir: {hadirCount}
-                            </span>
-                            <span className="px-2 py-0.5 rounded-lg bg-blue-100 text-blue-900 font-bold text-[11px]">
-                              Izin: {izinCount}
-                            </span>
-                            <span className="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-bold text-[11px]">
-                              Sakit: {sakitCount}
-                            </span>
-                            <span className="px-2 py-0.5 rounded-lg bg-purple-100 text-purple-900 font-bold text-[11px]">
-                              Dispen: {dispensasiCount}
-                            </span>
-                            <span className="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-900 font-bold text-[11px]">
-                              Alfa: {alpaCount}
-                            </span>
-                          </div>
+                        <div className="max-h-48 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100">
+                          {parsedPreview.map((st, i) => (
+                            <div key={i} className="p-2.5 flex items-center justify-between text-xs">
+                              <span className="font-mono text-[#1D70B8] font-bold">{st.nim}</span>
+                              <span className="font-semibold text-[#0F2942]">{st.name}</span>
+                              <span className="text-slate-400">{st.gender}</span>
+                            </div>
+                          ))}
+                        </div>
 
+                        <div className="flex items-center space-x-2 pt-2">
                           <button
-                            onClick={handleMarkAllHadir}
-                            className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center space-x-1.5 self-start sm:self-auto"
+                            onClick={() => handleApplyImport(false)}
+                            className="w-1/2 py-2.5 btn-sscasn-primary rounded-full font-bold"
                           >
-                            <Check className="w-3.5 h-3.5" />
-                            <span>Tandai Semua Hadir</span>
+                            Gabungkan (Merge)
+                          </button>
+                          <button
+                            onClick={() => handleApplyImport(true)}
+                            className="w-1/2 py-2.5 bg-[#0B3B66] hover:bg-[#092d4f] text-white rounded-full font-bold"
+                          >
+                            Gantikan Semua (Replace)
                           </button>
                         </div>
-
-                        {/* Student Search */}
-                        <div className="relative">
-                          <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                          <input
-                            type="text"
-                            placeholder="Cari nama atau NIM mahasiswa yang ingin direvisi..."
-                            value={searchRevStudent}
-                            onChange={(e) => setSearchRevStudent(e.target.value)}
-                            className="w-full pl-9 pr-4 py-2 rounded-xl border border-stone-300 text-xs focus:ring-2 focus:ring-[#9d5f2f] focus:outline-none"
-                          />
-                        </div>
-
-                        {/* Student Attendance List Table for Revision */}
-                        <div className="border border-stone-200 rounded-2xl overflow-hidden">
-                          <div className="max-h-96 overflow-y-auto">
-                            <table className="w-full text-left text-xs">
-                              <thead className="bg-stone-100 text-stone-700 font-bold uppercase tracking-wider text-[10px] sticky top-0 z-10 border-b border-stone-200">
-                                <tr>
-                                  <th className="py-2.5 px-3 text-center w-10">No</th>
-                                  <th className="py-2.5 px-3 w-28">NIM</th>
-                                  <th className="py-2.5 px-3">Nama Mahasiswa</th>
-                                  <th className="py-2.5 px-3 text-center w-12">L/P</th>
-                                  <th className="py-2.5 px-3 text-center">Intervensi Status</th>
-                                </tr>
-                              </thead>
-                              <tbody className="divide-y divide-stone-100 bg-white">
-                                {filteredRevStudents.map((st, index) => {
-                                  const rec = activeRevRecords.find(
-                                    (r) => r.studentNim.trim() === st.nim.trim()
-                                  );
-                                  const curStatus = rec ? rec.status : 'ALPA';
-
-                                  return (
-                                    <tr key={st.nim} className="hover:bg-stone-50/80 transition-colors">
-                                      <td className="py-2.5 px-3 text-center text-stone-400 text-[11px]">
-                                        {index + 1}
-                                      </td>
-                                      <td className="py-2.5 px-3 font-mono text-[#9d5f2f] font-bold">
-                                        {st.nim}
-                                      </td>
-                                      <td className="py-2.5 px-3 font-semibold text-stone-900">
-                                        <div>{st.name}</div>
-                                        {rec?.verifiedBy && (
-                                          <span className="text-[10px] font-normal text-stone-400">
-                                            Oleh: {rec.verifiedBy}
-                                          </span>
-                                        )}
-                                      </td>
-                                      <td className="py-2.5 px-3 text-center text-stone-500 font-semibold text-[11px]">
-                                        {st.gender}
-                                      </td>
-                                      <td className="py-2 px-3 text-center">
-                                        <div className="inline-flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-stone-200">
-                                          {(['HADIR', 'IZIN', 'SAKIT', 'DISPENSASI', 'ALPA'] as AttendanceStatus[]).map((statusOption) => {
-                                            const isSelected = curStatus === statusOption;
-                                            return (
-                                              <button
-                                                key={statusOption}
-                                                onClick={() => handleStatusClick(st.nim, statusOption, rec?.notes)}
-                                                className={`px-2 py-1 rounded-lg text-[10px] font-extrabold transition-all ${
-                                                  isSelected
-                                                    ? statusOption === 'HADIR'
-                                                      ? 'bg-emerald-600 text-white shadow-xs'
-                                                      : statusOption === 'IZIN'
-                                                      ? 'bg-blue-600 text-white shadow-xs'
-                                                      : statusOption === 'SAKIT'
-                                                      ? 'bg-amber-600 text-white shadow-xs'
-                                                      : statusOption === 'DISPENSASI'
-                                                      ? 'bg-purple-600 text-white shadow-xs'
-                                                      : 'bg-rose-600 text-white shadow-xs'
-                                                    : 'text-stone-600 hover:text-stone-900 hover:bg-stone-200/60'
-                                                }`}
-                                              >
-                                                {statusOption === 'DISPENSASI' ? 'DISPEN' : statusOption}
-                                              </button>
-                                            );
-                                          })}
-                                        </div>
-                                      </td>
-                                    </tr>
-                                  );
-                                })}
-                              </tbody>
-                            </table>
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
-                      /* CASE 2: NO SESSION YET FOR THIS COURSE ON SELECTED DATE */
-                      <div className="py-12 px-6 rounded-3xl border-2 border-dashed border-stone-200 text-center space-y-4 bg-stone-50/50">
-                        <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mx-auto shadow-sm">
-                          <CalendarDays className="w-6 h-6" />
-                        </div>
-                        <div>
-                          <h4 className="text-base font-bold text-stone-900">
-                            Belum Ada Sesi Presensi Tercatat
-                          </h4>
-                          <p className="text-xs text-stone-500 max-w-md mx-auto mt-1">
-                            Mata kuliah <strong>{activeRevCourse.name}</strong> belum memiliki berita acara atau lembar presensi pada tanggal <strong>{selDateFormatted}</strong>.
-                          </p>
-                        </div>
-                        <button
-                          onClick={handleCreateSessionForDate}
-                          className="px-5 py-2.5 bg-[#9d5f2f] hover:bg-[#864d23] text-white text-xs font-bold rounded-xl shadow-md transition-all inline-flex items-center space-x-2"
-                        >
-                          <Plus className="w-4 h-4" />
-                          <span>Buka / Buat Sesi Presensi untuk Tanggal Ini</span>
-                        </button>
                       </div>
                     )}
                   </div>
-                )}
-              </div>
-            </div>
-          </div>
-        );
-      })()}
-
-      {/* TAB 3: WHITELIST MAHASISWA & UPLOAD PDF */}
-      {activeTab === 'STUDENTS' && (
-        <div className="space-y-6">
-          {/* Header Bersih & Rapi */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-black text-stone-900 tracking-tight">
-                Whitelist Mahasiswa
-              </h1>
-              <p className="text-xs text-stone-400 mt-0.5">
-                Total {students.length} Mahasiswa Terdaftar di HK A 2025
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                onClick={() => setShowUploadModal(true)}
-                className="px-4 py-2.5 bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 text-xs font-bold rounded-xl shadow-xs transition-all flex items-center space-x-1.5 active:scale-95"
-              >
-                <Upload className="w-4 h-4 text-[#8c4e24]" />
-                <span>Unggah PDF / CSV</span>
-              </button>
-
-              <button
-                onClick={() => setShowAddStudentModal(true)}
-                className="px-4 py-2.5 bg-[#8c4e24] hover:bg-[#723f1c] text-white text-xs font-bold rounded-xl shadow-xs transition-all flex items-center space-x-1.5 active:scale-95"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Tambah Mahasiswa</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Student Table Card */}
-          <div className="bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden">
-            <div className="p-4 border-b border-stone-200 flex items-center justify-between gap-4">
-              <div className="relative w-full sm:w-72">
-                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
-                <input
-                  type="text"
-                  placeholder="Cari nama atau NIM mahasiswa..."
-                  value={searchStudent}
-                  onChange={(e) => setSearchStudent(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#9d5f2f]"
-                />
-              </div>
-              <span className="text-xs text-stone-500 font-medium">
-                Total: <strong>{students.length} Mahasiswa</strong> Terdaftar
-              </span>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs border-collapse">
-                <thead>
-                  <tr className="bg-stone-50/80 border-b border-stone-200 text-stone-600 font-semibold">
-                    <th className="py-3 px-3 text-center w-12">No</th>
-                    <th className="py-3 px-3 w-32">NIM</th>
-                    <th className="py-3 px-3">Nama Lengkap</th>
-                    <th className="py-3 px-3 text-center w-14">L/P</th>
-                    <th className="py-3 px-3 text-center w-28">Status PIN</th>
-                    <th className="py-3 px-3">PJ Mata Kuliah</th>
-                    <th className="py-3 px-3 text-center w-36">Tindakan</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-100">
-                  {filteredStudents.map((st, idx) => {
-                    const pjForCourses = courses.filter((c) => c.pjNims.includes(st.nim));
-
-                    return (
-                      <tr key={st.nim} className="hover:bg-amber-50/30 transition-colors">
-                        <td className="py-3 px-3 text-center text-stone-400 font-mono">
-                          {idx + 1}
-                        </td>
-                        <td className="py-3 px-3 font-mono font-bold text-[#9d5f2f]">
-                          {st.nim}
-                        </td>
-                        <td className="py-3 px-3 font-bold text-stone-900">
-                          {st.name}
-                        </td>
-                        <td className="py-3 px-3 text-center text-stone-500 font-semibold">
-                          {st.gender}
-                        </td>
-                        <td className="py-3 px-3 text-center">
-                          {st.isPinSet ? (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                              PIN Aktif
-                            </span>
-                          ) : (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-stone-100 text-stone-500">
-                              Belum Dibuat
-                            </span>
-                          )}
-                        </td>
-                        <td className="py-3 px-3">
-                          {pjForCourses.length === 0 ? (
-                            <span className="text-stone-400 text-[11px]">-</span>
-                          ) : (
-                            <div className="flex flex-wrap gap-1">
-                              {pjForCourses.map((c) => (
-                                <span
-                                  key={c.id}
-                                  className="px-2 py-0.5 bg-amber-100 text-amber-900 rounded text-[10px] font-semibold"
-                                >
-                                  {c.name}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </td>
-                        <td className="py-3 px-3 text-center">
-                          <div className="inline-flex items-center space-x-1.5">
-                            {st.isPinSet && (
-                              <button
-                                onClick={() => handleResetPin(st)}
-                                title="Reset PIN Keamanan (Beri kesempatan mahasiswa buat PIN baru)"
-                                className="p-1.5 text-stone-500 hover:text-amber-700 hover:bg-amber-50 rounded-lg transition-colors"
-                              >
-                                <RotateCcw className="w-3.5 h-3.5" />
-                              </button>
-                            )}
-                            <button
-                              onClick={() => handleDeleteStudent(st)}
-                              title="Hapus dari Whitelist"
-                              className="p-1.5 text-stone-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 3: PENGUMUMAN KELAS */}
-      {activeTab === 'ANNOUNCEMENTS' && (
-        <div className="space-y-6">
-          {/* Header Bersih & Rapi */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-black text-stone-900 tracking-tight">
-                Papan Pengumuman Kelas
-              </h1>
-              <p className="text-xs text-stone-400 mt-0.5">
-                {announcements.length} Pengumuman Terbit
-              </p>
-            </div>
-            <button
-              onClick={() => setShowAnnModal(true)}
-              className="px-4 py-2.5 bg-[#8c4e24] hover:bg-[#723f1c] text-white text-xs font-bold rounded-xl shadow-xs transition-all flex items-center space-x-1.5 active:scale-95"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Buat Pengumuman Baru</span>
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {announcements.map((ann) => (
-              <div
-                key={ann.id}
-                className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs mb-2">
-                    <span className="font-bold px-2 py-0.5 rounded text-[10px] bg-amber-100 text-amber-900">
-                      {ann.category}
-                    </span>
-                    <span className="text-stone-400 font-mono text-[11px]">{ann.date}</span>
-                  </div>
-                  <h3 className="font-bold text-sm text-stone-900 mb-1.5">{ann.title}</h3>
-                  <p className="text-xs text-stone-600 leading-relaxed">{ann.content}</p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
-                  <span>Diposting oleh: {ann.author}</span>
-                  <button
-                    onClick={() => appStore.deleteAnnouncement(ann.id)}
-                    className="text-stone-400 hover:text-red-600 p-1"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* TAB 4: PENGATURAN & BACKUP */}
-      {activeTab === 'SETTINGS' && (
-        <div className="space-y-6">
-          {/* Header Bersih & Rapi */}
-          <div>
-            <h1 className="text-2xl font-black text-stone-900 tracking-tight">
-              Pengaturan & Pencadangan Data
-            </h1>
-            <p className="text-xs text-stone-400 mt-0.5">
-              Kelola semester akademik berjalan, keamanan password admin, dan pencadangan basis data.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Semester Setting */}
-          <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-4">
-            <div>
-              <h3 className="text-base font-bold text-stone-900">Pengaturan Semester Akademik</h3>
-              <p className="text-xs text-stone-500 mt-0.5">
-                Semester aktif saat ini:{' '}
-                <span className="font-bold text-[#8c4e24] bg-[#8c4e24]/10 px-2 py-0.5 rounded-full">
-                  Semester {activeSemester}
-                </span>
-              </p>
-            </div>
-
-            {semesterNotice && (
-              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800">
-                {semesterNotice}
               </div>
             )}
 
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">Pilih Semester Berjalan</label>
-                <select
-                  value={activeSemester}
-                  onChange={(e) => setActiveSemester(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#8c4e24] text-stone-800 font-medium"
-                >
-                  {[1, 2, 3, 4, 5, 6, 7, 8].map((sem) => (
-                    <option key={sem} value={sem}>
-                      Semester {sem} {sem === 3 ? '(Semester Sekarang)' : ''}
-                    </option>
-                  ))}
-                </select>
-                <p className="text-[11px] text-stone-400 mt-1">
-                  Mengubah semester di sini akan otomatis memperbarui statistik beranda dan header website untuk semester depan.
-                </p>
-              </div>
-              <button
-                onClick={async () => {
-                  await appStore.setActiveSemester(activeSemester);
-                  setSemesterNotice(`Semester berhasil diubah menjadi Semester ${activeSemester}!`);
-                  setTimeout(() => setSemesterNotice(null), 3500);
-                }}
-                className="px-4 py-2 bg-[#8c4e24] hover:bg-[#723f1c] text-white font-bold rounded-xl transition-colors shadow-sm"
-              >
-                Simpan Semester Aktif
-              </button>
-            </div>
-          </div>
+            {/* MODAL: TAMBAH MAHASISWA MANUAL */}
+            {showAddStudentModal && (
+              <div className="fixed inset-0 z-50 bg-[#0F2942]/50 backdrop-blur-xs flex items-center justify-center p-4">
+                <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+                  <h3 className="text-base font-extrabold text-[#0F2942]">Tambah Mahasiswa ke Whitelist</h3>
+                  <p className="text-xs text-slate-500 mb-4">
+                    Mahasiswa baru ini akan langsung diizinkan login menggunakan NIM-nya.
+                  </p>
 
-          {/* Change Admin PIN */}
-          <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-4">
-            <div>
-              <h3 className="text-base font-bold text-stone-900">Ganti Password Master Admin</h3>
-              <p className="text-xs text-stone-500 mt-0.5">
-                Password saat ini:{' '}
-                <code className="bg-stone-100 px-2 py-0.5 rounded font-mono text-stone-800">
-                  {adminPin}
-                </code>
-              </p>
-            </div>
+                  <form onSubmit={handleAddStudent} className="space-y-3 text-xs">
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">Nomor Induk Mahasiswa (NIM)</label>
+                      <input
+                        type="text"
+                        placeholder="Contoh: 2530311090"
+                        value={newNim}
+                        onChange={(e) => setNewNim(e.target.value.replace(/\D/g, ''))}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] font-mono"
+                        required
+                      />
+                    </div>
 
-            {pinNotice && (
-              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800">
-                {pinNotice}
-              </div>
-            )}
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">Nama Lengkap</label>
+                      <input
+                        type="text"
+                        placeholder="Contoh: Ahmad Zakaria"
+                        value={newName}
+                        onChange={(e) => setNewName(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                        required
+                      />
+                    </div>
 
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">Password Admin Baru</label>
-                <input
-                  type="text"
-                  placeholder="Masukkan password baru..."
-                  value={newMasterPin}
-                  onChange={(e) => setNewMasterPin(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-stone-900 font-mono"
-                />
-              </div>
-              <button
-                onClick={() => {
-                  if (newMasterPin.trim().length < 4) {
-                    alert('Password admin minimal 4 karakter.');
-                    return;
-                  }
-                  appStore.setAdminPin(newMasterPin.trim());
-                  setPinNotice('Password Admin Master berhasil diperbarui!');
-                  setNewMasterPin('');
-                }}
-                className="px-4 py-2 bg-stone-900 hover:bg-black text-amber-300 font-bold rounded-xl transition-colors"
-              >
-                Simpan Password Baru
-              </button>
-            </div>
-          </div>
-
-          {/* Database Backup & Restore */}
-          <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-4">
-            <div>
-              <h3 className="text-base font-bold text-stone-900">Pencadangan & Pemulihan Data</h3>
-              <p className="text-xs text-stone-500 mt-0.5">
-                Simpan seluruh basis data (mahasiswa, PJ, presensi, materi) sebagai file JSON.
-              </p>
-            </div>
-
-            <div className="space-y-3 text-xs">
-              <button
-                onClick={() => {
-                  const data = appStore.exportJson();
-                  const blob = new Blob([data], { type: 'application/json' });
-                  const url = URL.createObjectURL(blob);
-                  const a = document.createElement('a');
-                  a.href = url;
-                  a.download = `Backup_HK_A_2025_${new Date().toISOString().split('T')[0]}.json`;
-                  a.click();
-                }}
-                className="w-full py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold rounded-xl transition-colors flex items-center justify-center space-x-2"
-              >
-                <Download className="w-4 h-4" />
-                <span>Unduh File Cadangan Basis Data (JSON)</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  if (confirm('PERINGATAN: Reset ke data bawaan awal 30 mahasiswa HK A 2025? Perubahan manual akan dikembalikan ke kondisi awal.')) {
-                    appStore.resetToDefault();
-                    alert('Basis data berhasil direset ke data default.');
-                  }
-                }}
-                className="w-full py-2.5 border border-rose-300 text-rose-700 hover:bg-rose-50 font-bold rounded-xl transition-colors"
-              >
-                Reset Basis Data ke Kondisi Awal
-              </button>
-            </div>
-          </div>
-        </div>
-        </div>
-      )}
-
-      {/* MODAL: ASSIGN PJ FOR A COURSE */}
-      {selectedCourseForPj && (
-        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] overflow-hidden flex flex-col shadow-2xl border border-stone-200 animate-in fade-in zoom-in-95 duration-150">
-            {/* Header */}
-            <div className="bg-gradient-to-r from-[#9d5f2f] to-[#753e1f] p-5 text-white flex items-start justify-between">
-              <div>
-                <span className="text-xs font-mono bg-white/20 px-2 py-0.5 rounded text-amber-200">
-                  {selectedCourseForPj.code}
-                </span>
-                <h3 className="text-base font-bold mt-1">
-                  Penugasan PJ: {selectedCourseForPj.name}
-                </h3>
-                <p className="text-xs text-amber-100/90 mt-0.5">
-                  Centang mahasiswa dari daftar di bawah untuk menjadikannya PJ mata kuliah ini.
-                </p>
-              </div>
-              <button
-                onClick={() => setSelectedCourseForPj(null)}
-                className="text-white/80 hover:text-white p-1 rounded-lg"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Search Input */}
-            <div className="p-3 border-b border-stone-200 bg-stone-50">
-              <div className="relative">
-                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
-                <input
-                  type="text"
-                  placeholder="Cari mahasiswa untuk ditugaskan..."
-                  value={pjModalSearch}
-                  onChange={(e) => setPjModalSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#9d5f2f] bg-white"
-                />
-              </div>
-            </div>
-
-            {/* Student Checkbox List */}
-            <div className="p-4 overflow-y-auto flex-1 space-y-1.5">
-              {students
-                .filter(
-                  (s) =>
-                    s.name.toLowerCase().includes(pjModalSearch.toLowerCase()) ||
-                    s.nim.includes(pjModalSearch)
-                )
-                .sort((a, b) => a.nim.trim().localeCompare(b.nim.trim(), undefined, { numeric: true }))
-                .map((st) => {
-                  const isChecked = selectedCourseForPj.pjNims.includes(st.nim);
-
-                  return (
-                    <label
-                      key={st.nim}
-                      className={`flex items-center justify-between p-3 rounded-2xl border cursor-pointer transition-all ${
-                        isChecked
-                          ? 'bg-amber-50/80 border-[#9d5f2f] text-stone-900'
-                          : 'bg-white border-stone-200 hover:bg-stone-50 text-stone-700'
-                      }`}
-                    >
-                      <div className="flex items-center space-x-3">
-                        <input
-                          type="checkbox"
-                          checked={isChecked}
-                          onChange={() => handleTogglePj(selectedCourseForPj.id, st.nim)}
-                          className="w-4 h-4 rounded text-[#9d5f2f] focus:ring-[#9d5f2f]"
-                        />
-                        <div>
-                          <p className="font-bold text-xs">{st.name}</p>
-                          <p className="text-[10px] text-stone-400 font-mono">NIM: {st.nim}</p>
-                        </div>
-                      </div>
-                      {isChecked && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#9d5f2f] text-white">
-                          Ditugaskan PJ
-                        </span>
-                      )}
-                    </label>
-                  );
-                })}
-            </div>
-
-            {/* Footer */}
-            <div className="p-4 bg-stone-50 border-t border-stone-200 flex justify-end">
-              <button
-                onClick={() => setSelectedCourseForPj(null)}
-                className="px-5 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-black transition-colors"
-              >
-                Selesai
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL: UNGGAH PDF / CSV ROSTER */}
-      {showUploadModal && (
-        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-2xl border border-stone-200">
-            {/* Header */}
-            <div className="bg-gradient-to-r from-stone-900 to-stone-800 p-5 text-white flex items-center justify-between">
-              <div>
-                <h3 className="text-base font-bold">Unggah PDF Daftar Kelas / SK Mahasiswa</h3>
-                <p className="text-xs text-stone-400 mt-0.5">
-                  Sistem otomatis mengekstrak NIM dan Nama mahasiswa langsung di browser.
-                </p>
-              </div>
-              <button
-                onClick={() => {
-                  setShowUploadModal(false);
-                  setParsedPreview([]);
-                  setUploadError(null);
-                }}
-                className="text-stone-400 hover:text-white p-1 rounded-lg"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Content */}
-            <div className="p-6 overflow-y-auto space-y-4 flex-1 text-xs">
-              <div className="border-2 border-dashed border-stone-300 hover:border-[#9d5f2f] rounded-2xl p-6 text-center transition-colors bg-stone-50">
-                <Upload className="w-8 h-8 text-stone-400 mx-auto mb-2" />
-                <p className="font-semibold text-stone-700">
-                  Pilih file PDF atau CSV (Daftar Mahasiswa)
-                </p>
-                <p className="text-[11px] text-stone-400 mt-1 mb-3">
-                  Mendukung berkas SK, pembagian kelompok, atau daftar absensi resmi UIN SSC.
-                </p>
-                <input
-                  type="file"
-                  accept=".pdf,.csv,.txt"
-                  onChange={handleFileUpload}
-                  className="block mx-auto text-xs text-stone-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#9d5f2f] file:text-white hover:file:bg-[#864d23]"
-                />
-              </div>
-
-              {isParsing && (
-                <div className="text-center py-4 text-xs text-stone-500 font-medium">
-                  Sedang membaca berkas dan mengekstrak tabel mahasiswa...
-                </div>
-              )}
-
-              {uploadError && (
-                <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs flex items-center space-x-2">
-                  <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-600" />
-                  <span>{uploadError}</span>
-                </div>
-              )}
-
-              {parsedPreview.length > 0 && (
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-stone-800">
-                      Pratinjau Hasil Pembacaan: {parsedPreview.length} Mahasiswa
-                    </span>
-                    <span className="text-[11px] text-emerald-700 font-semibold">
-                      ✓ Berhasil diurai
-                    </span>
-                  </div>
-
-                  <div className="max-h-48 overflow-y-auto border border-stone-200 rounded-xl divide-y divide-stone-100">
-                    {parsedPreview.map((st, i) => (
-                      <div key={i} className="p-2 flex items-center justify-between text-xs">
-                        <span className="font-mono text-[#9d5f2f] font-bold">{st.nim}</span>
-                        <span className="font-medium text-stone-800">{st.name}</span>
-                        <span className="text-stone-400">{st.gender}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center space-x-2 pt-2">
-                    <button
-                      onClick={() => handleApplyImport(false)}
-                      className="w-1/2 py-2.5 bg-[#9d5f2f] hover:bg-[#864d23] text-white rounded-xl font-bold shadow-sm"
-                    >
-                      Gabungkan (Merge)
-                    </button>
-                    <button
-                      onClick={() => handleApplyImport(true)}
-                      className="w-1/2 py-2.5 bg-stone-900 hover:bg-black text-white rounded-xl font-bold shadow-sm"
-                    >
-                      Gantikan Semua (Replace)
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL: TAMBAH MAHASISWA MANUAL */}
-      {showAddStudentModal && (
-        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200">
-            <h3 className="text-base font-bold text-stone-900">Tambah Mahasiswa ke Whitelist</h3>
-            <p className="text-xs text-stone-500 mb-4">
-              Mahasiswa baru ini akan langsung diizinkan login menggunakan NIM-nya.
-            </p>
-
-            <form onSubmit={handleAddStudent} className="space-y-3 text-xs">
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">Nomor Induk Mahasiswa (NIM)</label>
-                <input
-                  type="text"
-                  placeholder="Contoh: 2530311090"
-                  value={newNim}
-                  onChange={(e) => setNewNim(e.target.value.replace(/\D/g, ''))}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 font-mono"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">Nama Lengkap</label>
-                <input
-                  type="text"
-                  placeholder="Contoh: Ahmad Zakaria"
-                  value={newName}
-                  onChange={(e) => setNewName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">Jenis Kelamin</label>
-                <select
-                  value={newGender}
-                  onChange={(e) => setNewGender(e.target.value as Gender)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300"
-                >
-                  <option value="L">Laki-laki (L)</option>
-                  <option value="P">Perempuan (P)</option>
-                </select>
-              </div>
-
-              <div className="pt-2 flex items-center space-x-2">
-                <button
-                  type="button"
-                  onClick={() => setShowAddStudentModal(false)}
-                  className="w-1/3 py-2 border border-stone-300 rounded-xl"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  className="w-2/3 py-2 bg-[#9d5f2f] text-white font-bold rounded-xl shadow-sm"
-                >
-                  Simpan Mahasiswa
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL: BUAT PENGUMUMAN */}
-      {showAnnModal && (
-        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200">
-            <h3 className="text-base font-bold text-stone-900">Buat Pengumuman Baru</h3>
-            <p className="text-xs text-stone-500 mb-4">
-              Pemberitahuan untuk seluruh anggota kelas HK A 2025.
-            </p>
-
-            <form onSubmit={handleCreateAnnouncement} className="space-y-3 text-xs">
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">Judul Pengumuman</label>
-                <input
-                  type="text"
-                  placeholder="Contoh: Perubahan Jadwal Ujian Tengah Semester"
-                  value={annTitle}
-                  onChange={(e) => setAnnTitle(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">Kategori</label>
-                <select
-                  value={annCategory}
-                  onChange={(e) => setAnnCategory(e.target.value as any)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300"
-                >
-                  <option value="PENTING">Penting</option>
-                  <option value="AKADEMIK">Akademik</option>
-                  <option value="TUGAS">Tugas</option>
-                  <option value="UMUM">Umum</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">Isi Pengumuman</label>
-                <textarea
-                  rows={3}
-                  placeholder="Rincian informasi atau pengumuman..."
-                  value={annContent}
-                  onChange={(e) => setAnnContent(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300"
-                  required
-                />
-              </div>
-
-              <div className="pt-2 flex items-center space-x-2">
-                <button
-                  type="button"
-                  onClick={() => setShowAnnModal(false)}
-                  className="w-1/3 py-2 border border-stone-300 rounded-xl"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  className="w-2/3 py-2 bg-[#9d5f2f] text-white font-bold rounded-xl shadow-sm"
-                >
-                  Publikasikan
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL: SETTING MATA KULIAH (NAMA, DOSEN, JAM & RUANG) */}
-      {editingCourse && (
-        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-stone-200 animate-in fade-in zoom-in-95 duration-150">
-            {/* Header */}
-            <div className="bg-gradient-to-r from-[#9d5f2f] to-[#753e1f] p-5 text-white flex items-start justify-between">
-              <div>
-                <span className="text-xs font-mono bg-white/20 px-2 py-0.5 rounded text-amber-200">
-                  {editingCourse.code}
-                </span>
-                <h3 className="text-base font-bold mt-1">
-                  Setting Mata Kuliah: {editingCourse.name}
-                </h3>
-                <p className="text-xs text-amber-100/90 mt-0.5">
-                  Ubah nama mata kuliah, dosen, hari, jam perkuliahan, dan ruang kelas.
-                </p>
-              </div>
-              <button
-                onClick={() => setEditingCourse(null)}
-                className="text-white/80 hover:text-white p-1 rounded-lg"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Form */}
-            <form onSubmit={handleSaveCourse} className="p-6 overflow-y-auto space-y-3.5 flex-1 text-xs">
-              {courseEditNotice && (
-                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 flex items-center space-x-2 font-semibold">
-                  <Check className="w-4 h-4 text-emerald-600" />
-                  <span>{courseEditNotice}</span>
-                </div>
-              )}
-
-              <div className="grid grid-cols-3 gap-3">
-                <div className="col-span-1">
-                  <label className="block font-semibold text-stone-700 mb-1">Kode MK</label>
-                  <input
-                    type="text"
-                    value={editCourseCode}
-                    onChange={(e) => setEditCourseCode(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f] font-mono uppercase"
-                    required
-                  />
-                </div>
-                <div className="col-span-2">
-                  <label className="block font-semibold text-stone-700 mb-1">Nama Mata Kuliah</label>
-                  <input
-                    type="text"
-                    value={editCourseName}
-                    onChange={(e) => setEditCourseName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f]"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">Dosen Pengampu</label>
-                <input
-                  type="text"
-                  placeholder="Contoh: Dr. H. Ahmad Dahlan, M.Ag."
-                  value={editCourseDosen}
-                  onChange={(e) => setEditCourseDosen(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f]"
-                  required
-                />
-              </div>
-
-              <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <label className="block font-semibold text-stone-700 mb-1">Semester</label>
-                  <input
-                    type="number"
-                    min={1}
-                    max={8}
-                    value={editCourseSemester}
-                    onChange={(e) => setEditCourseSemester(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f]"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-semibold text-stone-700 mb-1">Bobot SKS</label>
-                  <input
-                    type="number"
-                    min={0}
-                    max={6}
-                    value={editCourseSks}
-                    onChange={(e) => setEditCourseSks(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f]"
-                    required
-                  />
-                  <p className="text-[10px] text-stone-400 mt-0.5">Bisa 0 SKS</p>
-                </div>
-
-                <div>
-                  <label className="block font-semibold text-stone-700 mb-1">Hari Perkuliahan</label>
-                  <select
-                    value={editCourseDay}
-                    onChange={(e) => setEditCourseDay(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f] bg-white font-medium"
-                  >
-                    <option value="Senin">Senin</option>
-                    <option value="Selasa">Selasa</option>
-                    <option value="Rabu">Rabu</option>
-                    <option value="Kamis">Kamis</option>
-                    <option value="Jumat">Jumat</option>
-                    <option value="Sabtu">Sabtu</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">
-                  Jam Perkuliahan
-                </label>
-                <input
-                  type="text"
-                  placeholder="Contoh: 07.30 - 09.10 WIB"
-                  value={editCourseTime}
-                  onChange={(e) => setEditCourseTime(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f] font-mono"
-                  required
-                />
-                <p className="text-[10px] text-stone-400 mt-0.5">
-                  Bisa diisi jam kuliah seperti <code>07.30 - 09.10 WIB</code> atau <code>07.30</code>.
-                </p>
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">
-                  Ruang Perkuliahan
-                </label>
-                <input
-                  type="text"
-                  placeholder="Contoh: Ruang 05 Fasya / Gedung G - G 204"
-                  value={editCourseRoom}
-                  onChange={(e) => setEditCourseRoom(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f]"
-                  required
-                />
-                <p className="text-[10px] text-stone-400 mt-0.5">
-                  Contoh: <code>Ruang 05 Fasya</code> atau <code>Ruang 204 Gedung FASYA</code>.
-                </p>
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">
-                  Tautan Google Drive / RPS (Opsional)
-                </label>
-                <input
-                  type="url"
-                  placeholder="https://drive.google.com/..."
-                  value={editCourseDrive}
-                  onChange={(e) => setEditCourseDrive(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f]"
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">
-                  Tautan Kuliah Online Resmi (Google Meet / Zoom)
-                </label>
-                <input
-                  type="url"
-                  placeholder="https://meet.google.com/... atau https://zoom.us/..."
-                  value={editCourseMeetingUrl}
-                  onChange={(e) => setEditCourseMeetingUrl(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f] font-mono"
-                />
-                <p className="text-[10px] text-stone-400 mt-0.5">
-                  Jika dikosongkan, tombol "Kuliah Meet" di beranda mahasiswa akan otomatis berwarna abu-abu.
-                </p>
-              </div>
-
-              <div className="pt-3 flex items-center space-x-2 border-t border-stone-100">
-                <button
-                  type="button"
-                  onClick={() => setEditingCourse(null)}
-                  className="w-1/3 py-2.5 border border-stone-300 rounded-xl hover:bg-stone-50 font-semibold"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  className="w-2/3 py-2.5 bg-[#9d5f2f] hover:bg-[#864d23] text-white font-bold rounded-xl shadow-sm flex items-center justify-center space-x-1.5"
-                >
-                  <Save className="w-4 h-4" />
-                  <span>Simpan Perubahan</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL: TAMBAH MATA KULIAH BARU */}
-      {showAddCourseModal && (
-        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-stone-200 animate-in fade-in zoom-in-95 duration-150">
-            {/* Header */}
-            <div className="bg-gradient-to-r from-[#9d5f2f] to-[#753e1f] p-5 text-white flex items-start justify-between">
-              <div>
-                <span className="text-xs font-mono bg-white/20 px-2 py-0.5 rounded text-amber-200 uppercase">
-                  Mata Kuliah Baru
-                </span>
-                <h3 className="text-base font-bold mt-1">
-                  Tambah Mata Kuliah Baru
-                </h3>
-                <p className="text-xs text-amber-100/90 mt-0.5">
-                  Tambahkan mata kuliah baru untuk semester ini atau semester depan.
-                </p>
-              </div>
-              <button
-                onClick={() => setShowAddCourseModal(false)}
-                className="text-white/80 hover:text-white p-1 rounded-lg"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Form */}
-            <form onSubmit={handleCreateCourse} className="p-6 overflow-y-auto space-y-3.5 flex-1 text-xs">
-              <div className="grid grid-cols-3 gap-3">
-                <div className="col-span-1">
-                  <label className="block font-semibold text-stone-700 mb-1">Kode MK</label>
-                  <input
-                    type="text"
-                    placeholder="HKI-401"
-                    value={newCourseCode}
-                    onChange={(e) => setNewCourseCode(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f] font-mono uppercase"
-                    required
-                  />
-                </div>
-                <div className="col-span-2">
-                  <label className="block font-semibold text-stone-700 mb-1">Nama Mata Kuliah</label>
-                  <input
-                    type="text"
-                    placeholder="Contoh: Hukum Acara Perdata"
-                    value={newCourseName}
-                    onChange={(e) => setNewCourseName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f]"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">Dosen Pengampu</label>
-                <input
-                  type="text"
-                  placeholder="Contoh: Dr. H. Ahmad Dahlan, M.Ag."
-                  value={newCourseDosen}
-                  onChange={(e) => setNewCourseDosen(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f]"
-                  required
-                />
-              </div>
-
-              <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <label className="block font-semibold text-stone-700 mb-1">Semester</label>
-                  <input
-                    type="number"
-                    min={1}
-                    max={8}
-                    value={newCourseSemester}
-                    onChange={(e) => setNewCourseSemester(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f]"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block font-semibold text-stone-700 mb-1">Bobot SKS</label>
-                  <input
-                    type="number"
-                    min={0}
-                    max={6}
-                    value={newCourseSks}
-                    onChange={(e) => setNewCourseSks(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f]"
-                    required
-                  />
-                  <p className="text-[10px] text-stone-400 mt-0.5">Bisa 0 SKS</p>
-                </div>
-                <div>
-                  <label className="block font-semibold text-stone-700 mb-1">Hari Kuliah</label>
-                  <select
-                    value={newCourseDay}
-                    onChange={(e) => setNewCourseDay(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f] bg-white font-medium"
-                  >
-                    <option value="Senin">Senin</option>
-                    <option value="Selasa">Selasa</option>
-                    <option value="Rabu">Rabu</option>
-                    <option value="Kamis">Kamis</option>
-                    <option value="Jumat">Jumat</option>
-                    <option value="Sabtu">Sabtu</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">
-                  Jam Perkuliahan
-                </label>
-                <input
-                  type="text"
-                  placeholder="Contoh: 07.30 - 09.10 WIB"
-                  value={newCourseTime}
-                  onChange={(e) => setNewCourseTime(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f] font-mono"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">
-                  Ruang Perkuliahan
-                </label>
-                <input
-                  type="text"
-                  placeholder="Contoh: Ruang 204 Gedung FASYA"
-                  value={newCourseRoom}
-                  onChange={(e) => setNewCourseRoom(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f]"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">
-                  Tautan Google Drive / RPS (Opsional)
-                </label>
-                <input
-                  type="url"
-                  placeholder="https://drive.google.com/..."
-                  value={newCourseDrive}
-                  onChange={(e) => setNewCourseDrive(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f]"
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-stone-700 mb-1">
-                  Tautan Kuliah Online Resmi (Google Meet / Zoom)
-                </label>
-                <input
-                  type="url"
-                  placeholder="https://meet.google.com/... atau https://zoom.us/..."
-                  value={newCourseMeetingUrl}
-                  onChange={(e) => setNewCourseMeetingUrl(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-[#9d5f2f] font-mono"
-                />
-              </div>
-
-              <div className="pt-3 flex items-center space-x-2 border-t border-stone-100">
-                <button
-                  type="button"
-                  onClick={() => setShowAddCourseModal(false)}
-                  className="w-1/3 py-2.5 border border-stone-300 rounded-xl hover:bg-stone-50 font-semibold"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  className="w-2/3 py-2.5 bg-[#9d5f2f] hover:bg-[#864d23] text-white font-bold rounded-xl shadow-sm flex items-center justify-center space-x-1.5"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>Tambah Mata Kuliah</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL: ATUR MAHASISWA PESERTA MATA KULIAH (KRS / SKS VARIATIF) */}
-      {enrollCourse && (
-        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-stone-200 animate-in fade-in zoom-in-95 duration-150">
-            {/* Header */}
-            <div className="bg-gradient-to-r from-[#9d5f2f] to-[#753e1f] p-5 text-white flex items-start justify-between">
-              <div>
-                <span className="text-xs font-mono bg-white/20 px-2.5 py-0.5 rounded-lg text-amber-200 font-bold">
-                  {enrollCourse.code} • {enrollCourse.sks} SKS
-                </span>
-                <h3 className="text-base font-bold mt-1.5 leading-snug">
-                  Atur Mahasiswa Peserta: {enrollCourse.name}
-                </h3>
-                <p className="text-xs text-amber-100/90 mt-0.5">
-                  Tentukan mahasiswa yang mengontrak mata kuliah ini sesuai beban SKS semester masing-masing.
-                </p>
-              </div>
-              <button
-                onClick={() => setEnrollCourse(null)}
-                className="text-white/80 hover:text-white p-1 rounded-lg"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Content & Student List */}
-            <div className="p-5 overflow-y-auto flex-1 text-xs space-y-4">
-              {enrollNotice && (
-                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 flex items-center space-x-2 font-semibold">
-                  <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                  <span>{enrollNotice}</span>
-                </div>
-              )}
-
-              {/* Stats & Search Toolbar */}
-              <div className="space-y-3 bg-stone-50 p-3.5 rounded-2xl border border-stone-200/80">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div className="flex items-center space-x-2">
-                    <span className="font-bold text-stone-800 text-xs">Peserta Terpilih:</span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#9d5f2f] font-mono font-bold text-xs border border-amber-300/60">
-                      {selectedStudentNims.length} / {students.length} Mahasiswa
-                    </span>
-                  </div>
-
-                  <div className="flex items-center space-x-1.5 self-end sm:self-auto">
-                    <button
-                      type="button"
-                      onClick={handleSelectAllEnrollStudents}
-                      className="px-2.5 py-1 bg-white hover:bg-stone-100 text-stone-700 font-semibold rounded-lg border border-stone-300 text-[11px] transition-colors"
-                    >
-                      Pilih Semua ({students.length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleDeselectAllEnrollStudents}
-                      className="px-2.5 py-1 bg-white hover:bg-stone-100 text-rose-600 font-semibold rounded-lg border border-stone-300 text-[11px] transition-colors"
-                    >
-                      Batalkan Semua
-                    </button>
-                  </div>
-                </div>
-
-                {/* Search Box */}
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
-                  <input
-                    type="text"
-                    placeholder="Cari nama atau NIM mahasiswa..."
-                    value={searchEnrollQuery}
-                    onChange={(e) => setSearchEnrollQuery(e.target.value)}
-                    className="w-full pl-9 pr-3 py-1.5 text-xs bg-white rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#9d5f2f]"
-                  />
-                </div>
-              </div>
-
-              {/* Roster Checkbox List */}
-              <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
-                {students
-                  .filter((s) =>
-                    s.name.toLowerCase().includes(searchEnrollQuery.toLowerCase()) ||
-                    s.nim.includes(searchEnrollQuery)
-                  )
-                  .map((st, idx) => {
-                    const isSelected = selectedStudentNims.includes(st.nim);
-                    return (
-                      <label
-                        key={st.nim}
-                        onClick={() => handleToggleEnrollStudent(st.nim)}
-                        className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition-all ${
-                          isSelected
-                            ? 'bg-amber-50/60 border-amber-300 shadow-2xs'
-                            : 'bg-white border-stone-200 hover:bg-stone-50 opacity-70'
-                        }`}
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">Jenis Kelamin</label>
+                      <select
+                        value={newGender}
+                        onChange={(e) => setNewGender(e.target.value as Gender)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] bg-white"
                       >
-                        <div className="flex items-center space-x-3">
-                          <input
-                            type="checkbox"
-                            checked={isSelected}
-                            onChange={() => {}} // handled by row click
-                            className="w-4 h-4 rounded text-[#9d5f2f] focus:ring-[#9d5f2f] cursor-pointer"
-                          />
-                          <div>
-                            <p className="font-bold text-stone-900 text-xs flex items-center space-x-1.5">
-                              <span>{st.name}</span>
-                              <span className="text-[10px] text-stone-400 font-normal">({st.gender})</span>
-                            </p>
-                            <p className="text-[10px] font-mono text-stone-500">{st.nim}</p>
-                          </div>
-                        </div>
+                        <option value="L">Laki-laki (L)</option>
+                        <option value="P">Perempuan (P)</option>
+                      </select>
+                    </div>
 
-                        <div>
-                          {isSelected ? (
-                            <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-[10px]">
-                              Mengambil MK
-                            </span>
-                          ) : (
-                            <span className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-500 font-medium text-[10px]">
-                              Tidak Mengambil
-                            </span>
-                          )}
-                        </div>
+                    <div className="pt-2 flex items-center space-x-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowAddStudentModal(false)}
+                        className="w-1/3 py-2 btn-sscasn-secondary rounded-full font-bold"
+                      >
+                        Batal
+                      </button>
+                      <button
+                        type="submit"
+                        className="w-2/3 py-2 btn-sscasn-primary font-bold rounded-full"
+                      >
+                        Simpan Mahasiswa
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
+
+            {/* MODAL: BUAT PENGUMUMAN */}
+            {showAnnModal && (
+              <div className="fixed inset-0 z-50 bg-[#0F2942]/50 backdrop-blur-xs flex items-center justify-center p-4">
+                <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+                  <h3 className="text-base font-extrabold text-[#0F2942]">Buat Pengumuman Baru</h3>
+                  <p className="text-xs text-slate-500 mb-4">
+                    Pemberitahuan untuk seluruh anggota kelas HK A 2025.
+                  </p>
+
+                  <form onSubmit={handleCreateAnnouncement} className="space-y-3 text-xs">
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">Judul Pengumuman</label>
+                      <input
+                        type="text"
+                        placeholder="Contoh: Perubahan Jadwal Ujian Tengah Semester"
+                        value={annTitle}
+                        onChange={(e) => setAnnTitle(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">Kategori</label>
+                      <select
+                        value={annCategory}
+                        onChange={(e) => setAnnCategory(e.target.value as any)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] bg-white"
+                      >
+                        <option value="PENTING">Penting</option>
+                        <option value="AKADEMIK">Akademik</option>
+                        <option value="TUGAS">Tugas</option>
+                        <option value="UMUM">Umum</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">Isi Pengumuman</label>
+                      <textarea
+                        rows={3}
+                        placeholder="Rincian informasi atau pengumuman..."
+                        value={annContent}
+                        onChange={(e) => setAnnContent(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                        required
+                      />
+                    </div>
+
+                    <div className="pt-2 flex items-center space-x-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowAnnModal(false)}
+                        className="w-1/3 py-2 btn-sscasn-secondary rounded-full font-bold"
+                      >
+                        Batal
+                      </button>
+                      <button
+                        type="submit"
+                        className="w-2/3 py-2 btn-sscasn-primary font-bold rounded-full"
+                      >
+                        Publikasikan
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
+
+            {/* MODAL: SETTING MATA KULIAH (NAMA, DOSEN, JAM & RUANG) */}
+            {editingCourse && (
+              <div className="fixed inset-0 z-50 bg-[#0F2942]/50 backdrop-blur-xs flex items-center justify-center p-4">
+                <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+                  {/* Header */}
+                  <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between">
+                    <div>
+                      <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full text-sky-100 font-bold">
+                        {editingCourse.code}
+                      </span>
+                      <h3 className="text-base font-extrabold mt-1.5">
+                        Setting Mata Kuliah: {editingCourse.name}
+                      </h3>
+                      <p className="text-xs text-sky-100/90 mt-0.5">
+                        Ubah nama mata kuliah, dosen, hari, jam perkuliahan, dan ruang kelas.
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setEditingCourse(null)}
+                      className="bg-white/95 hover:bg-white text-[#0F2942] w-8 h-8 rounded-xl flex items-center justify-center"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Form */}
+                  <form onSubmit={handleSaveCourse} className="p-6 overflow-y-auto space-y-3.5 flex-1 text-xs">
+                    {courseEditNotice && (
+                      <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 flex items-center space-x-2 font-semibold">
+                        <Check className="w-4 h-4 text-emerald-600" />
+                        <span>{courseEditNotice}</span>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-3 gap-3">
+                      <div className="col-span-1">
+                        <label className="block font-bold text-slate-700 mb-1">Kode MK</label>
+                        <input
+                          type="text"
+                          value={editCourseCode}
+                          onChange={(e) => setEditCourseCode(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] font-mono uppercase"
+                          required
+                        />
+                      </div>
+                      <div className="col-span-2">
+                        <label className="block font-bold text-slate-700 mb-1">Nama Mata Kuliah</label>
+                        <input
+                          type="text"
+                          value={editCourseName}
+                          onChange={(e) => setEditCourseName(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">Dosen Pengampu</label>
+                      <input
+                        type="text"
+                        placeholder="Contoh: Dr. H. Ahmad Dahlan, M.Ag."
+                        value={editCourseDosen}
+                        onChange={(e) => setEditCourseDosen(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                        required
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-3">
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">Semester</label>
+                        <input
+                          type="number"
+                          min={1}
+                          max={8}
+                          value={editCourseSemester}
+                          onChange={(e) => setEditCourseSemester(Number(e.target.value))}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">Bobot SKS</label>
+                        <input
+                          type="number"
+                          min={0}
+                          max={6}
+                          value={editCourseSks}
+                          onChange={(e) => setEditCourseSks(Number(e.target.value))}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                          required
+                        />
+                        <p className="text-[10px] text-slate-400 mt-0.5">Bisa 0 SKS</p>
+                      </div>
+
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">Hari Perkuliahan</label>
+                        <select
+                          value={editCourseDay}
+                          onChange={(e) => setEditCourseDay(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] bg-white font-semibold"
+                        >
+                          <option value="Senin">Senin</option>
+                          <option value="Selasa">Selasa</option>
+                          <option value="Rabu">Rabu</option>
+                          <option value="Kamis">Kamis</option>
+                          <option value="Jumat">Jumat</option>
+                          <option value="Sabtu">Sabtu</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Jam Perkuliahan
                       </label>
-                    );
-                  })}
-              </div>
-            </div>
+                      <input
+                        type="text"
+                        placeholder="Contoh: 07.30 - 09.10 WIB"
+                        value={editCourseTime}
+                        onChange={(e) => setEditCourseTime(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] font-mono"
+                        required
+                      />
+                    </div>
 
-            {/* Footer */}
-            <div className="p-4 bg-stone-50 border-t border-stone-200 flex items-center justify-between">
-              <p className="text-[11px] text-stone-500">
-                Pencetakan PDF dan rekap absensi MK ini akan otomatis menyesuaikan mahasiswa terpilih.
-              </p>
-              <div className="flex items-center space-x-2">
-                <button
-                  type="button"
-                  onClick={() => setEnrollCourse(null)}
-                  className="px-4 py-2 border border-stone-300 rounded-xl hover:bg-stone-100 font-semibold text-xs transition-colors"
-                >
-                  Batal
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSaveEnrollment}
-                  className="px-4 py-2 bg-[#9d5f2f] hover:bg-[#864d23] text-white font-bold rounded-xl text-xs shadow-sm flex items-center space-x-1.5 transition-all active:scale-95"
-                >
-                  <Save className="w-3.5 h-3.5" />
-                  <span>Simpan Peserta ({selectedStudentNims.length})</span>
-                </button>
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Ruang Perkuliahan
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Contoh: Ruang 05 Fasya / Gedung G - G 204"
+                        value={editCourseRoom}
+                        onChange={(e) => setEditCourseRoom(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Tautan Google Drive / RPS (Opsional)
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://drive.google.com/..."
+                        value={editCourseDrive}
+                        onChange={(e) => setEditCourseDrive(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Tautan Kuliah Online Resmi (Google Meet / Zoom)
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://meet.google.com/... atau https://zoom.us/..."
+                        value={editCourseMeetingUrl}
+                        onChange={(e) => setEditCourseMeetingUrl(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] font-mono"
+                      />
+                    </div>
+
+                    <div className="pt-3 flex items-center space-x-2 border-t border-slate-100">
+                      <button
+                        type="button"
+                        onClick={() => setEditingCourse(null)}
+                        className="w-1/3 py-2.5 btn-sscasn-secondary rounded-full font-bold"
+                      >
+                        Batal
+                      </button>
+                      <button
+                        type="submit"
+                        className="w-2/3 py-2.5 btn-sscasn-primary font-bold rounded-full flex items-center justify-center space-x-1.5"
+                      >
+                        <Save className="w-4 h-4" />
+                        <span>Simpan Perubahan</span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+            )}
+
+            {/* MODAL: TAMBAH MATA KULIAH BARU */}
+            {showAddCourseModal && (
+              <div className="fixed inset-0 z-50 bg-[#0F2942]/50 backdrop-blur-xs flex items-center justify-center p-4">
+                <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+                  {/* Header */}
+                  <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between">
+                    <div>
+                      <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full text-sky-100 uppercase font-bold">
+                        Mata Kuliah Baru
+                      </span>
+                      <h3 className="text-base font-extrabold mt-1.5">
+                        Tambah Mata Kuliah Baru
+                      </h3>
+                      <p className="text-xs text-sky-100/90 mt-0.5">
+                        Tambahkan mata kuliah baru untuk semester ini atau semester depan.
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setShowAddCourseModal(false)}
+                      className="bg-white/95 hover:bg-white text-[#0F2942] w-8 h-8 rounded-xl flex items-center justify-center"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Form */}
+                  <form onSubmit={handleCreateCourse} className="p-6 overflow-y-auto space-y-3.5 flex-1 text-xs">
+                    <div className="grid grid-cols-3 gap-3">
+                      <div className="col-span-1">
+                        <label className="block font-bold text-slate-700 mb-1">Kode MK</label>
+                        <input
+                          type="text"
+                          placeholder="HKI-401"
+                          value={newCourseCode}
+                          onChange={(e) => setNewCourseCode(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] font-mono uppercase"
+                          required
+                        />
+                      </div>
+                      <div className="col-span-2">
+                        <label className="block font-bold text-slate-700 mb-1">Nama Mata Kuliah</label>
+                        <input
+                          type="text"
+                          placeholder="Contoh: Hukum Acara Perdata"
+                          value={newCourseName}
+                          onChange={(e) => setNewCourseName(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">Dosen Pengampu</label>
+                      <input
+                        type="text"
+                        placeholder="Contoh: Dr. H. Ahmad Dahlan, M.Ag."
+                        value={newCourseDosen}
+                        onChange={(e) => setNewCourseDosen(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                        required
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-3">
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">Semester</label>
+                        <input
+                          type="number"
+                          min={1}
+                          max={8}
+                          value={newCourseSemester}
+                          onChange={(e) => setNewCourseSemester(Number(e.target.value))}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">Bobot SKS</label>
+                        <input
+                          type="number"
+                          min={0}
+                          max={6}
+                          value={newCourseSks}
+                          onChange={(e) => setNewCourseSks(Number(e.target.value))}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                          required
+                        />
+                        <p className="text-[10px] text-slate-400 mt-0.5">Bisa 0 SKS</p>
+                      </div>
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">Hari Kuliah</label>
+                        <select
+                          value={newCourseDay}
+                          onChange={(e) => setNewCourseDay(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] bg-white font-semibold"
+                        >
+                          <option value="Senin">Senin</option>
+                          <option value="Selasa">Selasa</option>
+                          <option value="Rabu">Rabu</option>
+                          <option value="Kamis">Kamis</option>
+                          <option value="Jumat">Jumat</option>
+                          <option value="Sabtu">Sabtu</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Jam Perkuliahan
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Contoh: 07.30 - 09.10 WIB"
+                        value={newCourseTime}
+                        onChange={(e) => setNewCourseTime(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] font-mono"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Ruang Perkuliahan
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Contoh: Ruang 204 Gedung FASYA"
+                        value={newCourseRoom}
+                        onChange={(e) => setNewCourseRoom(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Tautan Google Drive / RPS (Opsional)
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://drive.google.com/..."
+                        value={newCourseDrive}
+                        onChange={(e) => setNewCourseDrive(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Tautan Kuliah Online Resmi (Google Meet / Zoom)
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://meet.google.com/... atau https://zoom.us/..."
+                        value={newCourseMeetingUrl}
+                        onChange={(e) => setNewCourseMeetingUrl(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] font-mono"
+                      />
+                    </div>
+
+                    <div className="pt-3 flex items-center space-x-2 border-t border-slate-100">
+                      <button
+                        type="button"
+                        onClick={() => setShowAddCourseModal(false)}
+                        className="w-1/3 py-2.5 btn-sscasn-secondary rounded-full font-bold"
+                      >
+                        Batal
+                      </button>
+                      <button
+                        type="submit"
+                        className="w-2/3 py-2.5 btn-sscasn-primary font-bold rounded-full flex items-center justify-center space-x-1.5"
+                      >
+                        <Plus className="w-4 h-4" />
+                        <span>Tambah Mata Kuliah</span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
+
+            {/* MODAL: ATUR MAHASISWA PESERTA MATA KULIAH (KRS / SKS VARIATIF) */}
+            {enrollCourse && (
+              <div className="fixed inset-0 z-50 bg-[#0F2942]/50 backdrop-blur-xs flex items-center justify-center p-4">
+                <div className="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+                  {/* Header */}
+                  <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between">
+                    <div>
+                      <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full text-sky-100 font-bold">
+                        {enrollCourse.code} • {enrollCourse.sks} SKS
+                      </span>
+                      <h3 className="text-base font-extrabold mt-1.5 leading-snug">
+                        Atur Mahasiswa Peserta: {enrollCourse.name}
+                      </h3>
+                      <p className="text-xs text-sky-100/90 mt-0.5">
+                        Tentukan mahasiswa yang mengontrak mata kuliah ini sesuai beban SKS semester masing-masing.
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setEnrollCourse(null)}
+                      className="bg-white/95 hover:bg-white text-[#0F2942] w-8 h-8 rounded-xl flex items-center justify-center"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Content & Student List */}
+                  <div className="p-5 overflow-y-auto flex-1 text-xs space-y-4">
+                    {enrollNotice && (
+                      <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 flex items-center space-x-2 font-semibold">
+                        <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                        <span>{enrollNotice}</span>
+                      </div>
+                    )}
+
+                    {/* Stats & Search Toolbar */}
+                    <div className="space-y-3 bg-[#F4F7FA] p-3.5 rounded-2xl border border-slate-200/80">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div className="flex items-center space-x-2">
+                          <span className="font-bold text-[#0F2942] text-xs">Peserta Terpilih:</span>
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#EBF5FF] text-[#1D70B8] font-mono font-bold text-xs border border-[#D0E4F7]">
+                            {selectedStudentNims.length} / {students.length} Mahasiswa
+                          </span>
+                        </div>
+
+                        <div className="flex items-center space-x-1.5 self-end sm:self-auto">
+                          <button
+                            type="button"
+                            onClick={handleSelectAllEnrollStudents}
+                            className="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 font-bold rounded-full border border-slate-200 text-[11px] transition-colors"
+                          >
+                            Pilih Semua ({students.length})
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleDeselectAllEnrollStudents}
+                            className="px-2.5 py-1 bg-white hover:bg-rose-50 text-[#E11D48] font-bold rounded-full border border-slate-200 text-[11px] transition-colors"
+                          >
+                            Batalkan Semua
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Search Box */}
+                      <div className="relative">
+                        <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <input
+                          type="text"
+                          placeholder="Cari nama atau NIM mahasiswa..."
+                          value={searchEnrollQuery}
+                          onChange={(e) => setSearchEnrollQuery(e.target.value)}
+                          className="w-full pl-9 pr-3 py-1.5 text-xs bg-white rounded-full border border-slate-200 focus:outline-none focus:border-[#1D70B8]"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Roster Checkbox List */}
+                    <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
+                      {students
+                        .filter((s) =>
+                          s.name.toLowerCase().includes(searchEnrollQuery.toLowerCase()) ||
+                          s.nim.includes(searchEnrollQuery)
+                        )
+                        .map((st) => {
+                          const isSelected = selectedStudentNims.includes(st.nim);
+                          return (
+                            <label
+                              key={st.nim}
+                              onClick={() => handleToggleEnrollStudent(st.nim)}
+                              className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition-all ${
+                                isSelected
+                                  ? 'bg-[#EBF5FF]/60 border-[#D0E4F7] shadow-2xs'
+                                  : 'bg-white border-slate-200 hover:bg-slate-50 opacity-70'
+                              }`}
+                            >
+                              <div className="flex items-center space-x-3">
+                                <input
+                                  type="checkbox"
+                                  checked={isSelected}
+                                  onChange={() => {}}
+                                  className="w-4 h-4 rounded text-[#1D70B8] focus:ring-[#1D70B8] cursor-pointer"
+                                />
+                                <div>
+                                  <p className="font-bold text-[#0F2942] text-xs flex items-center space-x-1.5">
+                                    <span>{st.name}</span>
+                                    <span className="text-[10px] text-slate-400 font-normal">({st.gender})</span>
+                                  </p>
+                                  <p className="text-[10px] font-mono text-slate-500">{st.nim}</p>
+                                </div>
+                              </div>
+
+                              <div>
+                                {isSelected ? (
+                                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">
+                                    Mengambil MK
+                                  </span>
+                                ) : (
+                                  <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 font-semibold text-[10px]">
+                                    Tidak Mengambil
+                                  </span>
+                                )}
+                              </div>
+                            </label>
+                          );
+                        })}
+                    </div>
+                  </div>
+
+                  {/* Footer */}
+                  <div className="p-4 bg-[#F4F7FA] border-t border-slate-200 flex items-center justify-between gap-3">
+                    <p className="text-[11px] text-slate-500">
+                      Pencetakan PDF dan rekap absensi MK ini akan otomatis menyesuaikan mahasiswa terpilih.
+                    </p>
+                    <div className="flex items-center space-x-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setEnrollCourse(null)}
+                        className="px-4 py-2 btn-sscasn-secondary rounded-full font-bold text-xs"
+                      >
+                        Batal
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleSaveEnrollment}
+                        className="px-4 py-2 btn-sscasn-primary font-bold rounded-full text-xs flex items-center space-x-1.5 active:scale-95"
+                      >
+                        <Save className="w-3.5 h-3.5" />
+                        <span>Simpan Peserta ({selectedStudentNims.length})</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </main>
       </div>
