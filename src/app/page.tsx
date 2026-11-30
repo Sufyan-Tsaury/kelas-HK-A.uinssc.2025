@@ -12,7 +12,6 @@ import {
   Users,
   FileText,
   Bell,
-  ArrowRight,
   ShieldCheck,
   CheckCircle2,
   Upload,
@@ -88,7 +87,6 @@ export default function HomePage() {
   const [auth, setAuth] = useState<AuthSession | null>(null);
   const [activeSemester, setActiveSemester] = useState<number>(3);
 
-  const [searchQuery, setSearchQuery] = useState('');
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [selectedAnnouncement, setSelectedAnnouncement] = useState<Announcement | null>(null);
   const [showRosterModal, setShowRosterModal] = useState(false);
@@ -247,53 +245,49 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F4F7FA] pb-20 md:pb-0">
-      {/* Hero Banner Biru ala Portal SSCASN BKN */}
+      {/* Hero Banner Biru Bersih (Tanpa kotak/kapsul transparan berlapis) */}
       <section className="relative overflow-hidden sscasn-hero-bg text-white pt-10 pb-20 sm:pt-14 sm:pb-24 px-4 sm:px-6 lg:px-8">
-        {/* Dekorasi Cahaya Halus */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.25), transparent 55%)',
+              'radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.22), transparent 55%)',
           }}
         />
 
-        <div className="max-w-5xl mx-auto relative z-10 text-center">
+        <div className="max-w-4xl mx-auto relative z-10 text-center">
           <div className="flex flex-col items-center">
-            {/* Logo Kelas Resmi */}
-            <div className="flex justify-center mb-4 animate-fade-up">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/15 backdrop-blur-xs p-2 ring-4 ring-white/20 shadow-xl flex items-center justify-center border border-white/30">
-                <img
-                  src="/logo.png"
-                  alt="Logo Resmi Hukum Keluarga A 2025"
-                  className="w-full h-full object-contain rounded-2xl"
-                />
-              </div>
+            {/* Logo Kelas Langsung Tanpa Bingkai Kotak Transparan */}
+            <div className="flex justify-center mb-5 animate-fade-up">
+              <img
+                src="/logo.png"
+                alt="Logo Resmi Hukum Keluarga A 2025"
+                className="w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_10px_22px_rgba(7,26,48,0.45)]"
+              />
             </div>
 
-            {/* Pill Badge Resmi */}
-            <div className="animate-fade-up inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 text-white text-[11px] sm:text-xs font-semibold mb-3">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Sistem Informasi Akademik & Presensi • HK A 2025</span>
-            </div>
+            {/* Eyebrow Typography Bersih Tanpa Kapsul & Titik Hijau */}
+            <p className="animate-fade-up text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-sky-200 mb-2">
+              Sistem Informasi Akademik & Presensi • HK A 2025
+            </p>
 
             {/* Judul Utama */}
-            <h1 className="animate-fade-up delay-100 text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-2.5">
+            <h1 className="animate-fade-up delay-100 text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-3">
               Hukum Keluarga A 2025
             </h1>
 
             {/* Subjudul Institusi */}
-            <p className="animate-fade-up delay-200 text-xs sm:text-sm font-medium text-sky-100 tracking-wide mb-7 max-w-xl">
+            <p className="animate-fade-up delay-200 text-xs sm:text-sm font-medium text-sky-100/90 tracking-wide mb-7 max-w-xl leading-relaxed">
               Portal Terpadu Presensi Digital, Jadwal Perkuliahan, dan Repositori Materi • Fakultas Syariah UIN Siber Syekh Nurjati Cirebon
             </p>
 
-            {/* Tombol Aksi Kapsul ala SSCASN */}
+            {/* Tombol Aksi Solid & Bersih */}
             <div className="animate-fade-up delay-300 flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
               {auth ? (
                 auth.role === 'ADMIN' ? (
                   <Link
                     href="/admin"
-                    className="w-full sm:w-auto px-6 py-3 rounded-full bg-white hover:bg-sky-50 text-[#1D70B8] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center space-x-2"
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-sky-50 text-[#1D70B8] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center space-x-2"
                   >
                     <ShieldCheck className="w-4 h-4 text-[#1D70B8]" />
                     <span>Buka Dashboard Admin</span>
@@ -302,24 +296,24 @@ export default function HomePage() {
                   <>
                     <Link
                       href="/mahasiswa"
-                      className="w-full sm:w-auto px-6 py-3 rounded-full bg-white hover:bg-sky-50 text-[#1D70B8] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center space-x-2"
+                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-sky-50 text-[#1D70B8] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center space-x-2"
                     >
                       <CheckCircle2 className="w-4 h-4 text-[#1D70B8]" />
                       <span>Presensi Saya ({(auth.name || 'Mahasiswa').split(' ')[0]})</span>
                     </Link>
                     <Link
                       href="/library"
-                      className="w-full sm:w-auto px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/30 transition-all flex items-center justify-center space-x-2"
+                      className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#0B3B66] hover:bg-[#082c4d] text-white font-semibold text-xs sm:text-sm border border-sky-400/30 transition-all flex items-center justify-center space-x-2"
                     >
-                      <BookOpen className="w-4 h-4" />
+                      <BookOpen className="w-4 h-4 text-sky-300" />
                       <span>E-Library</span>
                     </Link>
                     {isUserPj && (
                       <Link
                         href="/pj"
-                        className="w-full sm:w-auto px-5 py-3 rounded-full bg-sky-400/25 hover:bg-sky-400/35 text-white font-semibold text-xs sm:text-sm border border-sky-200/40 transition-all flex items-center justify-center space-x-2"
+                        className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#0B3B66] hover:bg-[#082c4d] text-white font-semibold text-xs sm:text-sm border border-sky-400/30 transition-all flex items-center justify-center space-x-2"
                       >
-                        <Sparkles className="w-4 h-4 text-sky-200" />
+                        <Sparkles className="w-4 h-4 text-sky-300" />
                         <span>Portal PJ Mata Kuliah</span>
                       </Link>
                     )}
@@ -329,7 +323,7 @@ export default function HomePage() {
                 <>
                   <Link
                     href="/login"
-                    className="w-full sm:w-auto px-6 py-3 rounded-full bg-white hover:bg-sky-50 text-[#1D70B8] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center space-x-2"
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-sky-50 text-[#1D70B8] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center space-x-2"
                   >
                     <LogIn className="w-4 h-4 text-[#1D70B8]" />
                     <span>Masuk Portal Presensi</span>
@@ -337,9 +331,9 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => setShowRosterModal(true)}
-                    className="w-full sm:w-auto px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/30 transition-all flex items-center justify-center space-x-2"
+                    className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#0B3B66] hover:bg-[#082c4d] text-white font-semibold text-xs sm:text-sm border border-sky-400/30 transition-all flex items-center justify-center space-x-2"
                   >
-                    <Users className="w-4 h-4" />
+                    <Users className="w-4 h-4 text-sky-300" />
                     <span>Daftar {students.length} Mahasiswa</span>
                   </button>
                 </>
@@ -352,14 +346,12 @@ export default function HomePage() {
       {/* Main Content Container */}
       <div className="relative z-20 -mt-10 sm:-mt-12 flex-1">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full space-y-10 sm:space-y-12">
-          {/* KARTU STATISTIK RINGKAS (Floating White Card ala SSCASN) */}
+          {/* KARTU STATISTIK RINGKAS (Tanpa Kotak Squircle di Belakang Ikon) */}
           <section className="sscasn-card p-5 sm:p-6">
             <div className="grid grid-cols-3 gap-2 sm:gap-6 divide-x divide-slate-200/80">
               {/* Stat 1: Mahasiswa */}
               <div className="flex flex-col items-center justify-center text-center px-2 py-1">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] flex items-center justify-center mb-2">
-                  <Users className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
+                <Users className="w-5 h-5 sm:w-6 sm:h-6 text-[#1D70B8] mb-2" />
                 <div className="text-2xl sm:text-3xl font-extrabold text-[#0F2942] tracking-tight">
                   <AnimatedCounter value={students.length || 32} duration={1400} />
                 </div>
@@ -370,9 +362,7 @@ export default function HomePage() {
 
               {/* Stat 2: Semester Berjalan */}
               <div className="flex flex-col items-center justify-center text-center px-2 py-1">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#1D70B8] text-white flex items-center justify-center mb-2 shadow-xs">
-                  <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
+                <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-[#1D70B8] mb-2" />
                 <div className="text-2xl sm:text-3xl font-extrabold text-[#1D70B8] tracking-tight flex items-center justify-center">
                   <span className="text-xs sm:text-base font-bold text-slate-400 mr-1">Sem</span>
                   <AnimatedCounter value={activeSemester} duration={1000} />
@@ -384,9 +374,7 @@ export default function HomePage() {
 
               {/* Stat 3: Mata Kuliah */}
               <div className="flex flex-col items-center justify-center text-center px-2 py-1">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] flex items-center justify-center mb-2">
-                  <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
+                <BookOpen className="w-5 h-5 sm:w-6 sm:h-6 text-[#1D70B8] mb-2" />
                 <div className="text-2xl sm:text-3xl font-extrabold text-[#0F2942] tracking-tight">
                   <AnimatedCounter value={courses.length || 11} duration={1200} />
                 </div>
@@ -397,7 +385,7 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* SECTION 1: JADWAL KULIAH HARI INI (Gaya Timeline / Jadwal SSCASN) */}
+          {/* SECTION 1: JADWAL KULIAH HARI INI */}
           <section id="jadwal" className="scroll-mt-24">
             <div className="text-center mb-6">
               <h2 className="text-lg sm:text-2xl font-extrabold text-[#0F2942] uppercase tracking-wide">
@@ -421,9 +409,7 @@ export default function HomePage() {
 
             {todayCourses.length === 0 ? (
               <div className="sscasn-card p-6 sm:p-8 text-center">
-                <div className="w-12 h-12 rounded-2xl bg-[#EBF5FF] border border-[#D0E4F7] text-[#1D70B8] mx-auto flex items-center justify-center mb-3">
-                  <Calendar className="w-6 h-6" />
-                </div>
+                <Calendar className="w-8 h-8 text-[#1D70B8] mx-auto mb-3" />
                 <h3 className="text-base font-extrabold text-[#0F2942]">Tidak Ada Jadwal Kuliah Hari Ini</h3>
                 <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
                   Hari ini ({todayName}) tidak ada perkuliahan terjadwal. Silakan periksa jadwal hari lainnya atau akses repositori materi kuliah di bawah.
@@ -437,7 +423,6 @@ export default function HomePage() {
                     className="sscasn-card p-5 hover:border-[#1D70B8]/50 transition-all flex flex-col justify-between group relative"
                   >
                     <div>
-                      {/* Header Kartu Jadwal */}
                       <div className="flex items-center justify-between text-xs mb-3">
                         <span className="font-mono font-bold text-[#1D70B8] bg-[#EBF5FF] px-2.5 py-1 rounded-full border border-[#D0E4F7] text-[11px]">
                           Sesi {index + 1} • {c.code}
@@ -454,7 +439,6 @@ export default function HomePage() {
                         {c.dosen}
                       </p>
 
-                      {/* Info Waktu (Merah Muda khas tanggal SSCASN) & Ruang */}
                       <div className="pt-3 border-t border-slate-100 text-xs space-y-2">
                         <div className="flex items-center justify-between">
                           <span className="text-slate-500 flex items-center gap-1">
@@ -484,7 +468,6 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    {/* Tombol Aksi */}
                     <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5">
                       <button
                         type="button"
@@ -523,13 +506,11 @@ export default function HomePage() {
             )}
           </section>
 
-          {/* SECTION 2: MATA KULIAH & REPOSITORI (Gaya Stepper Icons & Card Grid ala SSCASN) */}
+          {/* SECTION 2: MATA KULIAH & REPOSITORI */}
           <section id="matakuliah" className="scroll-mt-24">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] flex items-center justify-center">
-                  <BookOpen className="w-5 h-5" />
-                </div>
+              <div className="flex items-center space-x-2.5">
+                <BookOpen className="w-5 h-5 text-[#1D70B8]" />
                 <div>
                   <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight">
                     Mata Kuliah & Repositori Berkas
@@ -590,7 +571,6 @@ export default function HomePage() {
                   );
                 })}
 
-                {/* Slot ke-12: Jadwal Seminggu */}
                 <button
                   type="button"
                   onClick={() => window.dispatchEvent(new CustomEvent('open-weekly-schedule'))}
@@ -623,10 +603,8 @@ export default function HomePage() {
           {/* SECTION 3: PAPAN INFORMASI & PENGUMUMAN KELAS */}
           <section id="pengumuman" className="scroll-mt-24">
             <div className="flex items-center justify-between mb-5">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] flex items-center justify-center">
-                  <Bell className="w-5 h-5" />
-                </div>
+              <div className="flex items-center space-x-2.5">
+                <Bell className="w-5 h-5 text-[#1D70B8]" />
                 <div>
                   <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight">
                     Papan Informasi & Pengumuman
@@ -694,10 +672,10 @@ export default function HomePage() {
           <>
             <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between shrink-0">
               <div className="pr-4">
-                <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full text-white">
+                <span className="text-xs font-mono text-sky-200 font-bold">
                   {selectedCourse.code} • {selectedCourse.sks} SKS
                 </span>
-                <h1 id="course-modal-title" className="text-lg font-extrabold mt-2">
+                <h1 id="course-modal-title" className="text-lg font-extrabold mt-1">
                   {selectedCourse.name}
                 </h1>
                 <p className="text-xs text-sky-100 mt-0.5">
@@ -708,7 +686,7 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setSelectedCourse(null)}
                 aria-label="Tutup Detail Mata Kuliah"
-                className="bg-white/95 hover:bg-white text-[#0F2942] w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                className="bg-white hover:bg-slate-100 text-[#0F2942] w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -724,12 +702,9 @@ export default function HomePage() {
                 </p>
               </div>
 
-              {/* Ruang Tatap Muka Virtual */}
               <div className="p-4 rounded-2xl bg-[#EBF5FF] border border-[#D0E4F7] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-start space-x-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#1D70B8] text-white flex items-center justify-center flex-shrink-0">
-                    <Video className="w-5 h-5" />
-                  </div>
+                  <Video className="w-5 h-5 text-[#1D70B8] flex-shrink-0 mt-0.5" />
                   <div>
                     <div className="flex items-center space-x-2 flex-wrap gap-1">
                       <h2 className="font-extrabold text-[#0F2942] text-xs sm:text-sm">
@@ -809,7 +784,6 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* DAFTAR MATERI & TUGAS */}
                 {materials.filter((m) => m.courseId === selectedCourse.id).length === 0 ? (
                   <div className="text-center py-8 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500 space-y-1.5">
                     <FileText className="w-8 h-8 mx-auto text-slate-400" />
@@ -832,9 +806,7 @@ export default function HomePage() {
                           className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D70B8]/50 transition-all bg-white gap-3 shadow-2xs"
                         >
                           <div className="flex items-start space-x-3">
-                            <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
-                              <FileText className="w-4 h-4" />
-                            </div>
+                            <FileText className="w-5 h-5 text-[#1D70B8] flex-shrink-0 mt-0.5" />
                             <div className="min-w-0 flex-1">
                               <p className="font-bold text-[#0F2942] text-xs sm:text-sm">
                                 {mat.title}
@@ -858,7 +830,6 @@ export default function HomePage() {
                             </div>
                           </div>
 
-                          {/* Actions: Unduh & Hapus (Gaya Tombol Tabel Riwayat Pendidikan SSCASN) */}
                           <div className="flex items-center space-x-2 self-end sm:self-center flex-shrink-0">
                             {auth ? (
                               <a
@@ -924,10 +895,10 @@ export default function HomePage() {
           <>
             <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between shrink-0">
               <div className="pr-4">
-                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-white uppercase tracking-wide">
+                <span className="text-[10px] font-bold text-sky-200 uppercase tracking-widest">
                   {selectedAnnouncement.category}
                 </span>
-                <h1 id="announcement-modal-title" className="text-base sm:text-lg font-extrabold mt-2 text-white leading-snug">
+                <h1 id="announcement-modal-title" className="text-base sm:text-lg font-extrabold mt-1 text-white leading-snug">
                   {selectedAnnouncement.title}
                 </h1>
                 <p className="text-xs text-sky-100 mt-1">
@@ -938,7 +909,7 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setSelectedAnnouncement(null)}
                 aria-label="Tutup Detail Pengumuman"
-                className="bg-white/95 hover:bg-white text-[#0F2942] w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                className="bg-white hover:bg-slate-100 text-[#0F2942] w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -959,7 +930,7 @@ export default function HomePage() {
         )}
       </ModalDialog>
 
-      {/* Modal: Roster Mahasiswa Whitelist (Tabel Gaya Riwayat Pendidikan SSCASN) */}
+      {/* Modal: Roster Mahasiswa Whitelist */}
       <ModalDialog
         open={showRosterModal}
         onClose={() => setShowRosterModal(false)}
@@ -979,7 +950,7 @@ export default function HomePage() {
             type="button"
             onClick={() => setShowRosterModal(false)}
             aria-label="Tutup Daftar Mahasiswa"
-            className="bg-white/95 hover:bg-white text-[#0F2942] w-9 h-9 rounded-xl flex items-center justify-center"
+            className="bg-white hover:bg-slate-100 text-[#0F2942] w-9 h-9 rounded-xl flex items-center justify-center"
           >
             <X className="w-4 h-4" />
           </button>
@@ -1054,7 +1025,7 @@ export default function HomePage() {
 
       {/* Mobile Double-Back to Exit Toast */}
       {showExitToast && (
-        <div role="status" aria-live="polite" className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#0F2942]/95 backdrop-blur-md text-white px-5 py-2.5 rounded-full shadow-2xl border border-sky-400/30 flex items-center space-x-2 text-xs font-semibold animate-in fade-in slide-in-from-bottom-4 pointer-events-none">
+        <div role="status" aria-live="polite" className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#0F2942] text-white px-5 py-2.5 rounded-full shadow-2xl border border-sky-400/30 flex items-center space-x-2 text-xs font-semibold animate-in fade-in slide-in-from-bottom-4 pointer-events-none">
           <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
           <span>Tekan sekali lagi untuk keluar</span>
         </div>
