@@ -8,18 +8,13 @@ import { appStore } from '@/lib/store';
 import { AuthSession, Course, Student } from '@/lib/types';
 import ModalDialog from '@/components/common/ModalDialog';
 import {
-  BookOpen,
   CalendarDays,
-  Clock,
   LogIn,
   LogOut,
-  MapPin,
   Menu,
   ShieldCheck,
   UserCheck,
-  Users,
   X,
-  GraduationCap,
   Sparkles,
   Home,
   Bell,
@@ -29,23 +24,29 @@ import {
   CheckCircle2,
   AlertCircle,
   User,
-  Search,
+  BookOpen,
+  Users,
 } from 'lucide-react';
+
+const NAV_SECTIONS = [
+  { id: 'beranda', label: 'Beranda' },
+  { id: 'jadwal', label: 'Jadwal Kuliah' },
+  { id: 'matakuliah', label: 'Mata Kuliah' },
+  { id: 'jadwal-seminggu', label: 'Jadwal Seminggu' },
+  { id: 'pengumuman', label: 'Pengumuman' },
+  { id: 'mahasiswa-kelas', label: 'Mahasiswa' },
+];
 
 export default function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [auth, setAuth] = useState<AuthSession | null>(null);
-  const [courses, setCourses] = useState<Course[]>([]);
   const [students, setStudents] = useState<Student[]>([]);
   const [activeSemester, setActiveSemester] = useState<number>(3);
-  const [showWeeklyScheduleModal, setShowWeeklyScheduleModal] = useState(false);
-  const [scheduleDayFilter, setScheduleDayFilter] = useState<string>('all');
-  const [scheduleSearchQuery, setScheduleSearchQuery] = useState<string>('');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hasPjRole, setHasPjRole] = useState(false);
 
-  // Active nav indicator state
-  const [activeNav, setActiveNav] = useState<string>('beranda');
+  // Active nav section state (Scroll-Spy)
+  const [activeSection, setActiveSection] = useState<string>('beranda');
 
   // Settings & Nickname State
   const [showSettingsModal, setShowSettingsModal] = useState(false);
@@ -61,25 +62,43 @@ export default function Navbar() {
 
   useEffect(() => {
     setMounted(true);
-    const openWeeklyHandler = () => setShowWeeklyScheduleModal(true);
-    window.addEventListener('open-weekly-schedule', openWeeklyHandler);
-    return () => window.removeEventListener('open-weekly-schedule', openWeeklyHandler);
   }, []);
 
+  // Scroll-Spy listener for single-page sections
   useEffect(() => {
-    if (pathname === '/') {
-      setActiveNav('beranda');
-    } else {
-      setActiveNav('');
+    if (pathname !== '/') {
+      setActiveSection('');
+      return;
     }
+
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 140;
+      let current = 'beranda';
+
+      for (const sec of NAV_SECTIONS) {
+        const el = document.getElementById(sec.id);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            current = sec.id;
+            break;
+          }
+        }
+      }
+      setActiveSection(current);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, [pathname]);
 
   useEffect(() => {
     const checkAuth = () => {
       const currentAuth = appStore.getAuth();
       setAuth(currentAuth);
-      const allCourses = appStore.getCourses();
-      setCourses(allCourses);
+      const allCourses: Course[] = appStore.getCourses();
       setStudents(appStore.getStudents());
       setActiveSemester(appStore.getActiveSemester());
 
@@ -107,6 +126,23 @@ export default function Navbar() {
     const unsubscribe = appStore.subscribe(checkAuth);
     return () => unsubscribe();
   }, [pathname]);
+
+  const scrollToSection = (sectionId: string) => {
+    setIsMobileMenuOpen(false);
+    if (pathname !== '/') {
+      router.push(sectionId === 'beranda' ? '/' : `/#${sectionId}`);
+      return;
+    }
+    setActiveSection(sectionId);
+    if (sectionId === 'beranda') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const handleSaveNickname = (e: React.FormEvent) => {
     e.preventDefault();
@@ -151,16 +187,6 @@ export default function Navbar() {
     }, 2000);
   };
 
-  const getPjNames = (pjNims?: string[]) => {
-    if (!pjNims || pjNims.length === 0) return 'Belum ditentukan';
-    return pjNims
-      .map((nim) => {
-        const s = students.find((st) => st.nim === nim);
-        return s ? s.name : nim;
-      })
-      .join(', ');
-  };
-
   const handleLogout = () => {
     appStore.setAuth(null);
     setAuth(null);
@@ -181,11 +207,10 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-[70px] gap-4">
             {/* Brand Logo & Title */}
-            <Link
-              href="/"
-              replace
-              onClick={() => setActiveNav('beranda')}
-              className="flex items-center space-x-3 group flex-shrink-0"
+            <button
+              type="button"
+              onClick={() => scrollToSection('beranda')}
+              className="flex items-center space-x-3 group flex-shrink-0 text-left"
             >
               <img
                 src="/logo.png"
@@ -200,62 +225,27 @@ export default function Navbar() {
                   Fakultas Syariah • UIN SSC • Smt {activeSemester}
                 </p>
               </div>
-            </Link>
+            </button>
 
-            {/* Desktop Navigation Links (Modern Underline Style) */}
-            <div className="hidden md:flex items-center h-full space-x-6 lg:space-x-7">
-              <Link
-                href="/"
-                replace
-                onClick={() => setActiveNav('beranda')}
-                className={`h-full inline-flex items-center border-b-2 text-[13px] transition-colors ${
-                  activeNav === 'beranda' && pathname === '/'
-                    ? 'border-[#1D70B8] text-[#1D70B8] font-bold'
-                    : 'border-transparent text-slate-600 hover:text-[#0F2942] font-medium'
-                }`}
-              >
-                Beranda
-              </Link>
-              <Link
-                href="/#jadwal"
-                onClick={() => setActiveNav('jadwal')}
-                className={`h-full inline-flex items-center border-b-2 text-[13px] transition-colors ${
-                  activeNav === 'jadwal'
-                    ? 'border-[#1D70B8] text-[#1D70B8] font-bold'
-                    : 'border-transparent text-slate-600 hover:text-[#0F2942] font-medium'
-                }`}
-              >
-                Jadwal Kuliah
-              </Link>
-              <Link
-                href="/#matakuliah"
-                onClick={() => setActiveNav('matakuliah')}
-                className={`h-full inline-flex items-center border-b-2 text-[13px] transition-colors ${
-                  activeNav === 'matakuliah'
-                    ? 'border-[#1D70B8] text-[#1D70B8] font-bold'
-                    : 'border-transparent text-slate-600 hover:text-[#0F2942] font-medium'
-                }`}
-              >
-                Mata Kuliah
-              </Link>
-              <button
-                type="button"
-                onClick={() => setShowWeeklyScheduleModal(true)}
-                className="h-full inline-flex items-center border-b-2 border-transparent text-[13px] font-medium text-slate-600 hover:text-[#0F2942] transition-colors"
-              >
-                Jadwal Seminggu
-              </button>
-              <Link
-                href="/#pengumuman"
-                onClick={() => setActiveNav('pengumuman')}
-                className={`h-full inline-flex items-center border-b-2 text-[13px] transition-colors ${
-                  activeNav === 'pengumuman'
-                    ? 'border-[#1D70B8] text-[#1D70B8] font-bold'
-                    : 'border-transparent text-slate-600 hover:text-[#0F2942] font-medium'
-                }`}
-              >
-                Pengumuman
-              </Link>
+            {/* Desktop Navigation Links (Single-Page Scroll-Spy) */}
+            <div className="hidden lg:flex items-center h-full space-x-6">
+              {NAV_SECTIONS.map((item) => {
+                const isActive = pathname === '/' && activeSection === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => scrollToSection(item.id)}
+                    className={`h-full inline-flex items-center border-b-2 text-[13px] transition-colors ${
+                      isActive
+                        ? 'border-[#1D70B8] text-[#1D70B8] font-bold'
+                        : 'border-transparent text-slate-600 hover:text-[#0F2942] font-medium'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Desktop Right Action */}
@@ -339,13 +329,13 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Menu Button & Nickname */}
-            <div className="flex md:hidden items-center space-x-2">
+            <div className="flex lg:hidden items-center space-x-2">
               {auth && (
                 <button
                   type="button"
                   onClick={() => setShowSettingsModal(true)}
                   title="Atur Nama Panggilan Navbar"
-                  className="text-[#1D70B8] hover:bg-slate-100 text-xs font-bold px-2.5 py-1.5 rounded-lg min-h-[36px] transition-colors"
+                  className="md:hidden text-[#1D70B8] hover:bg-slate-100 text-xs font-bold px-2.5 py-1.5 rounded-lg min-h-[36px] transition-colors"
                 >
                   {displayedNickname || (auth.name || 'User').split(' ')[0]}
                 </button>
@@ -363,31 +353,31 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Floating Bottom Navigation Bar for Mobile */}
+        {/* Floating Bottom Navigation Bar for Mobile (Single-Page Scroll) */}
         {mounted && !pathname?.startsWith('/login') && createPortal(
           <nav
             aria-label="Navigasi Cepat Mobile"
             className="md:hidden fixed bottom-3 inset-x-3 z-40 no-print pointer-events-none flex justify-center"
           >
             <div className="pointer-events-auto w-full max-w-md bg-[#0B3B66] text-white rounded-2xl p-1.5 shadow-[0_10px_25px_rgba(11,59,102,0.3)] border border-[#1D70B8]/50 grid grid-cols-4 gap-1">
-              <Link
-                href="/"
-                replace
+              <button
+                type="button"
+                onClick={() => scrollToSection('beranda')}
                 className={`min-h-[46px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-all ${
-                  pathname === '/'
+                  pathname === '/' && activeSection === 'beranda'
                     ? 'bg-white text-[#1D70B8] shadow-xs'
                     : 'text-slate-200 hover:text-white hover:bg-white/10'
                 }`}
               >
                 <Home className="w-4 h-4" />
                 <span>Beranda</span>
-              </Link>
+              </button>
 
               <button
                 type="button"
-                onClick={() => setShowWeeklyScheduleModal(true)}
+                onClick={() => scrollToSection('jadwal-seminggu')}
                 className={`min-h-[46px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-all ${
-                  showWeeklyScheduleModal
+                  pathname === '/' && (activeSection === 'jadwal-seminggu' || activeSection === 'jadwal')
                     ? 'bg-white text-[#1D70B8] shadow-xs'
                     : 'text-slate-200 hover:text-white hover:bg-white/10'
                 }`}
@@ -396,13 +386,18 @@ export default function Navbar() {
                 <span>Jadwal</span>
               </button>
 
-              <Link
-                href="/#pengumuman"
-                className="min-h-[46px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-all text-slate-200 hover:text-white hover:bg-white/10"
+              <button
+                type="button"
+                onClick={() => scrollToSection('pengumuman')}
+                className={`min-h-[46px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-all ${
+                  pathname === '/' && activeSection === 'pengumuman'
+                    ? 'bg-white text-[#1D70B8] shadow-xs'
+                    : 'text-slate-200 hover:text-white hover:bg-white/10'
+                }`}
               >
                 <Bell className="w-4 h-4" />
                 <span>Info Kelas</span>
-              </Link>
+              </button>
 
               <Link
                 href={
@@ -444,9 +439,9 @@ export default function Navbar() {
           document.body
         )}
 
-        {/* Mobile Side Drawer */}
+        {/* Mobile / Tablet Side Drawer */}
         {mounted && isMobileMenuOpen && createPortal(
-          <div className="fixed inset-0 z-[99999] md:hidden flex justify-end">
+          <div className="fixed inset-0 z-[99999] lg:hidden flex justify-end">
             <div
               className="fixed inset-0 bg-[#0F2942]/50 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
               onClick={() => setIsMobileMenuOpen(false)}
@@ -495,34 +490,40 @@ export default function Navbar() {
                 )}
 
                 <div className="flex flex-col space-y-1.5 mt-2">
-                  <Link
-                    href="/"
-                    replace
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all ${
-                      pathname === '/'
-                        ? 'bg-white text-[#1D70B8] font-bold border border-[#D0E4F7] shadow-2xs'
-                        : 'text-slate-700 hover:bg-white'
-                    }`}
-                  >
-                    <div className="flex items-center space-x-3">
-                      <Home className="w-4 h-4 text-[#1D70B8]" />
-                      <span>Beranda</span>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400" />
-                  </Link>
+                  {NAV_SECTIONS.map((item) => {
+                    const isActive = pathname === '/' && activeSection === item.id;
+                    const IconComp =
+                      item.id === 'beranda'
+                        ? Home
+                        : item.id === 'jadwal' || item.id === 'jadwal-seminggu'
+                        ? CalendarDays
+                        : item.id === 'matakuliah'
+                        ? BookOpen
+                        : item.id === 'pengumuman'
+                        ? Bell
+                        : Users;
 
-                  <Link
-                    href="/#pengumuman"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-slate-700 hover:bg-white text-xs font-semibold transition-all"
-                  >
-                    <div className="flex items-center space-x-3">
-                      <Bell className="w-4 h-4 text-[#1D70B8]" />
-                      <span>Pengumuman Kelas</span>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400" />
-                  </Link>
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => scrollToSection(item.id)}
+                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all text-left ${
+                          isActive
+                            ? 'bg-white text-[#1D70B8] font-bold border border-[#D0E4F7] shadow-2xs'
+                            : 'text-slate-700 hover:bg-white'
+                        }`}
+                      >
+                        <div className="flex items-center space-x-3">
+                          <IconComp className="w-4 h-4 text-[#1D70B8]" />
+                          <span>{item.label}</span>
+                        </div>
+                        <ChevronRight className="w-4 h-4 text-slate-400" />
+                      </button>
+                    );
+                  })}
+
+                  <div className="my-2 border-t border-slate-200" />
 
                   {auth && auth.role !== 'ADMIN' && (
                     <Link
@@ -628,287 +629,6 @@ export default function Navbar() {
           </div>,
           document.body
         )}
-
-        {/* POP-UP MODAL JADWAL KULIAH SEMINGGU */}
-        <ModalDialog
-          open={mounted && showWeeklyScheduleModal}
-          onClose={() => setShowWeeklyScheduleModal(false)}
-          labelledBy="weekly-schedule-title"
-          maxWidthClass="max-w-5xl"
-        >
-          <div className="sscasn-hero-bg text-white p-5 sm:p-6 relative shrink-0">
-            <button
-              type="button"
-              onClick={() => setShowWeeklyScheduleModal(false)}
-              className="bg-white hover:bg-slate-100 text-[#0F2942] absolute top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 rounded-xl flex items-center justify-center shadow-sm transition-all"
-              aria-label="Tutup Jadwal Mingguan"
-              title="Tutup Modal"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center space-x-3.5 pr-12">
-              <img src="/logo.png" alt="Logo HK A" className="w-12 h-12 object-contain shrink-0 drop-shadow-md" />
-              <div>
-                <p className="text-[11px] uppercase font-bold tracking-widest text-sky-200">
-                  Jadwal Kuliah Terpadu • Semester {activeSemester} ({activeSemester % 2 === 1 ? 'Ganjil' : 'Genap'})
-                </p>
-                <h1 id="weekly-schedule-title" className="text-lg sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">
-                  Jadwal Kuliah Mingguan HK A
-                </h1>
-                <p className="text-xs text-sky-100/90 mt-0.5 line-clamp-1">
-                  Fakultas Syariah • UIN Siber Syekh Nurjati Cirebon
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 space-y-3 shrink-0">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div className="relative flex-1 max-w-md">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={scheduleSearchQuery}
-                  onChange={(e) => setScheduleSearchQuery(e.target.value)}
-                  placeholder="Cari mata kuliah, dosen, ruang, atau PJ..."
-                  aria-label="Cari jadwal mata kuliah"
-                  className="w-full pl-9 pr-8 py-2 text-xs bg-[#F4F7FA] rounded-full border border-slate-200 text-[#0F2942] placeholder:text-slate-400 focus:bg-white focus:border-[#1D70B8] transition-all"
-                />
-                {scheduleSearchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setScheduleSearchQuery('')}
-                    aria-label="Hapus kata kunci"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1D70B8] p-1"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
-
-              <div className="flex items-center space-x-2 text-xs self-end sm:self-center">
-                <span className="font-bold px-3.5 py-1.5 rounded-full bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
-                  {courses.length} Mata Kuliah • {courses.reduce((sum, c) => sum + (c.sks || 0), 0)} SKS
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-2 overflow-x-auto pb-1.5 pt-0.5 scrollbar-none">
-              <button
-                type="button"
-                onClick={() => setScheduleDayFilter('all')}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all ${
-                  scheduleDayFilter === 'all'
-                    ? 'bg-[#1D70B8] text-white shadow-xs'
-                    : 'bg-[#F4F7FA] text-slate-600 hover:bg-[#EBF5FF] hover:text-[#1D70B8] border border-slate-200'
-                }`}
-              >
-                Semua Hari ({courses.length} MK)
-              </button>
-              {['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'].map((d) => {
-                const dCount = (courses || []).filter((c) => (c?.day || '').toLowerCase() === d.toLowerCase()).length;
-                const INDONESIAN_DAY_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-                const todayDayName = INDONESIAN_DAY_NAMES[new Date().getDay()];
-                const isToday = d.toLowerCase() === todayDayName.toLowerCase();
-                const isSelected = scheduleDayFilter.toLowerCase() === d.toLowerCase();
-
-                return (
-                  <button
-                    key={d}
-                    type="button"
-                    onClick={() => setScheduleDayFilter(d)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-bold shrink-0 flex items-center space-x-1.5 transition-all ${
-                      isSelected
-                        ? 'bg-[#1D70B8] text-white shadow-xs'
-                        : 'bg-[#F4F7FA] text-slate-600 hover:bg-[#EBF5FF] hover:text-[#1D70B8] border border-slate-200'
-                    }`}
-                  >
-                    <span>{d}</span>
-                    <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                        isSelected
-                          ? 'bg-white text-[#1D70B8] font-bold'
-                          : 'bg-white text-slate-600 border border-slate-200'
-                      }`}
-                    >
-                      {dCount}
-                    </span>
-                    {isToday && (
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-sky-200' : 'bg-emerald-500'} animate-pulse`}
-                        title="Hari Ini"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="overflow-y-auto p-4 sm:p-6 space-y-5 bg-[#F4F7FA] flex-1">
-            {(scheduleDayFilter === 'all' ? ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'] : [scheduleDayFilter]).map((day) => {
-              let dayCourses = (courses || []).filter((c) => (c?.day || '').toLowerCase() === day.toLowerCase());
-              const INDONESIAN_DAY_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-              const todayDayName = INDONESIAN_DAY_NAMES[new Date().getDay()];
-              const isToday = day.toLowerCase() === todayDayName.toLowerCase();
-
-              if (scheduleSearchQuery.trim()) {
-                const q = scheduleSearchQuery.toLowerCase();
-                dayCourses = dayCourses.filter(
-                  (c) =>
-                    c.name.toLowerCase().includes(q) ||
-                    c.code.toLowerCase().includes(q) ||
-                    c.dosen.toLowerCase().includes(q) ||
-                    c.room.toLowerCase().includes(q) ||
-                    getPjNames(c.pjNims).toLowerCase().includes(q)
-                );
-              }
-
-              const sortedCourses = [...dayCourses].sort((a, b) => {
-                const parseMinutes = (timeStr: string) => {
-                  const match = (timeStr || '').match(/(\d{1,2}):(\d{2})/);
-                  if (!match) return 9999;
-                  return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
-                };
-                return parseMinutes(a.time) - parseMinutes(b.time);
-              });
-
-              const daySks = sortedCourses.reduce((acc, c) => acc + (c.sks || 0), 0);
-
-              if (scheduleSearchQuery.trim() && sortedCourses.length === 0 && scheduleDayFilter === 'all') {
-                return null;
-              }
-
-              return (
-                <div
-                  key={day}
-                  className={`rounded-2xl p-4 sm:p-5 border space-y-3.5 transition-all bg-white ${
-                    isToday
-                      ? 'border-[#1D70B8] shadow-md ring-2 ring-[#1D70B8]/10'
-                      : 'border-slate-200 shadow-2xs'
-                  }`}
-                >
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <div className="flex items-center space-x-3">
-                      <div
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-xs ${
-                          sortedCourses.length > 0
-                            ? 'bg-[#1D70B8] text-white'
-                            : 'bg-slate-100 text-slate-400'
-                        }`}
-                      >
-                        {day.slice(0, 3).toUpperCase()}
-                      </div>
-                      <div>
-                        <div className="flex items-center space-x-2">
-                          <h2 className="font-extrabold text-[#0F2942] text-base sm:text-lg tracking-tight">
-                            {day}
-                          </h2>
-                          {isToday && (
-                            <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                              Hari Ini
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-slate-500 font-medium">
-                          {sortedCourses.length > 0
-                            ? `${sortedCourses.length} Mata Kuliah • Total ${daySks} SKS`
-                            : day === 'Sabtu'
-                            ? 'Libur Perkuliahan'
-                            : 'Tidak Ada Jadwal Kuliah'}
-                        </p>
-                      </div>
-                    </div>
-
-                    <span
-                      className={`text-xs font-bold px-3 py-1 rounded-full ${
-                        sortedCourses.length > 0
-                          ? 'bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]'
-                          : 'bg-slate-100 text-slate-400'
-                      }`}
-                    >
-                      {sortedCourses.length > 0 ? `${sortedCourses.length} MK` : 'Libur'}
-                    </span>
-                  </div>
-
-                  {sortedCourses.length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
-                      {sortedCourses.map((c) => (
-                        <div
-                          key={c.id}
-                          className="p-4 rounded-xl bg-[#F8FAFC] hover:bg-white border border-slate-200 hover:border-[#1D70B8]/50 hover:shadow-sm transition-all flex flex-col justify-between space-y-3 group"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center space-x-1.5">
-                              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
-                                {c.code}
-                              </span>
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white text-slate-600 border border-slate-200">
-                                {c.sks} SKS
-                              </span>
-                            </div>
-                            <div className="flex items-center space-x-1.5 text-xs font-bold text-[#E11D48] bg-[#FFF1F2] border border-rose-200/80 px-2.5 py-1 rounded-full">
-                              <Clock className="w-3.5 h-3.5 text-[#E11D48]" />
-                              <span>{c.time.replace(' WIB', '')} WIB</span>
-                            </div>
-                          </div>
-
-                          <div className="flex items-start space-x-3">
-                            <BookOpen className="w-5 h-5 text-[#1D70B8] shrink-0 mt-0.5" />
-                            <div className="flex-1 min-w-0">
-                              <h3 className="font-bold text-[#0F2942] text-sm sm:text-[15px] tracking-tight leading-snug group-hover:text-[#1D70B8] transition-colors">
-                                {c.name}
-                              </h3>
-                              <p className="text-xs text-slate-600 mt-1 flex items-center space-x-1.5 font-medium">
-                                <GraduationCap className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                                <span className="truncate">{c.dosen}</span>
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className="pt-2.5 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold text-[11px]">
-                              <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                              <span className="truncate max-w-[130px] sm:max-w-[160px]">{c.room}</span>
-                            </div>
-
-                            <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-white text-slate-700 border border-slate-200 font-semibold text-[11px]">
-                              <Users className="w-3.5 h-3.5 text-[#1D70B8] shrink-0" />
-                              <span className="truncate max-w-[130px] sm:max-w-[160px]">PJ: {getPjNames(c.pjNims)}</span>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="py-4 text-center text-xs text-slate-400 italic">
-                      {day === 'Sabtu'
-                        ? 'Waktu istirahat / libur akhir pekan perkuliahan.'
-                        : scheduleSearchQuery
-                        ? 'Tidak ada mata kuliah yang cocok dengan kata kunci pencarian.'
-                        : 'Tidak ada jadwal mata kuliah terjadwal pada hari ini.'}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="p-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2.5 shrink-0">
-            <div className="flex items-center space-x-2 text-xs text-slate-500 font-medium text-center sm:text-left">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-              <span>Waktu Indonesia Barat (WIB) • Jadwal dapat disesuaikan oleh Dosen Pengampu & PJ Kelas.</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowWeeklyScheduleModal(false)}
-              className="btn-sscasn-primary w-full sm:w-auto px-6 py-2.5 rounded-full font-bold text-xs"
-            >
-              Tutup Jadwal
-            </button>
-          </div>
-        </ModalDialog>
 
         {/* POP-UP MODAL PENGATURAN AKUN (NICKNAME & PIN) */}
         <ModalDialog
