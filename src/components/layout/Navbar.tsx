@@ -66,10 +66,10 @@ export default function Navbar() {
     setMounted(true);
   }, []);
 
-  // Scroll-Spy & Scroll Elevation listener
+  // Scroll-Spy & Transparent-to-Solid Elevation listener
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 12);
+      setIsScrolled(window.scrollY > 24);
 
       if (pathname !== '/') {
         setActiveSection('');
@@ -201,14 +201,16 @@ export default function Navbar() {
     return null;
   }
 
+  // Transparan menyatu di atas Hero saat di halaman beranda dan belum di-scroll
+  const isTransparentTop = pathname === '/' && !isScrolled;
+
   return (
     <header className="sticky top-0 z-40 no-print">
-      {/* Editorial Top Bar ala Referensi (Tanpa Top Utility Bar Ganda) */}
       <nav
-        className={`transition-all duration-200 ${
-          isScrolled
-            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_10px_rgba(15,41,66,0.05)]'
-            : 'bg-white border-b border-slate-100'
+        className={`transition-all duration-300 ${
+          isTransparentTop
+            ? 'bg-transparent border-b border-transparent'
+            : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_10px_rgba(15,41,66,0.05)]'
         }`}
         aria-label="Utama"
       >
@@ -223,19 +225,29 @@ export default function Navbar() {
               <img
                 src="/logo.png"
                 alt="Logo HK A 2025"
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform flex-shrink-0"
+                className="w-9 h-9 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform flex-shrink-0 drop-shadow-sm"
               />
               <div>
-                <span className="block font-extrabold text-base sm:text-[17px] text-[#0F2942] tracking-tight leading-none group-hover:text-[#1D70B8] transition-colors">
+                <span
+                  className={`block font-extrabold text-base sm:text-[17px] tracking-tight leading-none transition-colors ${
+                    isTransparentTop
+                      ? 'text-white group-hover:text-sky-200'
+                      : 'text-[#0F2942] group-hover:text-[#1D70B8]'
+                  }`}
+                >
                   HK A 2025
                 </span>
-                <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400 font-semibold mt-1 line-clamp-1">
+                <p
+                  className={`text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold mt-1 line-clamp-1 transition-colors ${
+                    isTransparentTop ? 'text-sky-200/85' : 'text-slate-400'
+                  }`}
+                >
                   Fakultas Syariah • UIN SSC
                 </p>
               </div>
             </button>
 
-            {/* Tengah: Menu Navigasi dengan Indikator Garis Pendek di Bawah Teks (Gaya REF Home) */}
+            {/* Tengah: Menu Navigasi Tanpa Kotak Putih */}
             <div className="hidden lg:flex items-center space-x-7">
               {NAV_SECTIONS.map((item) => {
                 const isActive = pathname === '/' && activeSection === item.id;
@@ -245,32 +257,57 @@ export default function Navbar() {
                     type="button"
                     onClick={() => scrollToSection(item.id)}
                     className={`relative py-1.5 text-[13px] transition-colors ${
-                      isActive
+                      isTransparentTop
+                        ? isActive
+                          ? 'text-white font-bold'
+                          : 'text-sky-100/85 hover:text-white font-medium'
+                        : isActive
                         ? 'text-[#0F2942] font-bold'
                         : 'text-slate-500 hover:text-[#0F2942] font-medium'
                     }`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
-                      <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#1D70B8] rounded-full" />
+                      <span
+                        className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full ${
+                          isTransparentTop ? 'bg-[#7DD3FC]' : 'bg-[#1D70B8]'
+                        }`}
+                      />
                     )}
                   </button>
                 );
               })}
             </div>
 
-            {/* Kanan: Info Semester Aktif (Gaya Ikon Lingkaran Lembut) + Tombol Akun/Portal */}
+            {/* Kanan: Info Semester Aktif + Tombol Akun/Portal */}
             <div className="hidden md:flex items-center space-x-4 flex-shrink-0">
-              {/* Info Cepat Semester Aktif */}
-              <div className="hidden xl:flex items-center space-x-2.5 pr-3 border-r border-slate-200/80">
-                <div className="w-9 h-9 rounded-full bg-[#EBF5FF] text-[#1D70B8] flex items-center justify-center shrink-0">
+              <div
+                className={`hidden xl:flex items-center space-x-2.5 pr-3 border-r ${
+                  isTransparentTop ? 'border-white/20' : 'border-slate-200/80'
+                }`}
+              >
+                <div
+                  className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                    isTransparentTop
+                      ? 'bg-white/15 text-sky-200'
+                      : 'bg-[#EBF5FF] text-[#1D70B8]'
+                  }`}
+                >
                   <GraduationCap className="w-4 h-4" />
                 </div>
                 <div className="leading-tight">
-                  <span className="block text-[10px] text-slate-400 font-medium">
+                  <span
+                    className={`block text-[10px] font-medium ${
+                      isTransparentTop ? 'text-sky-200/80' : 'text-slate-400'
+                    }`}
+                  >
                     Tahun Akademik
                   </span>
-                  <span className="block text-xs font-bold text-[#0F2942]">
+                  <span
+                    className={`block text-xs font-bold ${
+                      isTransparentTop ? 'text-white' : 'text-[#0F2942]'
+                    }`}
+                  >
                     Semester {activeSemester} ({activeSemester % 2 === 1 ? 'Ganjil' : 'Genap'})
                   </span>
                 </div>
@@ -281,26 +318,38 @@ export default function Navbar() {
                   {auth.role === 'ADMIN' ? (
                     <Link
                       href="/admin"
-                      className="btn-sscasn-primary flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-bold shadow-2xs"
+                      className={`flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-bold shadow-2xs transition-all ${
+                        isTransparentTop
+                          ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
+                          : 'btn-sscasn-primary'
+                      }`}
                     >
-                      <ShieldCheck className="w-3.5 h-3.5 text-sky-200" />
+                      <ShieldCheck className="w-3.5 h-3.5" />
                       <span>Portal Admin</span>
                     </Link>
                   ) : (
                     <div className="flex items-center space-x-2">
                       <Link
                         href="/mahasiswa"
-                        className="btn-sscasn-secondary flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-xs font-bold"
+                        className={`flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all ${
+                          isTransparentTop
+                            ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
+                            : 'btn-sscasn-secondary'
+                        }`}
                       >
-                        <UserCheck className="w-3.5 h-3.5 text-[#1D70B8]" />
+                        <UserCheck className="w-3.5 h-3.5" />
                         <span>Presensi Saya</span>
                       </Link>
                       {hasPjRole && (
                         <Link
                           href="/pj"
-                          className="btn-sscasn-primary flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-xs font-bold"
+                          className={`flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all ${
+                            isTransparentTop
+                              ? 'bg-[#0B3B66]/80 text-white border border-sky-300/30 hover:bg-[#0B3B66]'
+                              : 'btn-sscasn-primary'
+                          }`}
                         >
-                          <Sparkles className="w-3.5 h-3.5 text-sky-200" />
+                          <Sparkles className="w-3.5 h-3.5" />
                           <span>Presensi PJ</span>
                         </Link>
                       )}
@@ -308,15 +357,25 @@ export default function Navbar() {
                   )}
 
                   {/* User Info & Clean Icon Actions */}
-                  <div className="flex items-center pl-2.5 border-l border-slate-200 space-x-1.5">
+                  <div
+                    className={`flex items-center pl-2.5 border-l space-x-1.5 ${
+                      isTransparentTop ? 'border-white/20' : 'border-slate-200'
+                    }`}
+                  >
                     <div className="text-right mr-1">
                       <div
-                        className="text-xs font-bold text-[#0F2942] leading-tight max-w-[120px] truncate"
+                        className={`text-xs font-bold leading-tight max-w-[120px] truncate ${
+                          isTransparentTop ? 'text-white' : 'text-[#0F2942]'
+                        }`}
                         title={auth.name}
                       >
                         {displayedNickname || auth.name}
                       </div>
-                      <div className="text-[10px] font-mono text-slate-400 leading-none mt-0.5">
+                      <div
+                        className={`text-[10px] font-mono leading-none mt-0.5 ${
+                          isTransparentTop ? 'text-sky-200/80' : 'text-slate-400'
+                        }`}
+                      >
                         {auth.nim ? auth.nim : 'SUPERADMIN'}
                       </div>
                     </div>
@@ -326,7 +385,11 @@ export default function Navbar() {
                       onClick={() => setShowSettingsModal(true)}
                       title="Pengaturan Akun"
                       aria-label="Pengaturan Akun"
-                      className="w-8 h-8 rounded-full border border-slate-200 text-slate-600 hover:text-[#1D70B8] hover:border-[#1D70B8]/40 flex items-center justify-center transition-colors"
+                      className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
+                        isTransparentTop
+                          ? 'border-white/25 text-white hover:bg-white/15'
+                          : 'border-slate-200 text-slate-600 hover:text-[#1D70B8] hover:border-[#1D70B8]/40'
+                      }`}
                     >
                       <Settings className="w-3.5 h-3.5" />
                     </button>
@@ -335,7 +398,11 @@ export default function Navbar() {
                       onClick={handleLogout}
                       title="Keluar / Logout"
                       aria-label="Keluar dari akun"
-                      className="w-8 h-8 rounded-full border border-slate-200 text-slate-600 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 flex items-center justify-center transition-colors"
+                      className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
+                        isTransparentTop
+                          ? 'border-white/25 text-white hover:bg-rose-500/30 hover:border-rose-300'
+                          : 'border-slate-200 text-slate-600 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50'
+                      }`}
                     >
                       <LogOut className="w-3.5 h-3.5" />
                     </button>
@@ -345,7 +412,11 @@ export default function Navbar() {
                 <div className="flex items-center space-x-2.5">
                   <Link
                     href="/login"
-                    className="btn-sscasn-primary flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-bold shadow-2xs"
+                    className={`flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-bold shadow-2xs transition-all ${
+                      isTransparentTop
+                        ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
+                        : 'btn-sscasn-primary'
+                    }`}
                   >
                     <LogIn className="w-3.5 h-3.5" />
                     <span>Masuk Portal</span>
@@ -354,7 +425,11 @@ export default function Navbar() {
                     href="/login"
                     title="Akun Mahasiswa / Admin"
                     aria-label="Akun Mahasiswa atau Admin"
-                    className="w-9 h-9 rounded-full border border-slate-200 text-slate-600 hover:text-[#1D70B8] hover:border-[#1D70B8]/40 flex items-center justify-center transition-colors"
+                    className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors ${
+                      isTransparentTop
+                        ? 'border-white/25 text-white hover:bg-white/15'
+                        : 'border-slate-200 text-slate-600 hover:text-[#1D70B8] hover:border-[#1D70B8]/40'
+                    }`}
                   >
                     <User className="w-4 h-4" />
                   </Link>
@@ -369,7 +444,11 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setShowSettingsModal(true)}
                   title="Atur Nama Panggilan Navbar"
-                  className="md:hidden text-[#1D70B8] hover:bg-slate-100 text-xs font-bold px-2.5 py-1.5 rounded-full min-h-[36px] transition-colors"
+                  className={`md:hidden text-xs font-bold px-2.5 py-1.5 rounded-full min-h-[36px] transition-colors ${
+                    isTransparentTop
+                      ? 'text-white hover:bg-white/15'
+                      : 'text-[#1D70B8] hover:bg-slate-100'
+                  }`}
                 >
                   {displayedNickname || (auth.name || 'User').split(' ')[0]}
                 </button>
@@ -377,7 +456,11 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="w-10 h-10 rounded-full border border-slate-200 text-[#0F2942] hover:bg-slate-50 transition-colors flex items-center justify-center"
+                className={`w-10 h-10 rounded-full border transition-colors flex items-center justify-center ${
+                  isTransparentTop
+                    ? 'border-white/25 text-white hover:bg-white/15'
+                    : 'border-slate-200 text-[#0F2942] hover:bg-slate-50'
+                }`}
                 aria-label="Buka Menu Navigasi"
                 title="Buka Menu"
               >
