@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -50,6 +50,10 @@ export default function Navbar() {
   // Active nav section state (Scroll-Spy)
   const [activeSection, setActiveSection] = useState<string>('beranda');
 
+  // Lock Scroll-Spy sementara saat user mengklik menu agar garis tidak mampir ke menu tengah
+  const isClickScrollingRef = useRef(false);
+  const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   // Settings & Nickname State
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [settingsTab, setSettingsTab] = useState<'NICKNAME' | 'PIN'>('NICKNAME');
@@ -70,6 +74,9 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 24);
+
+      // Abaikan perubahan activeSection jika scroll sedang dipicu oleh klik menu
+      if (isClickScrollingRef.current) return;
 
       if (pathname !== '/') {
         setActiveSection('');
@@ -107,7 +114,10 @@ export default function Navbar() {
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -149,7 +159,15 @@ export default function Navbar() {
       router.push(sectionId === 'beranda' ? '/' : `/#${sectionId}`);
       return;
     }
+
+    // Kunci garis aktif langsung ke menu yang diklik selama animasi scroll berjalan
+    isClickScrollingRef.current = true;
     setActiveSection(sectionId);
+    if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+    scrollTimeoutRef.current = setTimeout(() => {
+      isClickScrollingRef.current = false;
+    }, 900);
+
     if (sectionId === 'beranda') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
