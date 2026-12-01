@@ -76,20 +76,32 @@ export default function Navbar() {
         return;
       }
 
-      const scrollPosition = window.scrollY + 140;
+      if (window.scrollY < 180) {
+        setActiveSection('beranda');
+        return;
+      }
+
+      const isAtBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (isAtBottom) {
+        setActiveSection(NAV_SECTIONS[NAV_SECTIONS.length - 1].id);
+        return;
+      }
+
+      const triggerLine = 160;
       let current = 'beranda';
 
       for (const sec of NAV_SECTIONS) {
+        if (sec.id === 'beranda') continue;
         const el = document.getElementById(sec.id);
         if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= triggerLine) {
             current = sec.id;
-            break;
           }
         }
       }
+
       setActiveSection(current);
     };
 
