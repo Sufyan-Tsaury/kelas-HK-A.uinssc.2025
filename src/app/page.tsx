@@ -100,7 +100,21 @@ function AnimatedCounter({
   );
 }
 
+// Jalur Winding Timeline 7 Hari (Senin -> Minggu sesuai pola gambar)
+const TIMELINE_DAYS = [
+  { name: 'Senin', short: 'SEN', x: 50, y: 20 },
+  { name: 'Selasa', short: 'SEL', x: 80, y: 20 },
+  { name: 'Rabu', short: 'RAB', x: 80, y: 50 },
+  { name: 'Kamis', short: 'KAM', x: 50, y: 50 },
+  { name: 'Jumat', short: 'JUM', x: 20, y: 50 },
+  { name: 'Sabtu', short: 'SAB', x: 20, y: 80 },
+  { name: 'Minggu', short: 'MIN', x: 50, y: 80 },
+];
+
 export default function HomePage() {
+  const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  const todayName = dayNames[new Date().getDay()];
+
   const [courses, setCourses] = useState<Course[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [students, setStudents] = useState<Student[]>([]);
@@ -108,14 +122,13 @@ export default function HomePage() {
   const [auth, setAuth] = useState<AuthSession | null>(null);
   const [activeSemester, setActiveSemester] = useState<number>(3);
 
-  // Inline Weekly Schedule Filter & Search
-  const [scheduleDayFilter, setScheduleDayFilter] = useState<string>('all');
-  const [scheduleSearchQuery, setScheduleSearchQuery] = useState<string>('');
+  // Selected Day on Winding Timeline (Default: Hari Ini)
+  const [selectedTimelineDay, setSelectedTimelineDay] = useState<string>(todayName);
 
   // Inline Roster Search
   const [rosterSearchQuery, setRosterSearchQuery] = useState<string>('');
 
-  // Detail Modals (Hanya untuk detail item spesifik)
+  // Detail Modals
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [selectedAnnouncement, setSelectedAnnouncement] = useState<Announcement | null>(null);
 
@@ -251,10 +264,12 @@ export default function HomePage() {
     return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
   };
 
-  const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-  const todayName = dayNames[new Date().getDay()];
   const todayCourses = (courses || [])
     .filter((c) => (c?.day || '').toLowerCase().trim() === todayName.toLowerCase().trim())
+    .sort((a, b) => parseStartTime(a?.time) - parseStartTime(b?.time));
+
+  const selectedDayCourses = (courses || [])
+    .filter((c) => (c?.day || '').toLowerCase().trim() === selectedTimelineDay.toLowerCase().trim())
     .sort((a, b) => parseStartTime(a?.time) - parseStartTime(b?.time));
 
   const getPjNames = (pjNims?: string[]) => {
@@ -278,6 +293,13 @@ export default function HomePage() {
       return st.name.toLowerCase().includes(q) || st.nim.toLowerCase().includes(q);
     })
     .sort((a, b) => a.nim.trim().localeCompare(b.nim.trim(), undefined, { numeric: true }));
+
+  const todayFormatted = new Intl.DateTimeFormat('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date());
 
   return (
     <div id="beranda" className="flex flex-col min-h-screen bg-[#F4F7FA] pb-20 md:pb-0">
@@ -413,119 +435,94 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* SECTION 1: JADWAL KULIAH HARI INI */}
+          {/* SECTION 1: JADWAL KULIAH HARI INI (CLEAN EDITORIAL AGENDA) */}
           <section id="jadwal" className="scroll-mt-24">
-            <div className="text-center mb-6">
-              <h2 className="text-lg sm:text-2xl font-extrabold text-[#0F2942] uppercase tracking-wide">
-                Jadwal Kuliah Hari Ini
-              </h2>
-              <div className="w-16 h-1 bg-[#1D70B8] rounded-full mx-auto mt-2 mb-3" />
-              <div className="inline-flex items-center gap-2">
-                <span className="px-4 py-1 rounded-full bg-[#1D70B8] text-white text-xs font-bold shadow-xs">
-                  Hari {todayName}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('jadwal-seminggu')}
-                  className="px-4 py-1 rounded-full bg-white hover:bg-[#EBF5FF] text-slate-600 hover:text-[#1D70B8] border border-slate-200 text-xs font-bold transition-all flex items-center space-x-1.5"
-                >
-                  <CalendarDays className="w-3.5 h-3.5 text-[#1D70B8]" />
-                  <span>Lihat Jadwal Seminggu</span>
-                </button>
+            <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D70B8]">
+                  {todayFormatted}
+                </p>
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight mt-0.5">
+                  Jadwal Kuliah Hari Ini
+                </h2>
               </div>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection('jadwal-seminggu')}
+                className="text-xs font-bold text-[#1D70B8] hover:text-[#0B3B66] flex items-center gap-1 transition-colors"
+              >
+                <span>Lihat Jadwal Seminggu</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
 
             {todayCourses.length === 0 ? (
-              <div className="sscasn-card p-6 sm:p-8 text-center">
-                <Calendar className="w-8 h-8 text-[#1D70B8] mx-auto mb-3" />
-                <h3 className="text-base font-extrabold text-[#0F2942]">Tidak Ada Jadwal Kuliah Hari Ini</h3>
+              <div className="bg-white rounded-2xl border border-slate-200/80 p-7 text-center">
+                <Calendar className="w-7 h-7 text-slate-400 mx-auto mb-2.5" />
+                <h3 className="text-sm font-extrabold text-[#0F2942]">Tidak Ada Jadwal Kuliah Hari Ini</h3>
                 <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-                  Hari ini ({todayName}) tidak ada perkuliahan terjadwal. Silakan periksa jadwal hari lainnya di bawah atau akses repositori materi kuliah.
+                  Hari ini ({todayName}) tidak ada perkuliahan terjadwal. Gunakan linimasa di bawah untuk memeriksa jadwal hari lain.
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="bg-white rounded-2xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden shadow-2xs">
                 {todayCourses.map((c, index) => (
                   <div
                     key={c.id}
-                    className="sscasn-card p-5 hover:border-[#1D70B8]/50 transition-all flex flex-col justify-between group relative"
+                    className="p-4 sm:p-5 hover:bg-[#F8FAFC] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
-                    <div>
-                      <div className="flex items-center justify-between text-xs mb-3">
-                        <span className="font-mono font-bold text-[#1D70B8] bg-[#EBF5FF] px-2.5 py-1 rounded-full border border-[#D0E4F7] text-[11px]">
-                          Sesi {index + 1} • {c.code}
-                        </span>
-                        <span className="font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full text-[11px]">
-                          {c.sks} SKS
-                        </span>
-                      </div>
-
-                      <h3 className="font-extrabold text-base text-[#0F2942] mb-1 leading-snug group-hover:text-[#1D70B8] transition-colors">
-                        {c.name}
-                      </h3>
-                      <p className="text-xs text-slate-500 mb-3.5 font-medium">
-                        {c.dosen}
-                      </p>
-
-                      <div className="pt-3 border-t border-slate-100 text-xs space-y-2">
-                        <div className="flex items-center justify-between">
-                          <span className="text-slate-500 flex items-center gap-1">
-                            <Clock className="w-3.5 h-3.5 text-[#E11D48]" />
-                            <span>Waktu:</span>
-                          </span>
-                          <span className="font-bold text-[#E11D48] bg-[#FFF1F2] px-2.5 py-0.5 rounded-full">
-                            {c.time}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-slate-500 flex items-center gap-1">
-                            <MapPin className="w-3.5 h-3.5 text-[#1D70B8]" />
-                            <span>Ruang:</span>
-                          </span>
-                          <span className="font-bold text-[#0F2942]">{c.room}</span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-slate-500 flex items-center gap-1">
-                            <Users className="w-3.5 h-3.5 text-[#1D70B8]" />
-                            <span>PJ Kelas:</span>
-                          </span>
-                          <span className="font-semibold text-[#1D70B8] truncate max-w-[165px]">
-                            {getPjNames(c.pjNims)}
-                          </span>
-                        </div>
-                      </div>
+                    {/* Kolom Kiri: Jam Utama */}
+                    <div className="flex sm:flex-col items-baseline sm:items-start justify-between sm:justify-center sm:w-44 shrink-0 sm:border-r sm:border-slate-100 sm:pr-4">
+                      <span className="font-mono text-sm sm:text-base font-extrabold text-[#0F2942] tracking-tight">
+                        {c.time.replace(' WIB', '')}
+                      </span>
+                      <span className="text-[11px] font-semibold text-slate-400 mt-0.5">
+                        Sesi {index + 1} • {c.sks} SKS
+                      </span>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+                    {/* Kolom Tengah: Mata Kuliah & Detail */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 text-[11px] font-mono font-semibold text-[#1D70B8]">
+                        <span>{c.code}</span>
+                        <span className="text-slate-300">•</span>
+                        <span className="text-slate-600 font-sans font-bold">{c.room}</span>
+                      </div>
+                      <h3 className="font-extrabold text-base text-[#0F2942] mt-0.5 leading-snug">
+                        {c.name}
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-1">
+                        {c.dosen} <span className="text-slate-300 mx-1">•</span> PJ: {getPjNames(c.pjNims)}
+                      </p>
+                    </div>
+
+                    {/* Kolom Kanan: Aksi */}
+                    <div className="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                       <button
                         type="button"
                         onClick={() => setSelectedCourse(c)}
-                        className="btn-sscasn-secondary py-2 px-2.5 rounded-full font-bold text-xs flex items-center justify-center space-x-1.5"
+                        className="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#1D70B8] text-[#0F2942] hover:text-[#1D70B8] font-bold text-xs flex items-center gap-1.5 transition-colors"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
-                        <span>Materi / Tugas</span>
+                        <span>Materi</span>
                       </button>
                       {c.meetingUrl && c.meetingUrl.trim() ? (
                         <a
                           href={c.meetingUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn-sscasn-primary py-2 px-2.5 rounded-full font-bold text-xs flex items-center justify-center space-x-1 text-center"
+                          className="px-4 py-2 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white font-bold text-xs flex items-center gap-1.5 transition-colors"
                           title={`Buka ${detectMeetingPlatform(c.meetingUrl).label}`}
                         >
                           <Video className="w-3.5 h-3.5" />
-                          <span className="truncate">{detectMeetingPlatform(c.meetingUrl).actionText}</span>
+                          <span>{detectMeetingPlatform(c.meetingUrl).actionText}</span>
                         </a>
                       ) : (
-                        <button
-                          type="button"
-                          disabled
-                          className="py-2 px-2.5 rounded-full bg-slate-100 border border-slate-200 text-slate-400 font-semibold text-xs flex items-center justify-center space-x-1 cursor-not-allowed"
-                          title="Tautan Google Meet / Zoom belum disematkan oleh PJ atau Dosen"
-                        >
-                          <Video className="w-3.5 h-3.5" />
-                          <span>Belum Ada Link</span>
-                        </button>
+                        <span className="px-3.5 py-2 rounded-xl bg-slate-50 text-slate-400 font-medium text-xs flex items-center gap-1.5">
+                          <MapPin className="w-3.5 h-3.5" />
+                          <span>Tatap Muka</span>
+                        </span>
                       )}
                     </div>
                   </div>
@@ -581,247 +578,236 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* SECTION 3: JADWAL KULIAH MINGGUAN TERPADU (INLINE, TANPA POP-UP) */}
+          {/* SECTION 3: JADWAL KULIAH SEMINGGU (INTERACTIVE WINDING TIMELINE SENIN - MINGGU) */}
           <section id="jadwal-seminggu" className="scroll-mt-24">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-              <div className="flex items-center space-x-2.5">
-                <CalendarDays className="w-5 h-5 text-[#1D70B8]" />
-                <div>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight">
-                    Jadwal Kuliah Seminggu
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    Jadwal perkuliahan terpadu Senin – Sabtu • Semester {activeSemester} ({activeSemester % 2 === 1 ? 'Ganjil' : 'Genap'})
-                  </p>
-                </div>
+            <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D70B8]">
+                  Semester {activeSemester} ({activeSemester % 2 === 1 ? 'Ganjil' : 'Genap'}) • {courses.reduce((sum, c) => sum + (c.sks || 0), 0)} SKS
+                </p>
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight mt-0.5">
+                  Jadwal Kuliah Seminggu
+                </h2>
               </div>
-              <span className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
-                {courses.length} Mata Kuliah • {courses.reduce((sum, c) => sum + (c.sks || 0), 0)} SKS
-              </span>
+              <p className="text-xs text-slate-500">
+                Ketuk lingkaran hari pada alur linimasa untuk melihat jadwal
+              </p>
             </div>
 
-            <div className="sscasn-card overflow-hidden">
-              {/* Filter & Search Bar */}
-              <div className="bg-white border-b border-slate-200 px-4 sm:px-6 py-4 space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="relative flex-1 max-w-md">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      value={scheduleSearchQuery}
-                      onChange={(e) => setScheduleSearchQuery(e.target.value)}
-                      placeholder="Cari mata kuliah, dosen, ruang, atau PJ..."
-                      aria-label="Cari jadwal mata kuliah"
-                      className="w-full pl-9 pr-8 py-2 text-xs bg-[#F4F7FA] rounded-full border border-slate-200 text-[#0F2942] placeholder:text-slate-400 focus:bg-white focus:border-[#1D70B8] transition-all"
-                    />
-                    {scheduleSearchQuery && (
-                      <button
-                        type="button"
-                        onClick={() => setScheduleSearchQuery('')}
-                        aria-label="Hapus kata kunci"
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1D70B8] p-1"
-                      >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
+            <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
+              <div className="grid grid-cols-1 lg:grid-cols-12">
+                {/* Sisi Kiri: Jalur Ular / Winding Timeline Senin - Minggu */}
+                <div className="lg:col-span-5 p-6 sm:p-8 bg-[#F8FAFC] border-b lg:border-b-0 lg:border-r border-slate-200/80 flex flex-col items-center justify-center">
+                  <div className="relative w-full max-w-[320px] aspect-square select-none">
+                    {/* SVG Garis Penghubung Melengkung (Persis pola gambar) */}
+                    <svg
+                      viewBox="0 0 100 100"
+                      className="w-full h-full overflow-visible"
+                      aria-hidden="true"
+                    >
+                      {/* Jalur latar belakang */}
+                      <path
+                        d="M 50 20 L 80 20 A 15 15 0 0 1 80 50 L 20 50 A 15 15 0 0 0 20 80 L 50 80"
+                        fill="none"
+                        stroke="#CBD5E1"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                      />
+                      {/* Jalur aktif biru hingga hari yang dipilih */}
+                      <path
+                        d="M 50 20 L 80 20 A 15 15 0 0 1 80 50 L 20 50 A 15 15 0 0 0 20 80 L 50 80"
+                        fill="none"
+                        stroke="#2B7CE9"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeDasharray="244"
+                        strokeDashoffset={
+                          244 -
+                          (Math.max(
+                            0,
+                            TIMELINE_DAYS.findIndex(
+                              (d) => d.name.toLowerCase() === selectedTimelineDay.toLowerCase()
+                            )
+                          ) /
+                            (TIMELINE_DAYS.length - 1)) *
+                            244
+                        }
+                        className="transition-all duration-500 ease-out"
+                      />
+                    </svg>
+
+                    {/* 7 Titik Lingkaran Hari (Senin - Minggu) yang Bisa Diklik */}
+                    {TIMELINE_DAYS.map((dayObj) => {
+                      const dayCount = (courses || []).filter(
+                        (c) => (c?.day || '').toLowerCase() === dayObj.name.toLowerCase()
+                      ).length;
+                      const isSelected =
+                        selectedTimelineDay.toLowerCase() === dayObj.name.toLowerCase();
+                      const isToday = todayName.toLowerCase() === dayObj.name.toLowerCase();
+
+                      return (
+                        <button
+                          key={dayObj.name}
+                          type="button"
+                          onClick={() => setSelectedTimelineDay(dayObj.name)}
+                          style={{ left: `${dayObj.x}%`, top: `${dayObj.y}%` }}
+                          aria-label={`Lihat jadwal hari ${dayObj.name}`}
+                          aria-pressed={isSelected}
+                          className="absolute -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center focus:outline-none"
+                        >
+                          <div
+                            className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-extrabold text-[11px] sm:text-xs transition-all duration-200 ${
+                              isSelected
+                                ? 'bg-[#1D70B8] text-white scale-115 ring-4 ring-[#2B7CE9]/25 shadow-md'
+                                : dayCount > 0
+                                ? 'bg-[#2B7CE9] text-white hover:bg-[#1D70B8] hover:scale-105 shadow-xs'
+                                : 'bg-white text-slate-400 border-2 border-slate-300 hover:border-[#2B7CE9] hover:text-[#2B7CE9]'
+                            }`}
+                          >
+                            {dayObj.short}
+                          </div>
+
+                          {/* Label Hari & Titik Indikator Hari Ini */}
+                          <span
+                            className={`mt-1.5 text-[10px] font-bold tracking-tight whitespace-nowrap flex items-center gap-1 ${
+                              isSelected ? 'text-[#0F2942]' : 'text-slate-500'
+                            }`}
+                          >
+                            <span>{dayObj.name}</span>
+                            {isToday && (
+                              <span
+                                className="w-1.5 h-1.5 rounded-full bg-emerald-500"
+                                title="Hari Ini"
+                              />
+                            )}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Legenda Singkat di Bawah Timeline */}
+                  <div className="mt-4 flex items-center justify-center gap-5 text-[11px] text-slate-500">
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#2B7CE9]" />
+                      <span>Ada Kuliah</span>
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full border-2 border-slate-300 bg-white" />
+                      <span>Kosong / Libur</span>
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                      <span>Hari Ini</span>
+                    </span>
+                  </div>
+                </div>
+
+                {/* Sisi Kanan: Daftar Mata Kuliah untuk Hari yang Dipilih */}
+                <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between bg-white">
+                  <div>
+                    <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-lg sm:text-xl font-extrabold text-[#0F2942]">
+                            Hari {selectedTimelineDay}
+                          </h3>
+                          {selectedTimelineDay.toLowerCase() === todayName.toLowerCase() && (
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+                              Hari Ini
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-slate-500 mt-0.5">
+                          {selectedDayCourses.length > 0
+                            ? `${selectedDayCourses.length} mata kuliah • Total ${selectedDayCourses.reduce(
+                                (acc, c) => acc + (c.sks || 0),
+                                0
+                              )} SKS`
+                            : 'Tidak ada jadwal perkuliahan'}
+                        </p>
+                      </div>
+
+                      {/* Navigasi Cepat Hari Sebelumnya / Berikutnya */}
+                      <div className="flex items-center gap-1">
+                        {TIMELINE_DAYS.map((d) => {
+                          const active = d.name.toLowerCase() === selectedTimelineDay.toLowerCase();
+                          return (
+                            <button
+                              key={d.name}
+                              type="button"
+                              onClick={() => setSelectedTimelineDay(d.name)}
+                              className={`hidden sm:inline-flex w-7 h-7 rounded-lg text-[11px] font-bold items-center justify-center transition-colors ${
+                                active
+                                  ? 'bg-[#0F2942] text-white'
+                                  : 'text-slate-400 hover:bg-slate-100 hover:text-[#0F2942]'
+                              }`}
+                              title={d.name}
+                            >
+                              {d.name.slice(0, 1)}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {selectedDayCourses.length === 0 ? (
+                      <div className="py-14 text-center">
+                        <CalendarDays className="w-8 h-8 text-slate-300 mx-auto mb-2.5" />
+                        <p className="text-sm font-bold text-[#0F2942]">
+                          {selectedTimelineDay === 'Sabtu' || selectedTimelineDay === 'Minggu'
+                            ? 'Libur Akhir Pekan'
+                            : 'Jadwal Kosong'}
+                        </p>
+                        <p className="text-xs text-slate-400 mt-1 max-w-xs mx-auto">
+                          Tidak ada perkuliahan pada hari {selectedTimelineDay}. Silakan klik titik hari lain pada linimasa.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="divide-y divide-slate-100">
+                        {selectedDayCourses.map((c) => (
+                          <div
+                            key={c.id}
+                            onClick={() => setSelectedCourse(c)}
+                            className="py-4 first:pt-4 last:pb-2 group cursor-pointer flex items-start justify-between gap-4 hover:bg-slate-50/70 -mx-2 px-2 rounded-xl transition-colors"
+                          >
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                                <span className="font-mono font-bold text-[#1D70B8]">
+                                  {c.time.replace(' WIB', '')} WIB
+                                </span>
+                                <span className="text-slate-300">•</span>
+                                <span className="font-bold text-[#0F2942]">{c.room}</span>
+                                <span className="text-slate-300">•</span>
+                                <span className="text-slate-500">{c.sks} SKS</span>
+                              </div>
+
+                              <h4 className="font-extrabold text-sm sm:text-base text-[#0F2942] group-hover:text-[#1D70B8] transition-colors mt-1 leading-snug">
+                                {c.name}
+                              </h4>
+
+                              <p className="text-xs text-slate-500 mt-1">
+                                {c.dosen}
+                              </p>
+                              <p className="text-[11px] text-slate-400 mt-0.5">
+                                PJ: {getPjNames(c.pjNims)}
+                              </p>
+                            </div>
+
+                            <div className="self-center shrink-0 text-slate-300 group-hover:text-[#1D70B8] group-hover:translate-x-0.5 transition-all">
+                              <ChevronRight className="w-5 h-5" />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     )}
                   </div>
 
-                  <div className="flex items-center space-x-2 text-[11px] text-slate-500 font-medium">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                    <span>Waktu Indonesia Barat (WIB)</span>
+                  <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                    <span>Klik nama mata kuliah untuk membuka materi & tugas</span>
+                    <span>WIB (UTC+7)</span>
                   </div>
                 </div>
-
-                {/* Pill Day Filter Tabs */}
-                <div className="flex items-center space-x-2 overflow-x-auto pb-1 pt-0.5 scrollbar-none">
-                  <button
-                    type="button"
-                    onClick={() => setScheduleDayFilter('all')}
-                    className={`px-4 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all ${
-                      scheduleDayFilter === 'all'
-                        ? 'bg-[#1D70B8] text-white shadow-xs'
-                        : 'bg-[#F4F7FA] text-slate-600 hover:bg-[#EBF5FF] hover:text-[#1D70B8] border border-slate-200'
-                    }`}
-                  >
-                    Semua Hari ({courses.length})
-                  </button>
-                  {['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'].map((d) => {
-                    const dCount = (courses || []).filter((c) => (c?.day || '').toLowerCase() === d.toLowerCase()).length;
-                    const isToday = d.toLowerCase() === todayName.toLowerCase();
-                    const isSelected = scheduleDayFilter.toLowerCase() === d.toLowerCase();
-
-                    return (
-                      <button
-                        key={d}
-                        type="button"
-                        onClick={() => setScheduleDayFilter(d)}
-                        className={`px-4 py-1.5 rounded-full text-xs font-bold shrink-0 flex items-center space-x-1.5 transition-all ${
-                          isSelected
-                            ? 'bg-[#1D70B8] text-white shadow-xs'
-                            : 'bg-[#F4F7FA] text-slate-600 hover:bg-[#EBF5FF] hover:text-[#1D70B8] border border-slate-200'
-                        }`}
-                      >
-                        <span>{d}</span>
-                        <span
-                          className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                            isSelected
-                              ? 'bg-white text-[#1D70B8] font-bold'
-                              : 'bg-white text-slate-600 border border-slate-200'
-                          }`}
-                        >
-                          {dCount}
-                        </span>
-                        {isToday && (
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-sky-200' : 'bg-emerald-500'} animate-pulse`}
-                            title="Hari Ini"
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Days & Courses Body */}
-              <div className="p-4 sm:p-6 space-y-5 bg-[#F8FAFC]">
-                {(scheduleDayFilter === 'all' ? ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'] : [scheduleDayFilter]).map((day) => {
-                  let dayCourses = (courses || []).filter((c) => (c?.day || '').toLowerCase() === day.toLowerCase());
-                  const isToday = day.toLowerCase() === todayName.toLowerCase();
-
-                  if (scheduleSearchQuery.trim()) {
-                    const q = scheduleSearchQuery.toLowerCase();
-                    dayCourses = dayCourses.filter(
-                      (c) =>
-                        c.name.toLowerCase().includes(q) ||
-                        c.code.toLowerCase().includes(q) ||
-                        c.dosen.toLowerCase().includes(q) ||
-                        c.room.toLowerCase().includes(q) ||
-                        getPjNames(c.pjNims).toLowerCase().includes(q)
-                    );
-                  }
-
-                  const sortedCourses = [...dayCourses].sort((a, b) => parseStartTime(a.time) - parseStartTime(b.time));
-                  const daySks = sortedCourses.reduce((acc, c) => acc + (c.sks || 0), 0);
-
-                  if (scheduleSearchQuery.trim() && sortedCourses.length === 0 && scheduleDayFilter === 'all') {
-                    return null;
-                  }
-
-                  return (
-                    <div
-                      key={day}
-                      className={`rounded-2xl p-4 sm:p-5 border space-y-3.5 transition-all bg-white ${
-                        isToday
-                          ? 'border-[#1D70B8] shadow-sm ring-2 ring-[#1D70B8]/10'
-                          : 'border-slate-200'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                        <div className="flex items-center space-x-3">
-                          <div
-                            className={`w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-xs ${
-                              sortedCourses.length > 0
-                                ? 'bg-[#1D70B8] text-white'
-                                : 'bg-slate-100 text-slate-400'
-                            }`}
-                          >
-                            {day.slice(0, 3).toUpperCase()}
-                          </div>
-                          <div>
-                            <div className="flex items-center space-x-2">
-                              <h3 className="font-extrabold text-[#0F2942] text-base tracking-tight">
-                                {day}
-                              </h3>
-                              {isToday && (
-                                <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                  Hari Ini
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-xs text-slate-500 font-medium">
-                              {sortedCourses.length > 0
-                                ? `${sortedCourses.length} Mata Kuliah • Total ${daySks} SKS`
-                                : day === 'Sabtu'
-                                ? 'Libur Perkuliahan'
-                                : 'Tidak Ada Jadwal Kuliah'}
-                            </p>
-                          </div>
-                        </div>
-
-                        <span
-                          className={`text-xs font-bold px-3 py-1 rounded-full ${
-                            sortedCourses.length > 0
-                              ? 'bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]'
-                              : 'bg-slate-100 text-slate-400'
-                          }`}
-                        >
-                          {sortedCourses.length > 0 ? `${sortedCourses.length} MK` : 'Libur'}
-                        </span>
-                      </div>
-
-                      {sortedCourses.length > 0 ? (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
-                          {sortedCourses.map((c) => (
-                            <div
-                              key={c.id}
-                              onClick={() => setSelectedCourse(c)}
-                              className="cursor-pointer p-4 rounded-xl bg-[#F8FAFC] hover:bg-white border border-slate-200 hover:border-[#1D70B8]/50 hover:shadow-sm transition-all flex flex-col justify-between space-y-3 group"
-                            >
-                              <div className="flex items-center justify-between gap-2">
-                                <div className="flex items-center space-x-1.5">
-                                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
-                                    {c.code}
-                                  </span>
-                                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white text-slate-600 border border-slate-200">
-                                    {c.sks} SKS
-                                  </span>
-                                </div>
-                                <div className="flex items-center space-x-1.5 text-xs font-bold text-[#E11D48] bg-[#FFF1F2] border border-rose-200/80 px-2.5 py-1 rounded-full">
-                                  <Clock className="w-3.5 h-3.5 text-[#E11D48]" />
-                                  <span>{c.time.replace(' WIB', '')} WIB</span>
-                                </div>
-                              </div>
-
-                              <div className="flex items-start space-x-3">
-                                <BookOpen className="w-5 h-5 text-[#1D70B8] shrink-0 mt-0.5" />
-                                <div className="flex-1 min-w-0">
-                                  <h4 className="font-bold text-[#0F2942] text-sm tracking-tight leading-snug group-hover:text-[#1D70B8] transition-colors">
-                                    {c.name}
-                                  </h4>
-                                  <p className="text-xs text-slate-600 mt-1 flex items-center space-x-1.5 font-medium">
-                                    <GraduationCap className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                                    <span className="truncate">{c.dosen}</span>
-                                  </p>
-                                </div>
-                              </div>
-
-                              <div className="pt-2.5 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2 text-xs">
-                                <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold text-[11px]">
-                                  <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                                  <span className="truncate max-w-[140px] sm:max-w-[170px]">{c.room}</span>
-                                </div>
-
-                                <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-white text-slate-700 border border-slate-200 font-semibold text-[11px]">
-                                  <Users className="w-3.5 h-3.5 text-[#1D70B8] shrink-0" />
-                                  <span className="truncate max-w-[140px] sm:max-w-[170px]">PJ: {getPjNames(c.pjNims)}</span>
-                                </div>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <div className="py-3 text-center text-xs text-slate-400 italic">
-                          {day === 'Sabtu'
-                            ? 'Waktu istirahat / libur akhir pekan perkuliahan.'
-                            : scheduleSearchQuery
-                            ? 'Tidak ada mata kuliah yang cocok dengan kata kunci pencarian.'
-                            : 'Tidak ada jadwal mata kuliah terjadwal pada hari ini.'}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
               </div>
             </div>
           </section>
