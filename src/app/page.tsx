@@ -31,7 +31,28 @@ import { appStore } from '@/lib/store';
 import { Course, Announcement, Student, CourseMaterial, AuthSession } from '@/lib/types';
 import { detectMeetingPlatform } from '@/lib/meetUtils';
 import ModalDialog from '@/components/common/ModalDialog';
-import CourseTileIcon from '@/components/common/CourseTileIcon';
+
+function getCourseIconSrc(courseName: string): string {
+  const normalized = (courseName || '')
+    .toLowerCase()
+    .replace(/[’']/g, '')
+    .trim();
+
+  if (normalized.includes('praktik ibadah')) return '/icons/Praktik Ibadah.webp';
+  if (normalized.includes('ilmu tafsir')) return '/icons/Ilmu Tafsir.webp';
+  if (normalized.includes('bisnis islam')) return '/icons/Hukum Bisnis Islam.webp';
+  if (normalized.includes('qowaid')) return '/icons/Qowaid Fiqhiyyah.webp';
+  if (normalized.includes('perkawinan')) return '/icons/Hukum Perkawinan Islam.webp';
+  if (normalized.includes('perdata islam')) return '/icons/Hukum Perdata islam Indonesia.webp';
+  if (normalized.includes('kewarisan')) return '/icons/Hukum Kewarisan.webp';
+  if (normalized.includes('perdata internasional')) return '/icons/Hukum Perdata Internasional.webp';
+  if (normalized.includes('tarikh')) return '/icons/Tarikh Tasyri.webp';
+  if (normalized.includes('agraria')) return '/icons/Hukum Agraria.webp';
+  if (normalized.includes('hadits') || normalized.includes('hadis')) {
+    return '/icons/Hadis Hukum Keluarga.webp';
+  }
+  return '/logo.png';
+}
 
 function AnimatedCounter({
   value,
@@ -530,50 +551,29 @@ export default function HomePage() {
               </span>
             </div>
 
-            <div className="sscasn-card p-4 sm:p-6">
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-4">
+            <div className="sscasn-card p-5 sm:p-7">
+              <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-7">
                 {courses.map((c) => {
-                  const courseMats = materials.filter((m) => m.courseId === c.id);
-                  const isTodayCourse = (c?.day || '').toLowerCase().trim() === todayName.toLowerCase().trim();
+                  const iconSrc = getCourseIconSrc(c.name);
 
                   return (
                     <button
                       key={c.id}
                       type="button"
                       onClick={() => setSelectedCourse(c)}
-                      className={`group rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-between text-center min-h-[160px] sm:min-h-[175px] border transition-all ${
-                        isTodayCourse
-                          ? 'bg-[#EBF5FF]/70 border-[#1D70B8]/50 hover:bg-[#EBF5FF] shadow-xs'
-                          : 'bg-[#F8FAFC] hover:bg-white border-slate-200 hover:border-[#1D70B8]/50 hover:shadow-md'
-                      }`}
+                      className="group flex flex-col items-center text-center focus:outline-none"
                     >
-                      <CourseTileIcon
-                        courseId={c.id}
-                        courseName={c.name}
-                        isHighlighted={isTodayCourse}
-                        badgeCount={courseMats.length}
-                        badgeLabel={isTodayCourse ? 'HARI INI' : undefined}
-                      />
-
-                      <div className="mt-3 w-full">
-                        <h3 className="font-bold text-xs sm:text-[13px] leading-snug line-clamp-2 text-[#0F2942] group-hover:text-[#1D70B8] transition-colors">
-                          {c.name}
-                        </h3>
-                        <div className="mt-2 flex items-center justify-center gap-1.5 flex-wrap">
-                          <span
-                            className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
-                              isTodayCourse
-                                ? 'bg-[#1D70B8] text-white'
-                                : 'bg-white text-slate-600 border border-slate-200'
-                            }`}
-                          >
-                            {c.day || c.code}
-                          </span>
-                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-white text-[#1D70B8] border border-[#D0E4F7]">
-                            {c.sks} SKS
-                          </span>
-                        </div>
+                      <div className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
+                        <img
+                          src={iconSrc}
+                          alt={c.name}
+                          className="w-full h-full object-contain drop-shadow-[0_6px_12px_rgba(15,41,66,0.12)]"
+                        />
                       </div>
+
+                      <h3 className="mt-2 font-bold text-[11px] sm:text-xs leading-snug line-clamp-2 text-[#0F2942] group-hover:text-[#1D70B8] transition-colors px-0.5">
+                        {c.name}
+                      </h3>
                     </button>
                   );
                 })}
