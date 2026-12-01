@@ -260,8 +260,8 @@ export default function HomePage() {
 
   return (
     <div id="beranda" className="flex flex-col min-h-screen bg-[#F4F7FA] pb-20 md:pb-0">
-      {/* Hero Banner Biru Bersih */}
-      <section className="relative overflow-hidden sscasn-hero-bg text-white pt-10 pb-20 sm:pt-14 sm:pb-24 px-4 sm:px-6 lg:px-8">
+      {/* Hero Banner Biru Menyatu dengan Top Bar Transparan */}
+      <section className="relative overflow-hidden sscasn-hero-bg text-white -mt-16 sm:-mt-[72px] pt-24 pb-20 sm:pt-32 sm:pb-24 px-4 sm:px-6 lg:px-8">
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
