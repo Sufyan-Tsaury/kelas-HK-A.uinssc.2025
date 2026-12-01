@@ -13,7 +13,6 @@ import {
   LogOut,
   Menu,
   ShieldCheck,
-  UserCheck,
   X,
   Sparkles,
   Home,
@@ -32,7 +31,7 @@ import {
 const NAV_SECTIONS = [
   { id: 'beranda', label: 'Beranda' },
   { id: 'jadwal', label: 'Jadwal Kuliah' },
-  { id: 'matakuliah', label: 'Mata Kuliah' },
+  { id: 'matakuliah', label: 'Materi & Tugas' },
   { id: 'jadwal-seminggu', label: 'Jadwal Seminggu' },
   { id: 'pengumuman', label: 'Pengumuman' },
   { id: 'mahasiswa-kelas', label: 'Mahasiswa' },
@@ -50,7 +49,7 @@ export default function Navbar() {
   // Active nav section state (Scroll-Spy)
   const [activeSection, setActiveSection] = useState<string>('beranda');
 
-  // Lock Scroll-Spy sementara saat user mengklik menu agar garis tidak mampir ke menu tengah
+  // Lock Scroll-Spy sementara saat user mengklik menu agar indikator tidak mampir ke menu tengah
   const isClickScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -75,7 +74,6 @@ export default function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 24);
 
-      // Abaikan perubahan activeSection jika scroll sedang dipicu oleh klik menu
       if (isClickScrollingRef.current) return;
 
       if (pathname !== '/') {
@@ -160,7 +158,6 @@ export default function Navbar() {
       return;
     }
 
-    // Kunci garis aktif langsung ke menu yang diklik selama animasi scroll berjalan
     isClickScrollingRef.current = true;
     setActiveSection(sectionId);
     if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
@@ -234,13 +231,85 @@ export default function Navbar() {
   // Transparan menyatu di atas Hero saat di halaman beranda dan belum di-scroll
   const isTransparentTop = pathname === '/' && !isScrolled;
 
+  // Menentukan tab aktif pada 5 item Mobile Curved Bottom Bar
+  const getActiveBottomIndex = () => {
+    if (pathname === '/') {
+      if (activeSection === 'jadwal' || activeSection === 'jadwal-seminggu') return 1;
+      if (activeSection === 'matakuliah') return 2;
+      if (activeSection === 'pengumuman' || activeSection === 'mahasiswa-kelas') return 3;
+      return 0;
+    }
+    if (pathname.startsWith('/pj') || pathname.startsWith('/admin') || pathname.startsWith('/mahasiswa')) {
+      return 4;
+    }
+    return 0;
+  };
+
+  const activeBottomIndex = getActiveBottomIndex();
+
+  const bottomNavItems = [
+    {
+      key: 'beranda',
+      label: 'Beranda',
+      icon: Home,
+      onClick: () => scrollToSection('beranda'),
+    },
+    {
+      key: 'jadwal',
+      label: 'Jadwal',
+      icon: CalendarDays,
+      onClick: () => scrollToSection('jadwal-seminggu'),
+    },
+    {
+      key: 'materi',
+      label: 'Materi',
+      icon: BookOpen,
+      onClick: () => scrollToSection('matakuliah'),
+    },
+    {
+      key: 'info',
+      label: 'Info',
+      icon: Bell,
+      onClick: () => scrollToSection('pengumuman'),
+    },
+    {
+      key: 'akun',
+      label: auth
+        ? auth.role === 'ADMIN'
+          ? 'Admin'
+          : hasPjRole
+          ? 'Portal PJ'
+          : 'Profil'
+        : 'Masuk',
+      icon: auth
+        ? auth.role === 'ADMIN'
+          ? ShieldCheck
+          : hasPjRole
+          ? Sparkles
+          : User
+        : LogIn,
+      onClick: () => {
+        if (!auth) {
+          router.push('/login');
+        } else if (auth.role === 'ADMIN') {
+          router.push('/admin');
+        } else if (hasPjRole) {
+          router.push('/pj');
+        } else {
+          setShowSettingsModal(true);
+        }
+      },
+    },
+  ];
+
   return (
     <header className="sticky top-0 z-40 no-print">
+      {/* TOP BAR MINIMALIS (Tanpa menu Presensi untuk mahasiswa biasa) */}
       <nav
         className={`transition-all duration-300 ${
           isTransparentTop
             ? 'bg-transparent border-b border-transparent'
-            : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_10px_rgba(15,41,66,0.05)]'
+            : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_12px_rgba(15,41,66,0.05)]'
         }`}
         aria-label="Utama"
       >
@@ -277,7 +346,7 @@ export default function Navbar() {
               </div>
             </button>
 
-            {/* Tengah: Menu Navigasi Tanpa Kotak Putih */}
+            {/* Tengah: Menu Navigasi Desktop Bersih */}
             <div className="hidden lg:flex items-center space-x-7">
               {NAV_SECTIONS.map((item) => {
                 const isActive = pathname === '/' && activeSection === item.id;
@@ -309,7 +378,7 @@ export default function Navbar() {
               })}
             </div>
 
-            {/* Kanan: Info Semester Aktif + Tombol Akun/Portal */}
+            {/* Kanan: Semester + Tombol Khusus PJ / Admin + Akun */}
             <div className="hidden md:flex items-center space-x-4 flex-shrink-0">
               <div
                 className={`hidden xl:flex items-center space-x-2.5 pr-3 border-r ${
@@ -345,7 +414,7 @@ export default function Navbar() {
 
               {auth ? (
                 <div className="flex items-center space-x-2.5">
-                  {auth.role === 'ADMIN' ? (
+                  {auth.role === 'ADMIN' && (
                     <Link
                       href="/admin"
                       className={`flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-bold shadow-2xs transition-all ${
@@ -357,44 +426,33 @@ export default function Navbar() {
                       <ShieldCheck className="w-3.5 h-3.5" />
                       <span>Portal Admin</span>
                     </Link>
-                  ) : (
-                    <div className="flex items-center space-x-2">
-                      <Link
-                        href="/mahasiswa"
-                        className={`flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all ${
-                          isTransparentTop
-                            ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
-                            : 'btn-sscasn-secondary'
-                        }`}
-                      >
-                        <UserCheck className="w-3.5 h-3.5" />
-                        <span>Presensi Saya</span>
-                      </Link>
-                      {hasPjRole && (
-                        <Link
-                          href="/pj"
-                          className={`flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all ${
-                            isTransparentTop
-                              ? 'bg-[#0B3B66]/80 text-white border border-sky-300/30 hover:bg-[#0B3B66]'
-                              : 'btn-sscasn-primary'
-                          }`}
-                        >
-                          <Sparkles className="w-3.5 h-3.5" />
-                          <span>Presensi PJ</span>
-                        </Link>
-                      )}
-                    </div>
+                  )}
+
+                  {auth.role !== 'ADMIN' && hasPjRole && (
+                    <Link
+                      href="/pj"
+                      className={`flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all ${
+                        isTransparentTop
+                          ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
+                          : 'btn-sscasn-primary'
+                      }`}
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Portal PJ</span>
+                    </Link>
                   )}
 
                   {/* User Info & Clean Icon Actions */}
                   <div
-                    className={`flex items-center pl-2.5 border-l space-x-1.5 ${
-                      isTransparentTop ? 'border-white/20' : 'border-slate-200'
+                    className={`flex items-center space-x-2 ${
+                      auth.role === 'ADMIN' || hasPjRole
+                        ? `pl-2.5 border-l ${isTransparentTop ? 'border-white/20' : 'border-slate-200'}`
+                        : ''
                     }`}
                   >
                     <div className="text-right mr-1">
                       <div
-                        className={`text-xs font-bold leading-tight max-w-[120px] truncate ${
+                        className={`text-xs font-bold leading-tight max-w-[130px] truncate ${
                           isTransparentTop ? 'text-white' : 'text-[#0F2942]'
                         }`}
                         title={auth.name}
@@ -439,45 +497,31 @@ export default function Navbar() {
                   </div>
                 </div>
               ) : (
-                <div className="flex items-center space-x-2.5">
-                  <Link
-                    href="/login"
-                    className={`flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-bold shadow-2xs transition-all ${
-                      isTransparentTop
-                        ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
-                        : 'btn-sscasn-primary'
-                    }`}
-                  >
-                    <LogIn className="w-3.5 h-3.5" />
-                    <span>Masuk Portal</span>
-                  </Link>
-                  <Link
-                    href="/login"
-                    title="Akun Mahasiswa / Admin"
-                    aria-label="Akun Mahasiswa atau Admin"
-                    className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors ${
-                      isTransparentTop
-                        ? 'border-white/25 text-white hover:bg-white/15'
-                        : 'border-slate-200 text-slate-600 hover:text-[#1D70B8] hover:border-[#1D70B8]/40'
-                    }`}
-                  >
-                    <User className="w-4 h-4" />
-                  </Link>
-                </div>
+                <Link
+                  href="/login"
+                  className={`flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-bold shadow-2xs transition-all ${
+                    isTransparentTop
+                      ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
+                      : 'btn-sscasn-primary'
+                  }`}
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>Masuk Portal</span>
+                </Link>
               )}
             </div>
 
-            {/* Mobile Menu Button & Nickname */}
+            {/* Mobile Topbar Right: Ringkas Hanya Nama Panggilan + Tombol Drawer */}
             <div className="flex lg:hidden items-center space-x-2">
               {auth && (
                 <button
                   type="button"
                   onClick={() => setShowSettingsModal(true)}
-                  title="Atur Nama Panggilan Navbar"
-                  className={`md:hidden text-xs font-bold px-2.5 py-1.5 rounded-full min-h-[36px] transition-colors ${
+                  title="Atur Nama Panggilan"
+                  className={`md:hidden text-xs font-bold px-3 py-1.5 rounded-full min-h-[34px] transition-colors ${
                     isTransparentTop
-                      ? 'text-white hover:bg-white/15'
-                      : 'text-[#1D70B8] hover:bg-slate-100'
+                      ? 'bg-white/15 text-white hover:bg-white/25'
+                      : 'bg-[#EBF5FF] text-[#1D70B8] hover:bg-sky-100'
                   }`}
                 >
                   {displayedNickname || (auth.name || 'User').split(' ')[0]}
@@ -486,7 +530,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(true)}
-                className={`w-10 h-10 rounded-full border transition-colors flex items-center justify-center ${
+                className={`w-9 h-9 rounded-full border transition-colors flex items-center justify-center ${
                   isTransparentTop
                     ? 'border-white/25 text-white hover:bg-white/15'
                     : 'border-slate-200 text-[#0F2942] hover:bg-slate-50'
@@ -494,93 +538,74 @@ export default function Navbar() {
                 aria-label="Buka Menu Navigasi"
                 title="Buka Menu"
               >
-                <Menu className="w-5 h-5" />
+                <Menu className="w-4 h-4" />
               </button>
             </div>
           </div>
         </div>
 
-        {/* Floating Bottom Navigation Bar for Mobile */}
+        {/* FLOATING CURVED BOTTOM NAVIGATION BAR (SESUAI REFERENSI GAMBAR) */}
         {mounted && !pathname?.startsWith('/login') && createPortal(
           <nav
-            aria-label="Navigasi Cepat Mobile"
+            aria-label="Navigasi Bawah Mobile"
             className="md:hidden fixed bottom-3 inset-x-3 z-40 no-print pointer-events-none flex justify-center"
           >
-            <div className="pointer-events-auto w-full max-w-md bg-[#0B3B66] text-white rounded-2xl p-1.5 shadow-[0_10px_25px_rgba(11,59,102,0.3)] border border-[#1D70B8]/50 grid grid-cols-4 gap-1">
-              <button
-                type="button"
-                onClick={() => scrollToSection('beranda')}
-                className={`min-h-[46px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-all ${
-                  pathname === '/' && activeSection === 'beranda'
-                    ? 'bg-white text-[#1D70B8] shadow-xs'
-                    : 'text-slate-200 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                <Home className="w-4 h-4" />
-                <span>Beranda</span>
-              </button>
+            <div className="pointer-events-auto relative w-full max-w-md h-[68px]">
+              {/* Pill Bar Putih dengan Bayangan Lembut */}
+              <div className="absolute inset-0 bg-white rounded-[26px] shadow-[0_10px_30px_rgba(15,41,66,0.14)] border border-slate-200/80" />
 
-              <button
-                type="button"
-                onClick={() => scrollToSection('jadwal-seminggu')}
-                className={`min-h-[46px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-all ${
-                  pathname === '/' && (activeSection === 'jadwal-seminggu' || activeSection === 'jadwal')
-                    ? 'bg-white text-[#1D70B8] shadow-xs'
-                    : 'text-slate-200 hover:text-white hover:bg-white/10'
-                }`}
+              {/* Indikator Lekukan Cembung & Lingkaran Ikon Aktif yang Bergerak */}
+              <div
+                className="absolute top-0 bottom-0 w-1/5 transition-transform duration-300 ease-out pointer-events-none flex justify-center"
+                style={{ transform: `translateX(${activeBottomIndex * 100}%)` }}
               >
-                <CalendarDays className="w-4 h-4" />
-                <span>Jadwal</span>
-              </button>
+                {/* Lengkungan Putih Cembung di Atas Bar */}
+                <div className="relative -top-5 w-16 h-16 rounded-full bg-white shadow-[0_-6px_14px_rgba(15,41,66,0.06)] flex items-center justify-center">
+                  {/* Lingkaran Biru Solid Tempat Ikon Aktif */}
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#2B7CE9] to-[#1D70B8] shadow-[0_6px_14px_rgba(29,112,184,0.38)] flex items-center justify-center text-white">
+                    {React.createElement(bottomNavItems[activeBottomIndex].icon, {
+                      className: 'w-5 h-5 stroke-[2.2]',
+                    })}
+                  </div>
+                </div>
+              </div>
 
-              <button
-                type="button"
-                onClick={() => scrollToSection('pengumuman')}
-                className={`min-h-[46px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-all ${
-                  pathname === '/' && activeSection === 'pengumuman'
-                    ? 'bg-white text-[#1D70B8] shadow-xs'
-                    : 'text-slate-200 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                <Bell className="w-4 h-4" />
-                <span>Info Kelas</span>
-              </button>
+              {/* 5 Tombol Item Navigasi */}
+              <div className="relative z-10 grid grid-cols-5 h-full">
+                {bottomNavItems.map((item, idx) => {
+                  const IconComp = item.icon;
+                  const isActive = idx === activeBottomIndex;
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={item.onClick}
+                      className="flex flex-col items-center justify-end pb-2.5 focus:outline-none select-none"
+                    >
+                      {/* Ikon Normal (Disembunyikan saat aktif karena digantikan lingkaran melayang di atas) */}
+                      <div
+                        className={`mb-1 transition-all duration-200 ${
+                          isActive
+                            ? 'opacity-0 -translate-y-3 scale-75'
+                            : 'opacity-100 translate-y-0 scale-100 text-slate-400'
+                        }`}
+                      >
+                        <IconComp className="w-5 h-5 stroke-[1.9]" />
+                      </div>
 
-              <Link
-                href={
-                  auth
-                    ? auth.role === 'ADMIN'
-                      ? '/admin'
-                      : hasPjRole && pathname === '/mahasiswa'
-                      ? '/pj'
-                      : '/mahasiswa'
-                    : '/login'
-                }
-                className={`min-h-[46px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-all ${
-                  pathname.startsWith('/mahasiswa') || pathname.startsWith('/pj')
-                    ? 'bg-white text-[#1D70B8] shadow-xs'
-                    : 'text-[#7DD3FC] hover:text-white hover:bg-white/10'
-                }`}
-              >
-                {auth ? (
-                  auth.role === 'ADMIN' ? (
-                    <>
-                      <ShieldCheck className="w-4 h-4" />
-                      <span>Admin</span>
-                    </>
-                  ) : (
-                    <>
-                      <UserCheck className="w-4 h-4" />
-                      <span>Presensi</span>
-                    </>
-                  )
-                ) : (
-                  <>
-                    <LogIn className="w-4 h-4" />
-                    <span>Masuk</span>
-                  </>
-                )}
-              </Link>
+                      <span
+                        className={`text-[10px] tracking-tight transition-colors ${
+                          isActive
+                            ? 'font-extrabold text-[#0F2942]'
+                            : 'font-medium text-slate-400'
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </nav>,
           document.body
@@ -674,25 +699,6 @@ export default function Navbar() {
 
                   <div className="my-2 border-t border-slate-200" />
 
-                  {auth && auth.role !== 'ADMIN' && (
-                    <Link
-                      href="/mahasiswa"
-                      replace
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all ${
-                        pathname === '/mahasiswa'
-                          ? 'bg-white text-[#1D70B8] font-bold border border-[#D0E4F7] shadow-2xs'
-                          : 'text-slate-700 hover:bg-white'
-                      }`}
-                    >
-                      <div className="flex items-center space-x-3">
-                        <UserCheck className="w-4 h-4 text-[#1D70B8]" />
-                        <span>Presensi Mahasiswa</span>
-                      </div>
-                      <ChevronRight className="w-4 h-4 text-slate-400" />
-                    </Link>
-                  )}
-
                   {hasPjRole && (
                     <Link
                       href="/pj"
@@ -749,7 +755,7 @@ export default function Navbar() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-200 pb-16">
+              <div className="pt-4 border-t border-slate-200 pb-20">
                 {auth ? (
                   <button
                     type="button"
