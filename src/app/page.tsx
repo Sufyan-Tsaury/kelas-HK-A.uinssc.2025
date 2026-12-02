@@ -1,5 +1,6 @@
 'use client';
 
+
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import {
@@ -80,6 +81,7 @@ function AnimatedCounter({
       }
     };
 
+    
     animFrame = requestAnimationFrame(updateCounter);
     return () => cancelAnimationFrame(animFrame);
   }, [value, duration]);
