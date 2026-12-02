@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
+
 :root {
   --primary-sscasn: #1D70B8;
   --primary-hover: #155A96;
