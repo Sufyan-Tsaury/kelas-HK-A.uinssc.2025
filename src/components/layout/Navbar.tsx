@@ -28,6 +28,7 @@ import {
   GraduationCap,
 } from 'lucide-react';
 
+
 const NAV_SECTIONS = [
   { id: 'beranda', label: 'Beranda' },
   { id: 'jadwal', label: 'Jadwal Kuliah' },
