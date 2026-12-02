@@ -37,6 +37,8 @@ const NAV_SECTIONS = [
   { id: 'mahasiswa-kelas', label: 'Mahasiswa' },
 ];
 
+type NavVisualPhase = 'TOP_TRANSPARENT' | 'HERO_BLUR' | 'SOLID_WHITE';
+
 export default function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [auth, setAuth] = useState<AuthSession | null>(null);
@@ -44,7 +46,7 @@ export default function Navbar() {
   const [activeSemester, setActiveSemester] = useState<number>(3);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hasPjRole, setHasPjRole] = useState(false);
-  const [isPastHero, setIsPastHero] = useState(false);
+  const [navPhase, setNavPhase] = useState<NavVisualPhase>('TOP_TRANSPARENT');
 
   const navRef = useRef<HTMLElement | null>(null);
 
@@ -71,34 +73,41 @@ export default function Navbar() {
     setMounted(true);
   }, []);
 
-  // Scroll-Spy & Deteksi Akhir Area Hero Biru
+  // Scroll-Spy & 3-Phase Navbar Transition
   useEffect(() => {
     const handleScroll = () => {
       if (pathname !== '/') {
-        setIsPastHero(true);
+        setNavPhase('SOLID_WHITE');
         setActiveSection('');
         return;
       }
 
       const heroEl = document.getElementById('hero-section');
       const navHeight = navRef.current?.offsetHeight || 72;
+      const scrollY = window.scrollY;
 
       if (heroEl) {
         const heroBottom = heroEl.getBoundingClientRect().bottom;
-        setIsPastHero(heroBottom <= navHeight);
+        if (heroBottom <= navHeight) {
+          setNavPhase('SOLID_WHITE');
+        } else if (scrollY > 20) {
+          setNavPhase('HERO_BLUR');
+        } else {
+          setNavPhase('TOP_TRANSPARENT');
+        }
       } else {
-        setIsPastHero(window.scrollY > window.innerHeight - navHeight);
+        setNavPhase(scrollY > 20 ? 'SOLID_WHITE' : 'TOP_TRANSPARENT');
       }
 
       if (isClickScrollingRef.current) return;
 
-      if (window.scrollY < 180) {
+      if (scrollY < 180) {
         setActiveSection('beranda');
         return;
       }
 
       const isAtBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+        window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
       if (isAtBottom) {
         setActiveSection(NAV_SECTIONS[NAV_SECTIONS.length - 1].id);
         return;
@@ -241,18 +250,25 @@ export default function Navbar() {
     return null;
   }
 
-  // Transparan selama area hero biru masih terlihat di belakang navbar
-  const isTransparentTop = pathname === '/' && !isPastHero;
+  // Tema terang (teks putih) berlaku pada fase TOP_TRANSPARENT dan HERO_BLUR
+  const isHeroTheme = pathname === '/' && navPhase !== 'SOLID_WHITE';
 
-  // Class tombol portal yang konsisten bentuk & ukurannya di kedua state
+  const navContainerClass =
+    navPhase === 'TOP_TRANSPARENT' && pathname === '/'
+      ? 'bg-transparent border-b border-transparent'
+      : navPhase === 'HERO_BLUR' && pathname === '/'
+      ? 'bg-[#0B3B66]/80 backdrop-blur-md border-b border-white/15 shadow-[0_4px_20px_rgba(7,26,48,0.22)]'
+      : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_12px_rgba(15,41,66,0.05)]';
+
+  // Class tombol portal yang konsisten bentuk & ukurannya di semua fase
   const portalButtonClass = `inline-flex items-center justify-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
-    isTransparentTop
+    isHeroTheme
       ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
       : 'bg-[#1D70B8] text-white hover:bg-[#155996]'
   }`;
 
   const iconActionClass = `w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
-    isTransparentTop
+    isHeroTheme
       ? 'border-white/25 text-white hover:bg-white/10'
       : 'border-slate-200 text-slate-600 hover:text-[#1D70B8] hover:border-[#1D70B8]/40'
   }`;
@@ -330,11 +346,7 @@ export default function Navbar() {
   return (
     <header ref={navRef} className="sticky top-0 z-40 no-print">
       <nav
-        className={`transition-all duration-300 ${
-          isTransparentTop
-            ? 'bg-transparent border-b border-transparent'
-            : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_12px_rgba(15,41,66,0.05)]'
-        }`}
+        className={`transition-all duration-300 ${navContainerClass}`}
         aria-label="Utama"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -353,7 +365,7 @@ export default function Navbar() {
               <div>
                 <span
                   className={`block font-extrabold text-base sm:text-[17px] tracking-tight leading-none transition-colors ${
-                    isTransparentTop
+                    isHeroTheme
                       ? 'text-white group-hover:text-sky-200'
                       : 'text-[#0F2942] group-hover:text-[#1D70B8]'
                   }`}
@@ -362,7 +374,7 @@ export default function Navbar() {
                 </span>
                 <p
                   className={`text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold mt-1 line-clamp-1 transition-colors ${
-                    isTransparentTop ? 'text-sky-200/85' : 'text-slate-400'
+                    isHeroTheme ? 'text-sky-200/85' : 'text-slate-400'
                   }`}
                 >
                   Fakultas Syariah • UIN SSC
@@ -380,7 +392,7 @@ export default function Navbar() {
                     type="button"
                     onClick={() => scrollToSection(item.id)}
                     className={`relative py-1.5 text-[13px] transition-colors ${
-                      isTransparentTop
+                      isHeroTheme
                         ? isActive
                           ? 'text-white font-bold'
                           : 'text-sky-100/85 hover:text-white font-medium'
@@ -393,7 +405,7 @@ export default function Navbar() {
                     {isActive && (
                       <span
                         className={`absolute left-0 right-0 -bottom-0.5 h-[2px] ${
-                          isTransparentTop ? 'bg-[#7DD3FC]' : 'bg-[#1D70B8]'
+                          isHeroTheme ? 'bg-[#7DD3FC]' : 'bg-[#1D70B8]'
                         }`}
                       />
                     )}
@@ -406,25 +418,25 @@ export default function Navbar() {
             <div className="hidden md:flex items-center space-x-4 flex-shrink-0">
               <div
                 className={`hidden xl:flex items-center space-x-2.5 pr-3 border-r ${
-                  isTransparentTop ? 'border-white/20' : 'border-slate-200/80'
+                  isHeroTheme ? 'border-white/20' : 'border-slate-200/80'
                 }`}
               >
                 <GraduationCap
                   className={`w-4 h-4 shrink-0 ${
-                    isTransparentTop ? 'text-sky-200' : 'text-[#1D70B8]'
+                    isHeroTheme ? 'text-sky-200' : 'text-[#1D70B8]'
                   }`}
                 />
                 <div className="leading-tight">
                   <span
                     className={`block text-[10px] font-medium ${
-                      isTransparentTop ? 'text-sky-200/80' : 'text-slate-400'
+                      isHeroTheme ? 'text-sky-200/80' : 'text-slate-400'
                     }`}
                   >
                     Tahun Akademik
                   </span>
                   <span
                     className={`block text-xs font-bold ${
-                      isTransparentTop ? 'text-white' : 'text-[#0F2942]'
+                      isHeroTheme ? 'text-white' : 'text-[#0F2942]'
                     }`}
                   >
                     Semester {activeSemester} ({activeSemester % 2 === 1 ? 'Ganjil' : 'Genap'})
@@ -451,14 +463,14 @@ export default function Navbar() {
                   <div
                     className={`flex items-center space-x-2 ${
                       auth.role === 'ADMIN' || hasPjRole
-                        ? `pl-2.5 border-l ${isTransparentTop ? 'border-white/20' : 'border-slate-200'}`
+                        ? `pl-2.5 border-l ${isHeroTheme ? 'border-white/20' : 'border-slate-200'}`
                         : ''
                     }`}
                   >
                     <div className="text-right mr-1">
                       <div
                         className={`text-xs font-bold leading-tight max-w-[130px] truncate ${
-                          isTransparentTop ? 'text-white' : 'text-[#0F2942]'
+                          isHeroTheme ? 'text-white' : 'text-[#0F2942]'
                         }`}
                         title={auth.name}
                       >
@@ -466,7 +478,7 @@ export default function Navbar() {
                       </div>
                       <div
                         className={`text-[10px] font-mono leading-none mt-0.5 ${
-                          isTransparentTop ? 'text-sky-200/80' : 'text-slate-400'
+                          isHeroTheme ? 'text-sky-200/80' : 'text-slate-400'
                         }`}
                       >
                         {auth.nim ? auth.nim : 'SUPERADMIN'}
@@ -488,7 +500,7 @@ export default function Navbar() {
                       title="Keluar / Logout"
                       aria-label="Keluar dari akun"
                       className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
-                        isTransparentTop
+                        isHeroTheme
                           ? 'border-white/25 text-white hover:bg-rose-500/25 hover:border-rose-300'
                           : 'border-slate-200 text-slate-600 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50'
                       }`}
@@ -513,7 +525,7 @@ export default function Navbar() {
                   onClick={() => setShowSettingsModal(true)}
                   title="Atur Nama Panggilan"
                   className={`md:hidden text-xs font-bold px-2 py-1.5 transition-colors ${
-                    isTransparentTop
+                    isHeroTheme
                       ? 'text-white hover:text-sky-200'
                       : 'text-[#1D70B8] hover:text-[#0B3B66]'
                   }`}
