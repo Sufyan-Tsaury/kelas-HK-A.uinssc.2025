@@ -80,7 +80,6 @@ function AnimatedCounter({
       }
     };
 
-    
     animFrame = requestAnimationFrame(updateCounter);
     return () => cancelAnimationFrame(animFrame);
   }, [value, duration]);
