@@ -19,7 +19,6 @@ import {
   Video,
   ExternalLink,
   X,
-  Clock,
   MapPin,
   ChevronRight,
   Search,
@@ -97,7 +96,7 @@ function AnimatedCounter({
   );
 }
 
-// Jalur Winding Timeline 7 Hari (Senin -> Minggu sesuai pola gambar)
+// Jalur Winding Timeline 7 Hari (Senin -> Minggu)
 const TIMELINE_DAYS = [
   { name: 'Senin', short: 'SEN', x: 50, y: 20 },
   { name: 'Selasa', short: 'SEL', x: 80, y: 20 },
@@ -292,9 +291,12 @@ export default function HomePage() {
   }).format(new Date());
 
   return (
-    <div id="beranda" className="flex flex-col min-h-screen bg-[#F4F7FA] pb-20 md:pb-0">
-      {/* Hero Banner Biru Menyatu dengan Top Bar Transparan */}
-      <section className="relative overflow-hidden sscasn-hero-bg text-white -mt-16 sm:-mt-[72px] pt-24 pb-20 sm:pt-32 sm:pb-24 px-4 sm:px-6 lg:px-8">
+    <div id="beranda" className="flex flex-col min-h-screen bg-[#F4F7FA] pb-24 md:pb-0">
+      {/* HERO FULL LAYAR (100dvh) MENYATU DENGAN TOP BAR TRANSPARAN */}
+      <section
+        id="hero-section"
+        className="relative overflow-hidden sscasn-hero-bg text-white -mt-16 sm:-mt-[72px] min-h-[100dvh] flex flex-col justify-between pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8"
+      >
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -303,71 +305,69 @@ export default function HomePage() {
           }}
         />
 
-        <div className="max-w-4xl mx-auto relative z-10 text-center">
+        {/* Area Tengah: Logo & Identitas Utama */}
+        <div className="max-w-4xl mx-auto relative z-10 text-center my-auto py-6">
           <div className="flex flex-col items-center">
-            <div className="flex justify-center mb-5 animate-fade-up">
+            <div className="flex justify-center mb-6 animate-fade-up">
               <img
                 src="/logo.png"
                 alt="Logo Resmi Hukum Keluarga A 2025"
-                className="w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_10px_22px_rgba(7,26,48,0.45)]"
+                className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-[0_12px_26px_rgba(7,26,48,0.45)]"
               />
             </div>
 
-            <p className="animate-fade-up text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-sky-200 mb-2">
+            <p className="animate-fade-up text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-sky-200 mb-3">
               Sistem Informasi Akademik • HK A 2025
             </p>
 
-            <h1 className="animate-fade-up delay-100 text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-3">
+            <h1 className="animate-fade-up delay-100 text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-4">
               Hukum Keluarga A 2025
             </h1>
 
-            <p className="animate-fade-up delay-200 text-xs sm:text-sm font-medium text-sky-100/90 tracking-wide max-w-xl leading-relaxed">
+            <p className="animate-fade-up delay-200 text-xs sm:text-base font-medium text-sky-100/90 tracking-wide max-w-2xl leading-relaxed">
               Portal Terpadu Jadwal Perkuliahan, Repositori Materi, dan Informasi Akademik • Fakultas Syariah UIN Siber Syekh Nurjati Cirebon
             </p>
+          </div>
+        </div>
+
+        {/* Area Bawah Hero: Ringkasan Angka Akademik Tanpa Kotak Berlapis */}
+        <div className="max-w-3xl w-full mx-auto relative z-10 pt-6 border-t border-white/15">
+          <div className="grid grid-cols-3 divide-x divide-white/15 text-center">
+            <div className="px-2">
+              <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                <AnimatedCounter value={students.length || 32} duration={1400} />
+              </div>
+              <div className="text-[10px] sm:text-xs font-semibold text-sky-200/85 mt-1 uppercase tracking-wider">
+                Mahasiswa
+              </div>
+            </div>
+
+            <div className="px-2">
+              <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center justify-center">
+                <span className="text-xs sm:text-sm font-semibold text-sky-200/80 mr-1.5">Sem</span>
+                <AnimatedCounter value={activeSemester} duration={1000} />
+              </div>
+              <div className="text-[10px] sm:text-xs font-semibold text-sky-200/85 mt-1 uppercase tracking-wider">
+                Semester Aktif
+              </div>
+            </div>
+
+            <div className="px-2">
+              <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                <AnimatedCounter value={courses.length || 11} duration={1200} />
+              </div>
+              <div className="text-[10px] sm:text-xs font-semibold text-sky-200/85 mt-1 uppercase tracking-wider">
+                Mata Kuliah
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Main Single-Page Content Container */}
-      <div className="relative z-20 -mt-10 sm:-mt-12 flex-1">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full space-y-12 sm:space-y-14">
-          {/* KARTU STATISTIK RINGKAS */}
-          <section className="sscasn-card p-5 sm:p-6">
-            <div className="grid grid-cols-3 gap-2 sm:gap-6 divide-x divide-slate-200/80">
-              <div className="flex flex-col items-center justify-center text-center px-2 py-1">
-                <Users className="w-5 h-5 sm:w-6 sm:h-6 text-[#1D70B8] mb-2" />
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#0F2942] tracking-tight">
-                  <AnimatedCounter value={students.length || 32} duration={1400} />
-                </div>
-                <div className="text-[10px] sm:text-xs font-bold text-slate-500 mt-0.5 uppercase tracking-wider">
-                  Mahasiswa
-                </div>
-              </div>
-
-              <div className="flex flex-col items-center justify-center text-center px-2 py-1">
-                <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-[#1D70B8] mb-2" />
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#1D70B8] tracking-tight flex items-center justify-center">
-                  <span className="text-xs sm:text-base font-bold text-slate-400 mr-1">Sem</span>
-                  <AnimatedCounter value={activeSemester} duration={1000} />
-                </div>
-                <div className="text-[10px] sm:text-xs font-bold text-slate-500 mt-0.5 uppercase tracking-wider">
-                  Semester Aktif
-                </div>
-              </div>
-
-              <div className="flex flex-col items-center justify-center text-center px-2 py-1">
-                <BookOpen className="w-5 h-5 sm:w-6 sm:h-6 text-[#1D70B8] mb-2" />
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#0F2942] tracking-tight">
-                  <AnimatedCounter value={courses.length || 11} duration={1200} />
-                </div>
-                <div className="text-[10px] sm:text-xs font-bold text-slate-500 mt-0.5 uppercase tracking-wider">
-                  Mata Kuliah
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 1: JADWAL KULIAH HARI INI (CLEAN EDITORIAL AGENDA) */}
+      <div className="flex-1 pt-12 sm:pt-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full space-y-14 sm:space-y-16">
+          {/* SECTION 1: JADWAL KULIAH HARI INI */}
           <section id="jadwal" className="scroll-mt-24">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
               <div>
@@ -404,7 +404,6 @@ export default function HomePage() {
                     key={c.id}
                     className="p-4 sm:p-5 hover:bg-[#F8FAFC] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
-                    {/* Kolom Kiri: Jam Utama */}
                     <div className="flex sm:flex-col items-baseline sm:items-start justify-between sm:justify-center sm:w-44 shrink-0 sm:border-r sm:border-slate-100 sm:pr-4">
                       <span className="font-mono text-sm sm:text-base font-extrabold text-[#0F2942] tracking-tight">
                         {c.time.replace(' WIB', '')}
@@ -414,7 +413,6 @@ export default function HomePage() {
                       </span>
                     </div>
 
-                    {/* Kolom Tengah: Mata Kuliah & Detail */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 text-[11px] font-mono font-semibold text-[#1D70B8]">
                         <span>{c.code}</span>
@@ -429,7 +427,6 @@ export default function HomePage() {
                       </p>
                     </div>
 
-                    {/* Kolom Kanan: Aksi */}
                     <div className="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                       <button
                         type="button"
@@ -465,22 +462,21 @@ export default function HomePage() {
 
           {/* SECTION 2: MATA KULIAH & REPOSITORI */}
           <section id="matakuliah" className="scroll-mt-24">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-              <div className="flex items-center space-x-2.5">
-                <BookOpen className="w-5 h-5 text-[#1D70B8]" />
-                <div>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight">
-                    Mata Kuliah & Repositori Berkas
-                  </h2>
-                  <p className="text-xs text-slate-500">Pilih mata kuliah untuk mengakses silabus, materi, dan pengumpulan tugas</p>
-                </div>
+            <div className="flex flex-wrap items-end justify-between gap-2 mb-5">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D70B8]">
+                  Repositori Akademik • {courses.length} Mata Kuliah
+                </p>
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight mt-0.5">
+                  Mata Kuliah & Berkas Tugas
+                </h2>
               </div>
-              <span className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
-                {courses.length} Mata Kuliah
-              </span>
+              <p className="text-xs text-slate-500">
+                Ketuk ikon mata kuliah untuk membuka silabus dan berkas tugas
+              </p>
             </div>
 
-            <div className="sscasn-card p-5 sm:p-7">
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-7 shadow-2xs">
               <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-7">
                 {courses.map((c) => {
                   const iconSrc = getCourseIconSrc(c.name);
@@ -531,13 +527,11 @@ export default function HomePage() {
                 {/* Sisi Kiri: Jalur Ular / Winding Timeline Senin - Minggu */}
                 <div className="lg:col-span-5 p-6 sm:p-8 bg-[#F8FAFC] border-b lg:border-b-0 lg:border-r border-slate-200/80 flex flex-col items-center justify-center">
                   <div className="relative w-full max-w-[320px] aspect-square select-none">
-                    {/* SVG Garis Penghubung Melengkung */}
                     <svg
                       viewBox="0 0 100 100"
                       className="w-full h-full overflow-visible"
                       aria-hidden="true"
                     >
-                      {/* Jalur latar belakang */}
                       <path
                         d="M 50 20 L 80 20 A 15 15 0 0 1 80 50 L 20 50 A 15 15 0 0 0 20 80 L 50 80"
                         fill="none"
@@ -545,7 +539,6 @@ export default function HomePage() {
                         strokeWidth="1.4"
                         strokeLinecap="round"
                       />
-                      {/* Jalur aktif biru hingga hari yang dipilih */}
                       <path
                         d="M 50 20 L 80 20 A 15 15 0 0 1 80 50 L 20 50 A 15 15 0 0 0 20 80 L 50 80"
                         fill="none"
@@ -568,7 +561,6 @@ export default function HomePage() {
                       />
                     </svg>
 
-                    {/* 7 Titik Lingkaran Hari (Senin - Minggu) yang Bisa Diklik */}
                     {TIMELINE_DAYS.map((dayObj) => {
                       const dayCount = (courses || []).filter(
                         (c) => (c?.day || '').toLowerCase() === dayObj.name.toLowerCase()
@@ -599,7 +591,6 @@ export default function HomePage() {
                             {dayObj.short}
                           </div>
 
-                          {/* Label Hari & Titik Indikator Hari Ini */}
                           <span
                             className={`mt-1.5 text-[10px] font-bold tracking-tight whitespace-nowrap flex items-center gap-1 ${
                               isSelected ? 'text-[#0F2942]' : 'text-slate-500'
@@ -618,7 +609,6 @@ export default function HomePage() {
                     })}
                   </div>
 
-                  {/* Legenda Singkat di Bawah Timeline */}
                   <div className="mt-4 flex items-center justify-center gap-5 text-[11px] text-slate-500">
                     <span className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#2B7CE9]" />
@@ -645,8 +635,8 @@ export default function HomePage() {
                             Hari {selectedTimelineDay}
                           </h3>
                           {selectedTimelineDay.toLowerCase() === todayName.toLowerCase() && (
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
-                              Hari Ini
+                            <span className="text-[11px] font-bold text-emerald-600">
+                              • Hari Ini
                             </span>
                           )}
                         </div>
@@ -660,7 +650,6 @@ export default function HomePage() {
                         </p>
                       </div>
 
-                      {/* Navigasi Cepat Hari Sebelumnya / Berikutnya */}
                       <div className="flex items-center gap-1">
                         {TIMELINE_DAYS.map((d) => {
                           const active = d.name.toLowerCase() === selectedTimelineDay.toLowerCase();
@@ -746,19 +735,18 @@ export default function HomePage() {
 
           {/* SECTION 4: PAPAN INFORMASI & PENGUMUMAN KELAS */}
           <section id="pengumuman" className="scroll-mt-24">
-            <div className="flex items-center justify-between mb-5">
-              <div className="flex items-center space-x-2.5">
-                <Bell className="w-5 h-5 text-[#1D70B8]" />
-                <div>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight">
-                    Papan Informasi & Pengumuman
-                  </h2>
-                  <p className="text-xs text-slate-500">Info akademik, tugas, dan agenda kelas HK A</p>
-                </div>
+            <div className="flex flex-wrap items-end justify-between gap-2 mb-5">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D70B8]">
+                  Informasi Kelas • {announcements.length} Pengumuman
+                </p>
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight mt-0.5">
+                  Papan Informasi & Pengumuman
+                </h2>
               </div>
-              <span className="text-xs font-bold text-[#1D70B8] bg-[#EBF5FF] px-3 py-1 rounded-full border border-[#D0E4F7]">
-                {announcements.length} Info
-              </span>
+              <p className="text-xs text-slate-500">
+                Agenda akademik, tugas, dan pemberitahuan kelas
+              </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -767,22 +755,22 @@ export default function HomePage() {
                   key={ann.id}
                   type="button"
                   onClick={() => setSelectedAnnouncement(ann)}
-                  className="text-left sscasn-card p-5 hover:border-[#1D70B8]/50 transition-all flex flex-col justify-between group"
+                  className="text-left bg-white rounded-2xl border border-slate-200/80 p-5 hover:border-[#1D70B8]/50 transition-all flex flex-col justify-between group shadow-2xs"
                 >
                   <div className="w-full">
-                    <div className="flex items-center justify-between text-xs mb-2.5">
+                    <div className="flex items-center justify-between text-[11px] mb-2">
                       <span
-                        className={`font-bold px-2.5 py-0.5 rounded-full text-[10px] ${
+                        className={`font-bold uppercase tracking-wider ${
                           ann.category === 'PENTING'
-                            ? 'bg-[#FFF1F2] text-[#E11D48] border border-rose-200'
+                            ? 'text-[#E11D48]'
                             : ann.category === 'TUGAS'
-                            ? 'bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]'
-                            : 'bg-slate-100 text-slate-600 border border-slate-200'
+                            ? 'text-[#1D70B8]'
+                            : 'text-slate-500'
                         }`}
                       >
                         {ann.category}
                       </span>
-                      <span className="text-slate-400 font-mono text-[11px]">{ann.date}</span>
+                      <span className="text-slate-400 font-mono">{ann.date}</span>
                     </div>
                     <h3 className="font-bold text-sm text-[#0F2942] group-hover:text-[#1D70B8] transition-colors line-clamp-2 mb-1.5 leading-snug">
                       {ann.title}
@@ -803,19 +791,16 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* SECTION 5: DAFTAR MAHASISWA RESMI HK A 2025 (INLINE, TANPA POP-UP) */}
+          {/* SECTION 5: DAFTAR MAHASISWA RESMI HK A 2025 */}
           <section id="mahasiswa-kelas" className="scroll-mt-24">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-              <div className="flex items-center space-x-2.5">
-                <Users className="w-5 h-5 text-[#1D70B8]" />
-                <div>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight">
-                    Daftar Mahasiswa Resmi HK A 2025
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    Total {students.length} mahasiswa terdaftar di sistem kelas
-                  </p>
-                </div>
+            <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D70B8]">
+                  Direktori Angkatan • {students.length} Mahasiswa
+                </p>
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight mt-0.5">
+                  Daftar Mahasiswa Resmi HK A 2025
+                </h2>
               </div>
 
               <div className="relative w-full sm:w-64">
@@ -825,21 +810,21 @@ export default function HomePage() {
                   value={rosterSearchQuery}
                   onChange={(e) => setRosterSearchQuery(e.target.value)}
                   placeholder="Cari nama mahasiswa..."
-                  className="w-full pl-9 pr-3 py-1.5 text-xs bg-white rounded-full border border-slate-200 text-[#0F2942] placeholder:text-slate-400 focus:border-[#1D70B8] focus:outline-none"
+                  className="w-full pl-9 pr-3 py-2 text-xs bg-white rounded-xl border border-slate-200 text-[#0F2942] placeholder:text-slate-400 focus:border-[#1D70B8] focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="sscasn-card overflow-hidden">
+            <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
               <div className="max-h-[420px] overflow-y-auto">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="sticky top-0 z-10 bg-[#F4F7FA] border-b border-slate-200 text-[#0F2942] font-bold uppercase text-[11px]">
+                  <thead className="sticky top-0 z-10 bg-[#F8FAFC] border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px] tracking-wider">
                     <tr>
-                      <th className="py-3 px-3 text-center w-12">No</th>
-                      <th className="py-3 px-3">NIM</th>
-                      <th className="py-3 px-3">Nama Lengkap</th>
-                      <th className="py-3 px-3 text-center">L/P</th>
-                      <th className="py-3 px-3 text-center">Status PIN</th>
+                      <th className="py-3 px-4 text-center w-12">No</th>
+                      <th className="py-3 px-4">NIM</th>
+                      <th className="py-3 px-4">Nama Lengkap</th>
+                      <th className="py-3 px-4 text-center">L/P</th>
+                      <th className="py-3 px-4 text-right sm:text-center">Status Akun</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 bg-white">
@@ -848,22 +833,22 @@ export default function HomePage() {
                       const maskedNim = cleanNim.length > 4 ? cleanNim.slice(0, -4) + 'xxxx' : 'xxxx';
                       return (
                         <tr key={st.nim} className="hover:bg-[#F8FAFC] transition-colors">
-                          <td className="py-2.5 px-3 text-center text-slate-400 font-medium">{idx + 1}</td>
-                          <td className="py-2.5 px-3">
-                            <span className="font-mono font-bold text-[#1D70B8] bg-[#EBF5FF] px-2 py-0.5 rounded-md">
-                              {maskedNim}
-                            </span>
+                          <td className="py-3 px-4 text-center text-slate-400 font-medium">{idx + 1}</td>
+                          <td className="py-3 px-4 font-mono font-semibold text-[#1D70B8]">
+                            {maskedNim}
                           </td>
-                          <td className="py-2.5 px-3 font-semibold text-[#0F2942]">{st.name}</td>
-                          <td className="py-2.5 px-3 text-center text-slate-600">{st.gender}</td>
-                          <td className="py-2.5 px-3 text-center">
+                          <td className="py-3 px-4 font-semibold text-[#0F2942]">{st.name}</td>
+                          <td className="py-3 px-4 text-center text-slate-600">{st.gender}</td>
+                          <td className="py-3 px-4 text-right sm:text-center">
                             {st.isPinSet ? (
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                Aktif
+                              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                <span>Aktif</span>
                               </span>
                             ) : (
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">
-                                Belum Set PIN
+                              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
+                                <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />
+                                <span>Belum Set PIN</span>
                               </span>
                             )}
                           </td>
@@ -873,15 +858,15 @@ export default function HomePage() {
                   </tbody>
                 </table>
               </div>
-              <div className="px-4 py-3 bg-[#F4F7FA] border-t border-slate-200 text-[11px] text-slate-500">
-                Demi privasi identitas, 4 digit terakhir NIM disensor. Hanya mahasiswa pada daftar ini yang dapat masuk ke portal presensi.
+              <div className="px-4 py-3 bg-[#F8FAFC] border-t border-slate-100 text-[11px] text-slate-400">
+                Demi privasi identitas, 4 digit terakhir NIM disensor. Hanya mahasiswa pada daftar ini yang dapat masuk ke portal.
               </div>
             </div>
           </section>
         </div>
       </div>
 
-      {/* Modal: Detail Materi Mata Kuliah (Saat kartu mata kuliah diklik) */}
+      {/* Modal: Detail Materi Mata Kuliah */}
       <ModalDialog
         open={Boolean(selectedCourse)}
         onClose={() => setSelectedCourse(null)}
@@ -922,27 +907,22 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#EBF5FF] border border-[#D0E4F7] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-start space-x-3">
                   <Video className="w-5 h-5 text-[#1D70B8] flex-shrink-0 mt-0.5" />
                   <div>
-                    <div className="flex items-center space-x-2 flex-wrap gap-1">
-                      <h2 className="font-extrabold text-[#0F2942] text-xs sm:text-sm">
-                        Kuliah Online (Tatap Muka Virtual)
-                      </h2>
-                      <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        Bebas Waktu
-                      </span>
-                    </div>
+                    <h2 className="font-extrabold text-[#0F2942] text-xs sm:text-sm">
+                      Kuliah Online (Tatap Muka Virtual)
+                    </h2>
                     <p className="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
-                      Ruang tatap muka virtual tanpa batas waktu 60 menit. Mahasiswa wajib login terlebih dahulu untuk bergabung.
+                      Ruang tatap muka virtual tanpa batas waktu. Mahasiswa wajib login terlebih dahulu untuk bergabung.
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-2 self-end sm:self-center flex-shrink-0">
                   <Link
                     href={auth ? `/kuliah-online/${selectedCourse.id}` : `/login?redirect=/kuliah-online/${selectedCourse.id}`}
-                    className="btn-sscasn-primary px-4 py-2 rounded-full font-bold text-xs flex items-center space-x-1.5"
+                    className="px-4 py-2 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white font-bold text-xs flex items-center space-x-1.5 transition-colors"
                   >
                     <Video className="w-3.5 h-3.5" />
                     <span>Masuk Ruang Kuliah</span>
@@ -965,10 +945,10 @@ export default function HomePage() {
                   <div className="flex items-center space-x-2">
                     {auth ? (
                       <label
-                        className={`cursor-pointer px-4 py-2 rounded-full font-bold text-xs flex items-center space-x-2 ${
+                        className={`cursor-pointer px-4 py-2 rounded-xl font-bold text-xs flex items-center space-x-2 ${
                           isUploading
                             ? 'bg-slate-400 text-white cursor-not-allowed'
-                            : 'btn-sscasn-primary'
+                            : 'bg-[#1D70B8] hover:bg-[#155996] text-white'
                         }`}
                       >
                         <Upload className="w-4 h-4" />
@@ -983,7 +963,7 @@ export default function HomePage() {
                     ) : (
                       <Link
                         href="/login"
-                        className="btn-sscasn-secondary px-3.5 py-2 rounded-full font-bold text-xs flex items-center space-x-1.5"
+                        className="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#1D70B8] text-[#0F2942] font-bold text-xs flex items-center space-x-1.5"
                       >
                         <Lock className="w-3.5 h-3.5 text-[#1D70B8]" />
                         <span>Login untuk Upload</span>
@@ -995,7 +975,7 @@ export default function HomePage() {
                         href={selectedCourse.driveLink}
                         target="_blank"
                         rel="noreferrer"
-                        className="btn-sscasn-secondary px-3.5 py-2 rounded-full font-bold text-xs flex items-center space-x-1"
+                        className="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#1D70B8] text-[#0F2942] font-bold text-xs flex items-center space-x-1"
                       >
                         <span>Google Drive</span>
                         <ExternalLink className="w-3 h-3" />
@@ -1023,7 +1003,7 @@ export default function HomePage() {
                       .map((mat) => (
                         <div
                           key={mat.id}
-                          className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D70B8]/50 transition-all bg-white gap-3 shadow-2xs"
+                          className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D70B8]/50 transition-all bg-white gap-3"
                         >
                           <div className="flex items-start space-x-3">
                             <FileText className="w-5 h-5 text-[#1D70B8] flex-shrink-0 mt-0.5" />
@@ -1032,7 +1012,7 @@ export default function HomePage() {
                                 {mat.title}
                               </p>
                               <div className="text-[11px] text-slate-500 mt-1 flex flex-wrap items-center gap-1.5">
-                                <span className="inline-flex items-center gap-1 font-semibold text-[#1D70B8] bg-[#EBF5FF] border border-[#D0E4F7] px-2 py-0.5 rounded-full">
+                                <span className="inline-flex items-center gap-1 font-semibold text-[#1D70B8]">
                                   <User className="w-3 h-3" />
                                   <span>Oleh: {mat.uploadedBy || 'Mahasiswa'}</span>
                                 </span>
@@ -1041,7 +1021,7 @@ export default function HomePage() {
                                 {mat.fileSize && (
                                   <>
                                     <span>•</span>
-                                    <span className="font-mono text-slate-600 font-semibold text-[10px] bg-slate-100 px-2 py-0.5 rounded-full">
+                                    <span className="font-mono text-slate-500">
                                       {mat.fileSize}
                                     </span>
                                   </>
@@ -1057,7 +1037,7 @@ export default function HomePage() {
                                 download={mat.title}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="px-3.5 py-1.5 rounded-xl bg-[#EBF5FF] hover:bg-[#1D70B8] text-[#1D70B8] hover:text-white border border-[#D0E4F7] font-bold text-xs flex items-center space-x-1.5 transition-colors"
+                                className="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:bg-[#1D70B8] text-[#1D70B8] hover:text-white font-bold text-xs flex items-center space-x-1.5 transition-colors"
                               >
                                 <Download className="w-3.5 h-3.5" />
                                 <span>Unduh / Buka</span>
@@ -1065,7 +1045,7 @@ export default function HomePage() {
                             ) : (
                               <Link
                                 href="/login"
-                                className="btn-sscasn-secondary px-3 py-1.5 rounded-xl font-bold text-xs flex items-center space-x-1.5"
+                                className="px-3 py-1.5 rounded-xl border border-slate-200 text-[#0F2942] font-bold text-xs flex items-center space-x-1.5"
                               >
                                 <Lock className="w-3.5 h-3.5 text-[#1D70B8]" />
                                 <span>Login untuk Unduh</span>
@@ -1078,7 +1058,7 @@ export default function HomePage() {
                                 onClick={() => handleDeleteMaterial(mat.id, mat.title)}
                                 title="Hapus berkas ini"
                                 aria-label={`Hapus berkas ${mat.title}`}
-                                className="p-2 rounded-xl bg-[#FFF1F2] hover:bg-rose-100 text-[#E11D48] border border-rose-200 transition-colors"
+                                className="p-2 rounded-xl text-[#E11D48] hover:bg-rose-50 transition-colors"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -1095,7 +1075,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setSelectedCourse(null)}
-                className="btn-sscasn-secondary px-5 py-2 rounded-full text-xs font-bold"
+                className="px-5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-[#0F2942]"
               >
                 Tutup
               </button>
@@ -1141,7 +1121,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setSelectedAnnouncement(null)}
-                className="btn-sscasn-primary px-5 py-2 rounded-full text-xs font-bold"
+                className="px-5 py-2 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold"
               >
                 Tutup
               </button>
@@ -1152,7 +1132,7 @@ export default function HomePage() {
 
       {/* Floating Toast Notification */}
       {toastMsg && (
-        <div role="status" aria-live="polite" className="fixed bottom-24 md:bottom-6 right-4 md:right-6 z-50 bg-[#0B3B66] text-white px-4 py-3 rounded-2xl shadow-xl border border-sky-400/30 flex items-center space-x-2 text-xs font-semibold animate-in fade-in slide-in-from-bottom-5">
+        <div role="status" aria-live="polite" className="fixed bottom-24 md:bottom-6 right-4 md:right-6 z-50 bg-[#0B3B66] text-white px-4 py-3 rounded-xl shadow-xl flex items-center space-x-2 text-xs font-semibold">
           <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           <span>{toastMsg}</span>
         </div>
@@ -1160,7 +1140,7 @@ export default function HomePage() {
 
       {/* Mobile Double-Back to Exit Toast */}
       {showExitToast && (
-        <div role="status" aria-live="polite" className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#0F2942] text-white px-5 py-2.5 rounded-full shadow-2xl border border-sky-400/30 flex items-center space-x-2 text-xs font-semibold animate-in fade-in slide-in-from-bottom-4 pointer-events-none">
+        <div role="status" aria-live="polite" className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#0F2942] text-white px-5 py-2.5 rounded-xl shadow-2xl flex items-center space-x-2 text-xs font-semibold pointer-events-none">
           <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
           <span>Tekan sekali lagi untuk keluar</span>
         </div>
