@@ -7,12 +7,9 @@ import {
   Calendar,
   CalendarDays,
   GraduationCap,
-  LogIn,
-  Sparkles,
   Users,
   FileText,
   Bell,
-  ShieldCheck,
   CheckCircle2,
   Upload,
   Trash2,
@@ -279,13 +276,6 @@ export default function HomePage() {
     return pjs.map((p) => p.name || p.nim).join(', ');
   };
 
-  const isUserPj = Boolean(
-    auth?.nim &&
-      (courses || []).some(
-        (c) => Array.isArray(c?.pjNims) && c.pjNims.some((pNim) => (pNim || '').trim() === (auth.nim || '').trim())
-      )
-  );
-
   const filteredStudentsList = [...students]
     .filter((st) => {
       if (!rosterSearchQuery.trim()) return true;
@@ -324,74 +314,16 @@ export default function HomePage() {
             </div>
 
             <p className="animate-fade-up text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-sky-200 mb-2">
-              Sistem Informasi Akademik & Presensi • HK A 2025
+              Sistem Informasi Akademik • HK A 2025
             </p>
 
             <h1 className="animate-fade-up delay-100 text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-3">
               Hukum Keluarga A 2025
             </h1>
 
-            <p className="animate-fade-up delay-200 text-xs sm:text-sm font-medium text-sky-100/90 tracking-wide mb-7 max-w-xl leading-relaxed">
-              Portal Terpadu Presensi Digital, Jadwal Perkuliahan, dan Repositori Materi • Fakultas Syariah UIN Siber Syekh Nurjati Cirebon
+            <p className="animate-fade-up delay-200 text-xs sm:text-sm font-medium text-sky-100/90 tracking-wide max-w-xl leading-relaxed">
+              Portal Terpadu Jadwal Perkuliahan, Repositori Materi, dan Informasi Akademik • Fakultas Syariah UIN Siber Syekh Nurjati Cirebon
             </p>
-
-            <div className="animate-fade-up delay-300 flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
-              {auth ? (
-                auth.role === 'ADMIN' ? (
-                  <Link
-                    href="/admin"
-                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-sky-50 text-[#1D70B8] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center space-x-2"
-                  >
-                    <ShieldCheck className="w-4 h-4 text-[#1D70B8]" />
-                    <span>Buka Dashboard Admin</span>
-                  </Link>
-                ) : (
-                  <>
-                    <Link
-                      href="/mahasiswa"
-                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-sky-50 text-[#1D70B8] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center space-x-2"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#1D70B8]" />
-                      <span>Presensi Saya ({(auth.name || 'Mahasiswa').split(' ')[0]})</span>
-                    </Link>
-                    <Link
-                      href="/library"
-                      className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#0B3B66] hover:bg-[#082c4d] text-white font-semibold text-xs sm:text-sm border border-sky-400/30 transition-all flex items-center justify-center space-x-2"
-                    >
-                      <BookOpen className="w-4 h-4 text-sky-300" />
-                      <span>E-Library</span>
-                    </Link>
-                    {isUserPj && (
-                      <Link
-                        href="/pj"
-                        className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#0B3B66] hover:bg-[#082c4d] text-white font-semibold text-xs sm:text-sm border border-sky-400/30 transition-all flex items-center justify-center space-x-2"
-                      >
-                        <Sparkles className="w-4 h-4 text-sky-300" />
-                        <span>Portal PJ Mata Kuliah</span>
-                      </Link>
-                    )}
-                  </>
-                )
-              ) : (
-                <>
-                  <Link
-                    href="/login"
-                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-sky-50 text-[#1D70B8] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center space-x-2"
-                  >
-                    <LogIn className="w-4 h-4 text-[#1D70B8]" />
-                    <span>Masuk Portal Presensi</span>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection('mahasiswa-kelas')}
-                    className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#0B3B66] hover:bg-[#082c4d] text-white font-semibold text-xs sm:text-sm border border-sky-400/30 transition-all flex items-center justify-center space-x-2"
-                  >
-                    <Users className="w-4 h-4 text-sky-300" />
-                    <span>Daftar {students.length} Mahasiswa</span>
-                  </button>
-                </>
-              )}
-            </div>
           </div>
         </div>
       </section>
@@ -599,7 +531,7 @@ export default function HomePage() {
                 {/* Sisi Kiri: Jalur Ular / Winding Timeline Senin - Minggu */}
                 <div className="lg:col-span-5 p-6 sm:p-8 bg-[#F8FAFC] border-b lg:border-b-0 lg:border-r border-slate-200/80 flex flex-col items-center justify-center">
                   <div className="relative w-full max-w-[320px] aspect-square select-none">
-                    {/* SVG Garis Penghubung Melengkung (Persis pola gambar) */}
+                    {/* SVG Garis Penghubung Melengkung */}
                     <svg
                       viewBox="0 0 100 100"
                       className="w-full h-full overflow-visible"
