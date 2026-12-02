@@ -1,6 +1,5 @@
 'use client';
 
-
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
@@ -29,7 +28,6 @@ import {
   GraduationCap,
 } from 'lucide-react';
 
-
 const NAV_SECTIONS = [
   { id: 'beranda', label: 'Beranda' },
   { id: 'jadwal', label: 'Jadwal Kuliah' },
@@ -51,11 +49,13 @@ export default function Navbar() {
   const [navPhase, setNavPhase] = useState<NavVisualPhase>('TOP_TRANSPARENT');
 
   const navRef = useRef<HTMLElement | null>(null);
+  const lastPhaseRef = useRef<NavVisualPhase>('TOP_TRANSPARENT');
+  const lastSectionRef = useRef<string>('beranda');
 
   // Active nav section state (Scroll-Spy)
   const [activeSection, setActiveSection] = useState<string>('beranda');
 
-  // Lock Scroll-Spy sementara saat user mengklik menu agar indikator tidak mampir ke menu tengah
+  // Lock Scroll-Spy sementara saat user mengklik menu
   const isClickScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -75,12 +75,22 @@ export default function Navbar() {
     setMounted(true);
   }, []);
 
-  // Scroll-Spy & 3-Phase Navbar Transition
+  // Scroll-Spy & 3-Phase Navbar Transition (Dioptimasi dengan rAF + State Guard)
   useEffect(() => {
-    const handleScroll = () => {
+    let ticking = false;
+
+    const evaluateScroll = () => {
+      ticking = false;
+
       if (pathname !== '/') {
-        setNavPhase('SOLID_WHITE');
-        setActiveSection('');
+        if (lastPhaseRef.current !== 'SOLID_WHITE') {
+          lastPhaseRef.current = 'SOLID_WHITE';
+          setNavPhase('SOLID_WHITE');
+        }
+        if (lastSectionRef.current !== '') {
+          lastSectionRef.current = '';
+          setActiveSection('');
+        }
         return;
       }
 
@@ -88,56 +98,62 @@ export default function Navbar() {
       const navHeight = navRef.current?.offsetHeight || 72;
       const scrollY = window.scrollY;
 
+      let nextPhase: NavVisualPhase = 'TOP_TRANSPARENT';
       if (heroEl) {
         const heroBottom = heroEl.getBoundingClientRect().bottom;
         if (heroBottom <= navHeight) {
-          setNavPhase('SOLID_WHITE');
+          nextPhase = 'SOLID_WHITE';
         } else if (scrollY > 20) {
-          setNavPhase('HERO_BLUR');
-        } else {
-          setNavPhase('TOP_TRANSPARENT');
+          nextPhase = 'HERO_BLUR';
         }
-      } else {
-        setNavPhase(scrollY > 20 ? 'SOLID_WHITE' : 'TOP_TRANSPARENT');
+      } else if (scrollY > 20) {
+        nextPhase = 'SOLID_WHITE';
+      }
+
+      if (nextPhase !== lastPhaseRef.current) {
+        lastPhaseRef.current = nextPhase;
+        setNavPhase(nextPhase);
       }
 
       if (isClickScrollingRef.current) return;
 
-      if (scrollY < 180) {
-        setActiveSection('beranda');
-        return;
-      }
-
-      const isAtBottom =
-        window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
-      if (isAtBottom) {
-        setActiveSection(NAV_SECTIONS[NAV_SECTIONS.length - 1].id);
-        return;
-      }
-
-      const triggerLine = navHeight + 88;
-      let current = 'beranda';
-
-      for (const sec of NAV_SECTIONS) {
-        if (sec.id === 'beranda') continue;
-        const el = document.getElementById(sec.id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= triggerLine) {
-            current = sec.id;
+      let nextSection = 'beranda';
+      if (scrollY >= 180) {
+        const isAtBottom =
+          window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+        if (isAtBottom) {
+          nextSection = NAV_SECTIONS[NAV_SECTIONS.length - 1].id;
+        } else {
+          const triggerLine = navHeight + 88;
+          for (const sec of NAV_SECTIONS) {
+            if (sec.id === 'beranda') continue;
+            const el = document.getElementById(sec.id);
+            if (el && el.getBoundingClientRect().top <= triggerLine) {
+              nextSection = sec.id;
+            }
           }
         }
       }
 
-      setActiveSection(current);
+      if (nextSection !== lastSectionRef.current) {
+        lastSectionRef.current = nextSection;
+        setActiveSection(nextSection);
+      }
     };
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(evaluateScroll);
+        ticking = true;
+      }
+    };
+
+    evaluateScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
       if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
     };
   }, [pathname]);
@@ -183,6 +199,7 @@ export default function Navbar() {
     }
 
     isClickScrollingRef.current = true;
+    lastSectionRef.current = sectionId;
     setActiveSection(sectionId);
     if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
     scrollTimeoutRef.current = setTimeout(() => {
@@ -252,17 +269,15 @@ export default function Navbar() {
     return null;
   }
 
-  // Tema terang (teks putih) berlaku pada fase TOP_TRANSPARENT dan HERO_BLUR
   const isHeroTheme = pathname === '/' && navPhase !== 'SOLID_WHITE';
 
   const navContainerClass =
     navPhase === 'TOP_TRANSPARENT' && pathname === '/'
       ? 'bg-transparent border-b border-transparent'
       : navPhase === 'HERO_BLUR' && pathname === '/'
-      ? 'bg-[#0B3B66]/80 backdrop-blur-md border-b border-white/15 shadow-[0_4px_20px_rgba(7,26,48,0.22)]'
-      : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_12px_rgba(15,41,66,0.05)]';
+      ? 'bg-[#0B3B66]/85 backdrop-blur-sm border-b border-white/15 shadow-[0_4px_16px_rgba(7,26,48,0.18)]'
+      : 'bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-[0_2px_12px_rgba(15,41,66,0.05)]';
 
-  // Class tombol portal yang konsisten bentuk & ukurannya di semua fase
   const portalButtonClass = `inline-flex items-center justify-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
     isHeroTheme
       ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
@@ -348,7 +363,7 @@ export default function Navbar() {
   return (
     <header ref={navRef} className="sticky top-0 z-40 no-print">
       <nav
-        className={`transition-all duration-300 ${navContainerClass}`}
+        className={`transition-colors duration-200 ${navContainerClass}`}
         aria-label="Utama"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -519,7 +534,7 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* Mobile Topbar Right: Teks Nama Bersih + Tombol Drawer */}
+            {/* Mobile Topbar Right */}
             <div className="flex lg:hidden items-center space-x-2.5">
               {auth && (
                 <button
