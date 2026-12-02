@@ -1,15 +1,11 @@
 'use client';
 
-
-
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import {
   BookOpen,
   Calendar,
   CalendarDays,
-  GraduationCap,
-  Users,
   FileText,
   CheckCircle2,
   Upload,
@@ -119,9 +115,10 @@ export default function HomePage() {
   const [auth, setAuth] = useState<AuthSession | null>(null);
   const [activeSemester, setActiveSemester] = useState<number>(3);
 
-  // Scroll progress pada area hero (0 = puncak, 1 = keluar dari hero) untuk efek fade halus
-  const [heroScrollProgress, setHeroScrollProgress] = useState<number>(0);
+  // Ref langsung ke DOM Hero (0 re-render React saat scroll)
   const heroRef = useRef<HTMLElement | null>(null);
+  const heroMainRef = useRef<HTMLDivElement | null>(null);
+  const heroStatsRef = useRef<HTMLDivElement | null>(null);
 
   // Selected Day on Winding Timeline (Default: Hari Ini)
   const [selectedTimelineDay, setSelectedTimelineDay] = useState<string>(todayName);
@@ -138,8 +135,8 @@ export default function HomePage() {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [showExitToast, setShowExitToast] = useState(false);
 
-  const selectedCourseRef = React.useRef(selectedCourse);
-  const selectedAnnouncementRef = React.useRef(selectedAnnouncement);
+  const selectedCourseRef = useRef(selectedCourse);
+  const selectedAnnouncementRef = useRef(selectedAnnouncement);
 
   useEffect(() => {
     selectedCourseRef.current = selectedCourse;
@@ -149,20 +146,46 @@ export default function HomePage() {
     selectedAnnouncementRef.current = selectedAnnouncement;
   }, [selectedAnnouncement]);
 
-  // Hitung progress scroll di dalam Hero untuk efek fade-out halus
+  // Efek Fade & Parallax Hero berbasis requestAnimationFrame (Tanpa re-render React)
   useEffect(() => {
-    const updateHeroScroll = () => {
+    let ticking = false;
+
+    const applyHeroVisual = () => {
+      ticking = false;
+      const scrollY = window.scrollY;
       const heroHeight = heroRef.current?.offsetHeight || window.innerHeight || 700;
-      const ratio = Math.min(1, Math.max(0, window.scrollY / (heroHeight * 0.65)));
-      setHeroScrollProgress(ratio);
+
+      if (scrollY > heroHeight) {
+        if (heroMainRef.current) heroMainRef.current.style.opacity = '0';
+        if (heroStatsRef.current) heroStatsRef.current.style.opacity = '0';
+        return;
+      }
+
+      const ratio = Math.min(1, Math.max(0, scrollY / (heroHeight * 0.65)));
+
+      if (heroMainRef.current) {
+        heroMainRef.current.style.opacity = String(Math.max(0, 1 - ratio * 1.35));
+        heroMainRef.current.style.transform = `translate3d(0, ${ratio * 32}px, 0)`;
+      }
+      if (heroStatsRef.current) {
+        heroStatsRef.current.style.opacity = String(Math.max(0, 1 - ratio * 1.6));
+        heroStatsRef.current.style.transform = `translate3d(0, ${ratio * 18}px, 0)`;
+      }
     };
 
-    updateHeroScroll();
-    window.addEventListener('scroll', updateHeroScroll, { passive: true });
-    window.addEventListener('resize', updateHeroScroll, { passive: true });
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(applyHeroVisual);
+        ticking = true;
+      }
+    };
+
+    applyHeroVisual();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', updateHeroScroll);
-      window.removeEventListener('resize', updateHeroScroll);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
     };
   }, []);
 
@@ -312,22 +335,9 @@ export default function HomePage() {
     year: 'numeric',
   }).format(new Date());
 
-  // Gaya fade-out & subtle parallax untuk konten hero saat di-scroll
-  const heroMainStyle: React.CSSProperties = {
-    opacity: Math.max(0, 1 - heroScrollProgress * 1.35),
-    transform: `translateY(${heroScrollProgress * 36}px) scale(${1 - heroScrollProgress * 0.04})`,
-    willChange: 'opacity, transform',
-  };
-
-  const heroStatsStyle: React.CSSProperties = {
-    opacity: Math.max(0, 1 - heroScrollProgress * 1.6),
-    transform: `translateY(${heroScrollProgress * 20}px)`,
-    willChange: 'opacity, transform',
-  };
-
   return (
     <div id="beranda" className="flex flex-col min-h-screen bg-[#F4F7FA] pb-24 md:pb-0">
-      {/* HERO FULL LAYAR (100dvh) DENGAN EFEK FADE SAAT SCROLL */}
+      {/* HERO FULL LAYAR (100dvh) DENGAN EFEK FADE GPU-ACCELERATED */}
       <section
         id="hero-section"
         ref={heroRef}
@@ -341,10 +351,10 @@ export default function HomePage() {
           }}
         />
 
-        {/* Area Tengah: Logo & Identitas Utama (Memudar & Turun Halus Saat Scroll) */}
+        {/* Area Tengah: Logo & Identitas Utama */}
         <div
-          style={heroMainStyle}
-          className="max-w-4xl mx-auto relative z-10 text-center my-auto py-6"
+          ref={heroMainRef}
+          className="max-w-4xl mx-auto relative z-10 text-center my-auto py-6 will-change-transform"
         >
           <div className="flex flex-col items-center">
             <div className="flex justify-center mb-6 animate-fade-up">
@@ -371,8 +381,8 @@ export default function HomePage() {
 
         {/* Area Bawah Hero: Ringkasan Angka Akademik */}
         <div
-          style={heroStatsStyle}
-          className="max-w-3xl w-full mx-auto relative z-10 pt-6 border-t border-white/15"
+          ref={heroStatsRef}
+          className="max-w-3xl w-full mx-auto relative z-10 pt-6 border-t border-white/15 will-change-transform"
         >
           <div className="grid grid-cols-3 divide-x divide-white/15 text-center">
             <div className="px-2">
@@ -534,6 +544,7 @@ export default function HomePage() {
                         <img
                           src={iconSrc}
                           alt={c.name}
+                          loading="lazy"
                           className="w-full h-full object-contain drop-shadow-[0_6px_12px_rgba(15,41,66,0.12)]"
                         />
                       </div>
