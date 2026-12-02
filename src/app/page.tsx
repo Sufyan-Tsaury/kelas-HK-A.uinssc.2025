@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import {
   BookOpen,
@@ -9,7 +9,6 @@ import {
   GraduationCap,
   Users,
   FileText,
-  Bell,
   CheckCircle2,
   Upload,
   Trash2,
@@ -118,6 +117,10 @@ export default function HomePage() {
   const [auth, setAuth] = useState<AuthSession | null>(null);
   const [activeSemester, setActiveSemester] = useState<number>(3);
 
+  // Scroll progress pada area hero (0 = puncak, 1 = keluar dari hero) untuk efek fade halus
+  const [heroScrollProgress, setHeroScrollProgress] = useState<number>(0);
+  const heroRef = useRef<HTMLElement | null>(null);
+
   // Selected Day on Winding Timeline (Default: Hari Ini)
   const [selectedTimelineDay, setSelectedTimelineDay] = useState<string>(todayName);
 
@@ -143,6 +146,23 @@ export default function HomePage() {
   useEffect(() => {
     selectedAnnouncementRef.current = selectedAnnouncement;
   }, [selectedAnnouncement]);
+
+  // Hitung progress scroll di dalam Hero untuk efek fade-out halus
+  useEffect(() => {
+    const updateHeroScroll = () => {
+      const heroHeight = heroRef.current?.offsetHeight || window.innerHeight || 700;
+      const ratio = Math.min(1, Math.max(0, window.scrollY / (heroHeight * 0.65)));
+      setHeroScrollProgress(ratio);
+    };
+
+    updateHeroScroll();
+    window.addEventListener('scroll', updateHeroScroll, { passive: true });
+    window.addEventListener('resize', updateHeroScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateHeroScroll);
+      window.removeEventListener('resize', updateHeroScroll);
+    };
+  }, []);
 
   // Mobile Back Button Guard
   useEffect(() => {
@@ -290,11 +310,25 @@ export default function HomePage() {
     year: 'numeric',
   }).format(new Date());
 
+  // Gaya fade-out & subtle parallax untuk konten hero saat di-scroll
+  const heroMainStyle: React.CSSProperties = {
+    opacity: Math.max(0, 1 - heroScrollProgress * 1.35),
+    transform: `translateY(${heroScrollProgress * 36}px) scale(${1 - heroScrollProgress * 0.04})`,
+    willChange: 'opacity, transform',
+  };
+
+  const heroStatsStyle: React.CSSProperties = {
+    opacity: Math.max(0, 1 - heroScrollProgress * 1.6),
+    transform: `translateY(${heroScrollProgress * 20}px)`,
+    willChange: 'opacity, transform',
+  };
+
   return (
     <div id="beranda" className="flex flex-col min-h-screen bg-[#F4F7FA] pb-24 md:pb-0">
-      {/* HERO FULL LAYAR (100dvh) MENYATU DENGAN TOP BAR TRANSPARAN */}
+      {/* HERO FULL LAYAR (100dvh) DENGAN EFEK FADE SAAT SCROLL */}
       <section
         id="hero-section"
+        ref={heroRef}
         className="relative overflow-hidden sscasn-hero-bg text-white -mt-16 sm:-mt-[72px] min-h-[100dvh] flex flex-col justify-between pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8"
       >
         <div
@@ -305,8 +339,11 @@ export default function HomePage() {
           }}
         />
 
-        {/* Area Tengah: Logo & Identitas Utama */}
-        <div className="max-w-4xl mx-auto relative z-10 text-center my-auto py-6">
+        {/* Area Tengah: Logo & Identitas Utama (Memudar & Turun Halus Saat Scroll) */}
+        <div
+          style={heroMainStyle}
+          className="max-w-4xl mx-auto relative z-10 text-center my-auto py-6"
+        >
           <div className="flex flex-col items-center">
             <div className="flex justify-center mb-6 animate-fade-up">
               <img
@@ -330,8 +367,11 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Area Bawah Hero: Ringkasan Angka Akademik Tanpa Kotak Berlapis */}
-        <div className="max-w-3xl w-full mx-auto relative z-10 pt-6 border-t border-white/15">
+        {/* Area Bawah Hero: Ringkasan Angka Akademik */}
+        <div
+          style={heroStatsStyle}
+          className="max-w-3xl w-full mx-auto relative z-10 pt-6 border-t border-white/15"
+        >
           <div className="grid grid-cols-3 divide-x divide-white/15 text-center">
             <div className="px-2">
               <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
