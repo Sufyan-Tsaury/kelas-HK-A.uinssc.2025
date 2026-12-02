@@ -44,7 +44,9 @@ export default function Navbar() {
   const [activeSemester, setActiveSemester] = useState<number>(3);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hasPjRole, setHasPjRole] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isPastHero, setIsPastHero] = useState(false);
+
+  const navRef = useRef<HTMLElement | null>(null);
 
   // Active nav section state (Scroll-Spy)
   const [activeSection, setActiveSection] = useState<string>('beranda');
@@ -69,17 +71,26 @@ export default function Navbar() {
     setMounted(true);
   }, []);
 
-  // Scroll-Spy & Transparent-to-Solid Elevation listener
+  // Scroll-Spy & Deteksi Akhir Area Hero Biru
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
-
-      if (isClickScrollingRef.current) return;
-
       if (pathname !== '/') {
+        setIsPastHero(true);
         setActiveSection('');
         return;
       }
+
+      const heroEl = document.getElementById('hero-section');
+      const navHeight = navRef.current?.offsetHeight || 72;
+
+      if (heroEl) {
+        const heroBottom = heroEl.getBoundingClientRect().bottom;
+        setIsPastHero(heroBottom <= navHeight);
+      } else {
+        setIsPastHero(window.scrollY > window.innerHeight - navHeight);
+      }
+
+      if (isClickScrollingRef.current) return;
 
       if (window.scrollY < 180) {
         setActiveSection('beranda');
@@ -93,7 +104,7 @@ export default function Navbar() {
         return;
       }
 
-      const triggerLine = 160;
+      const triggerLine = navHeight + 88;
       let current = 'beranda';
 
       for (const sec of NAV_SECTIONS) {
@@ -112,8 +123,10 @@ export default function Navbar() {
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
       if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
     };
   }, [pathname]);
@@ -228,10 +241,22 @@ export default function Navbar() {
     return null;
   }
 
-  // Transparan menyatu di atas Hero saat di halaman beranda dan belum di-scroll
-  const isTransparentTop = pathname === '/' && !isScrolled;
+  // Transparan selama area hero biru masih terlihat di belakang navbar
+  const isTransparentTop = pathname === '/' && !isPastHero;
 
-  // Menentukan tab aktif pada 5 item Mobile Curved Bottom Bar
+  // Class tombol portal yang konsisten bentuk & ukurannya di kedua state
+  const portalButtonClass = `inline-flex items-center justify-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+    isTransparentTop
+      ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
+      : 'bg-[#1D70B8] text-white hover:bg-[#155996]'
+  }`;
+
+  const iconActionClass = `w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
+    isTransparentTop
+      ? 'border-white/25 text-white hover:bg-white/10'
+      : 'border-slate-200 text-slate-600 hover:text-[#1D70B8] hover:border-[#1D70B8]/40'
+  }`;
+
   const getActiveBottomIndex = () => {
     if (pathname === '/') {
       if (activeSection === 'jadwal' || activeSection === 'jadwal-seminggu') return 1;
@@ -303,8 +328,7 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 no-print">
-      {/* TOP BAR MINIMALIS (Tanpa menu Presensi untuk mahasiswa biasa) */}
+    <header ref={navRef} className="sticky top-0 z-40 no-print">
       <nav
         className={`transition-all duration-300 ${
           isTransparentTop
@@ -324,7 +348,7 @@ export default function Navbar() {
               <img
                 src="/logo.png"
                 alt="Logo HK A 2025"
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform flex-shrink-0 drop-shadow-sm"
+                className="w-9 h-9 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform flex-shrink-0"
               />
               <div>
                 <span
@@ -346,7 +370,7 @@ export default function Navbar() {
               </div>
             </button>
 
-            {/* Tengah: Menu Navigasi Desktop Bersih */}
+            {/* Tengah: Menu Navigasi Desktop */}
             <div className="hidden lg:flex items-center space-x-7">
               {NAV_SECTIONS.map((item) => {
                 const isActive = pathname === '/' && activeSection === item.id;
@@ -368,7 +392,7 @@ export default function Navbar() {
                     <span>{item.label}</span>
                     {isActive && (
                       <span
-                        className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full ${
+                        className={`absolute left-0 right-0 -bottom-0.5 h-[2px] ${
                           isTransparentTop ? 'bg-[#7DD3FC]' : 'bg-[#1D70B8]'
                         }`}
                       />
@@ -378,22 +402,18 @@ export default function Navbar() {
               })}
             </div>
 
-            {/* Kanan: Semester + Tombol Khusus PJ / Admin + Akun */}
+            {/* Kanan: Semester + Tombol Portal Sinkron + Akun */}
             <div className="hidden md:flex items-center space-x-4 flex-shrink-0">
               <div
                 className={`hidden xl:flex items-center space-x-2.5 pr-3 border-r ${
                   isTransparentTop ? 'border-white/20' : 'border-slate-200/80'
                 }`}
               >
-                <div
-                  className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                    isTransparentTop
-                      ? 'bg-white/15 text-sky-200'
-                      : 'bg-[#EBF5FF] text-[#1D70B8]'
+                <GraduationCap
+                  className={`w-4 h-4 shrink-0 ${
+                    isTransparentTop ? 'text-sky-200' : 'text-[#1D70B8]'
                   }`}
-                >
-                  <GraduationCap className="w-4 h-4" />
-                </div>
+                />
                 <div className="leading-tight">
                   <span
                     className={`block text-[10px] font-medium ${
@@ -415,34 +435,19 @@ export default function Navbar() {
               {auth ? (
                 <div className="flex items-center space-x-2.5">
                   {auth.role === 'ADMIN' && (
-                    <Link
-                      href="/admin"
-                      className={`flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-bold shadow-2xs transition-all ${
-                        isTransparentTop
-                          ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
-                          : 'btn-sscasn-primary'
-                      }`}
-                    >
+                    <Link href="/admin" className={portalButtonClass}>
                       <ShieldCheck className="w-3.5 h-3.5" />
                       <span>Portal Admin</span>
                     </Link>
                   )}
 
                   {auth.role !== 'ADMIN' && hasPjRole && (
-                    <Link
-                      href="/pj"
-                      className={`flex items-center space-x-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all ${
-                        isTransparentTop
-                          ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
-                          : 'btn-sscasn-primary'
-                      }`}
-                    >
+                    <Link href="/pj" className={portalButtonClass}>
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Portal PJ</span>
                     </Link>
                   )}
 
-                  {/* User Info & Clean Icon Actions */}
                   <div
                     className={`flex items-center space-x-2 ${
                       auth.role === 'ADMIN' || hasPjRole
@@ -473,11 +478,7 @@ export default function Navbar() {
                       onClick={() => setShowSettingsModal(true)}
                       title="Pengaturan Akun"
                       aria-label="Pengaturan Akun"
-                      className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
-                        isTransparentTop
-                          ? 'border-white/25 text-white hover:bg-white/15'
-                          : 'border-slate-200 text-slate-600 hover:text-[#1D70B8] hover:border-[#1D70B8]/40'
-                      }`}
+                      className={iconActionClass}
                     >
                       <Settings className="w-3.5 h-3.5" />
                     </button>
@@ -486,9 +487,9 @@ export default function Navbar() {
                       onClick={handleLogout}
                       title="Keluar / Logout"
                       aria-label="Keluar dari akun"
-                      className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
+                      className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
                         isTransparentTop
-                          ? 'border-white/25 text-white hover:bg-rose-500/30 hover:border-rose-300'
+                          ? 'border-white/25 text-white hover:bg-rose-500/25 hover:border-rose-300'
                           : 'border-slate-200 text-slate-600 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50'
                       }`}
                     >
@@ -497,31 +498,24 @@ export default function Navbar() {
                   </div>
                 </div>
               ) : (
-                <Link
-                  href="/login"
-                  className={`flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-bold shadow-2xs transition-all ${
-                    isTransparentTop
-                      ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
-                      : 'btn-sscasn-primary'
-                  }`}
-                >
+                <Link href="/login" className={portalButtonClass}>
                   <LogIn className="w-3.5 h-3.5" />
                   <span>Masuk Portal</span>
                 </Link>
               )}
             </div>
 
-            {/* Mobile Topbar Right: Ringkas Hanya Nama Panggilan + Tombol Drawer */}
-            <div className="flex lg:hidden items-center space-x-2">
+            {/* Mobile Topbar Right: Teks Nama Bersih + Tombol Drawer */}
+            <div className="flex lg:hidden items-center space-x-2.5">
               {auth && (
                 <button
                   type="button"
                   onClick={() => setShowSettingsModal(true)}
                   title="Atur Nama Panggilan"
-                  className={`md:hidden text-xs font-bold px-3 py-1.5 rounded-full min-h-[34px] transition-colors ${
+                  className={`md:hidden text-xs font-bold px-2 py-1.5 transition-colors ${
                     isTransparentTop
-                      ? 'bg-white/15 text-white hover:bg-white/25'
-                      : 'bg-[#EBF5FF] text-[#1D70B8] hover:bg-sky-100'
+                      ? 'text-white hover:text-sky-200'
+                      : 'text-[#1D70B8] hover:text-[#0B3B66]'
                   }`}
                 >
                   {displayedNickname || (auth.name || 'User').split(' ')[0]}
@@ -530,11 +524,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(true)}
-                className={`w-9 h-9 rounded-full border transition-colors flex items-center justify-center ${
-                  isTransparentTop
-                    ? 'border-white/25 text-white hover:bg-white/15'
-                    : 'border-slate-200 text-[#0F2942] hover:bg-slate-50'
-                }`}
+                className={iconActionClass}
                 aria-label="Buka Menu Navigasi"
                 title="Buka Menu"
               >
@@ -544,24 +534,20 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* FLOATING CURVED BOTTOM NAVIGATION BAR (SESUAI REFERENSI GAMBAR) */}
+        {/* FLOATING CURVED BOTTOM NAVIGATION BAR */}
         {mounted && !pathname?.startsWith('/login') && createPortal(
           <nav
             aria-label="Navigasi Bawah Mobile"
             className="md:hidden fixed bottom-3 inset-x-3 z-40 no-print pointer-events-none flex justify-center"
           >
             <div className="pointer-events-auto relative w-full max-w-md h-[68px]">
-              {/* Pill Bar Putih dengan Bayangan Lembut */}
               <div className="absolute inset-0 bg-white rounded-[26px] shadow-[0_10px_30px_rgba(15,41,66,0.14)] border border-slate-200/80" />
 
-              {/* Indikator Lekukan Cembung & Lingkaran Ikon Aktif yang Bergerak */}
               <div
                 className="absolute top-0 bottom-0 w-1/5 transition-transform duration-300 ease-out pointer-events-none flex justify-center"
                 style={{ transform: `translateX(${activeBottomIndex * 100}%)` }}
               >
-                {/* Lengkungan Putih Cembung di Atas Bar */}
                 <div className="relative -top-5 w-16 h-16 rounded-full bg-white shadow-[0_-6px_14px_rgba(15,41,66,0.06)] flex items-center justify-center">
-                  {/* Lingkaran Biru Solid Tempat Ikon Aktif */}
                   <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#2B7CE9] to-[#1D70B8] shadow-[0_6px_14px_rgba(29,112,184,0.38)] flex items-center justify-center text-white">
                     {React.createElement(bottomNavItems[activeBottomIndex].icon, {
                       className: 'w-5 h-5 stroke-[2.2]',
@@ -570,7 +556,6 @@ export default function Navbar() {
                 </div>
               </div>
 
-              {/* 5 Tombol Item Navigasi */}
               <div className="relative z-10 grid grid-cols-5 h-full">
                 {bottomNavItems.map((item, idx) => {
                   const IconComp = item.icon;
@@ -582,7 +567,6 @@ export default function Navbar() {
                       onClick={item.onClick}
                       className="flex flex-col items-center justify-end pb-2.5 focus:outline-none select-none"
                     >
-                      {/* Ikon Normal (Disembunyikan saat aktif karena digantikan lingkaran melayang di atas) */}
                       <div
                         className={`mb-1 transition-all duration-200 ${
                           isActive
@@ -636,7 +620,7 @@ export default function Navbar() {
                     type="button"
                     onClick={() => setIsMobileMenuOpen(false)}
                     aria-label="Tutup Menu Navigasi"
-                    className="btn-sscasn-secondary min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl text-slate-600"
+                    className="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -645,7 +629,7 @@ export default function Navbar() {
                 {auth && (
                   <div className="my-3.5 p-3.5 rounded-2xl bg-gradient-to-r from-[#0B3B66] to-[#1D70B8] text-white flex items-center justify-between shadow-sm">
                     <div className="flex items-center space-x-2.5 overflow-hidden">
-                      <div className="w-9 h-9 rounded-xl bg-white text-[#1D70B8] font-extrabold text-xs flex items-center justify-center shadow-2xs shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-white text-[#1D70B8] font-extrabold text-xs flex items-center justify-center shrink-0">
                         {auth.name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase()}
                       </div>
                       <div className="truncate">
@@ -657,7 +641,7 @@ export default function Navbar() {
                         </p>
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white text-[#0B3B66] shrink-0">
+                    <span className="text-[10px] font-bold text-sky-100 shrink-0">
                       {auth.role === 'ADMIN' ? 'Admin' : (hasPjRole ? 'PJ' : 'Mhs')}
                     </span>
                   </div>
@@ -682,9 +666,9 @@ export default function Navbar() {
                         key={item.id}
                         type="button"
                         onClick={() => scrollToSection(item.id)}
-                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all text-left ${
+                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all text-left ${
                           isActive
-                            ? 'bg-white text-[#1D70B8] font-bold border border-[#D0E4F7] shadow-2xs'
+                            ? 'bg-white text-[#1D70B8] font-bold border border-slate-200'
                             : 'text-slate-700 hover:bg-white'
                         }`}
                       >
@@ -704,9 +688,9 @@ export default function Navbar() {
                       href="/pj"
                       replace
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all ${
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                         pathname === '/pj'
-                          ? 'bg-white text-[#1D70B8] font-bold border border-[#D0E4F7] shadow-2xs'
+                          ? 'bg-white text-[#1D70B8] font-bold border border-slate-200'
                           : 'text-slate-700 hover:bg-white'
                       }`}
                     >
@@ -723,7 +707,7 @@ export default function Navbar() {
                       href="/admin"
                       replace
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#0F2942] hover:bg-white"
+                      className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#0F2942] hover:bg-white"
                     >
                       <div className="flex items-center space-x-3">
                         <ShieldCheck className="w-4 h-4 text-[#1D70B8]" />
@@ -740,7 +724,7 @@ export default function Navbar() {
                         setIsMobileMenuOpen(false);
                         setShowSettingsModal(true);
                       }}
-                      className="flex items-center justify-between w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#0F2942] hover:bg-white text-left transition-all"
+                      className="flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#0F2942] hover:bg-white text-left transition-all"
                     >
                       <div className="flex items-center space-x-3">
                         <Settings className="w-4 h-4 text-[#1D70B8]" />
@@ -763,7 +747,7 @@ export default function Navbar() {
                       handleLogout();
                       setIsMobileMenuOpen(false);
                     }}
-                    className="w-full flex items-center justify-center space-x-2 py-2.5 px-3 rounded-2xl bg-[#FFF1F2] hover:bg-rose-100 text-[#E11D48] border border-rose-200 text-xs font-bold transition-colors"
+                    className="w-full flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#E11D48] text-xs font-bold transition-colors"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>Keluar dari Akun</span>
@@ -773,7 +757,7 @@ export default function Navbar() {
                     href="/login"
                     replace
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="btn-sscasn-primary flex items-center justify-center space-x-2 w-full py-3 rounded-2xl text-xs font-bold"
+                    className="flex items-center justify-center space-x-2 w-full py-3 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold transition-colors"
                   >
                     <LogIn className="w-4 h-4" />
                     <span>Masuk Portal</span>
@@ -785,7 +769,7 @@ export default function Navbar() {
           document.body
         )}
 
-        {/* POP-UP MODAL PENGATURAN AKUN (NICKNAME & PIN) */}
+        {/* POP-UP MODAL PENGATURAN AKUN */}
         <ModalDialog
           open={mounted && showSettingsModal && Boolean(auth)}
           onClose={() => {
@@ -799,7 +783,7 @@ export default function Navbar() {
             <div className="overflow-y-auto flex-1">
               <div className="p-4 sm:p-5 sscasn-hero-bg text-white flex items-center justify-between">
                 <div className="flex items-center space-x-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-white text-[#1D70B8] flex items-center justify-center shadow-xs">
+                  <div className="w-9 h-9 rounded-xl bg-white text-[#1D70B8] flex items-center justify-center">
                     <Settings className="w-4 h-4" />
                   </div>
                   <div>
@@ -858,7 +842,7 @@ export default function Navbar() {
                     }`}
                   >
                     <User className="w-3.5 h-3.5" />
-                    <span>Nama Badge HP</span>
+                    <span>Nama Panggilan</span>
                   </button>
                   {auth.nim && (
                     <button
@@ -885,20 +869,16 @@ export default function Navbar() {
                   <form onSubmit={handleSaveNickname} className="space-y-4">
                     <div>
                       <span className="block text-[11px] font-bold text-slate-600 mb-1">
-                        Nama Lengkap (Tetap Digunakan di Profil & Sidebar):
+                        Nama Lengkap:
                       </span>
                       <p className="text-xs font-bold text-[#0F2942] bg-[#F4F7FA] p-2.5 rounded-xl border border-slate-200">
                         {auth.name}
                       </p>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-[#EBF5FF] text-[#0B3B66] border border-[#D0E4F7] text-[11px] leading-relaxed">
-                      <strong>Catatan:</strong> Pilihan nama di bawah hanya tampil pada <strong>badge Navbar HP</strong> agar hemat ruang. Di dalam <strong>sidebar menu</strong> dan <strong>desktop</strong> tetap nama lengkap resmi Anda.
-                    </div>
-
                     <div>
                       <span className="block text-[11px] font-bold text-slate-600 mb-1.5">
-                        Pilih Kata Nama untuk Badge Navbar HP:
+                        Pilih Kata Nama:
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {(auth.name || '')
@@ -912,9 +892,9 @@ export default function Navbar() {
                                 key={idx}
                                 type="button"
                                 onClick={() => setNicknameInput(word)}
-                                className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+                                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                                   isSelected
-                                    ? 'bg-[#1D70B8] text-white shadow-xs'
+                                    ? 'bg-[#1D70B8] text-white'
                                     : 'bg-[#F4F7FA] text-slate-700 border border-slate-200 hover:border-[#1D70B8]'
                                 }`}
                               >
@@ -943,26 +923,17 @@ export default function Navbar() {
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-[#F4F7FA] border border-slate-200 flex items-center justify-between">
-                      <span className="text-xs font-medium text-slate-600">
-                        Pratinjau Badge Navbar:
-                      </span>
-                      <span className="bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] text-xs font-bold px-3 py-1 rounded-full">
-                        {nicknameInput.trim() || 'Nama'}
-                      </span>
-                    </div>
-
                     <div className="pt-2 flex items-center justify-end space-x-2.5">
                       <button
                         type="button"
                         onClick={() => setShowSettingsModal(false)}
-                        className="btn-sscasn-secondary px-4 py-2 rounded-full text-xs font-bold"
+                        className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#0F2942]"
                       >
                         Batal
                       </button>
                       <button
                         type="submit"
-                        className="btn-sscasn-primary px-5 py-2 rounded-full text-xs font-bold"
+                        className="px-5 py-2 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold"
                       >
                         Simpan Nama
                       </button>
@@ -1028,13 +999,13 @@ export default function Navbar() {
                       <button
                         type="button"
                         onClick={() => setShowSettingsModal(false)}
-                        className="btn-sscasn-secondary px-4 py-2 rounded-full text-xs font-bold"
+                        className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#0F2942]"
                       >
                         Batal
                       </button>
                       <button
                         type="submit"
-                        className="btn-sscasn-primary px-5 py-2 rounded-full text-xs font-bold"
+                        className="px-5 py-2 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold"
                       >
                         Simpan PIN
                       </button>
