@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { PhoneCall, MapPin, ShieldCheck, KeyRound, Users, BookOpen, ArrowUpRight } from 'lucide-react';
 
+
 export default function Footer() {
   const pathname = usePathname();
   const currentYear = new Date().getFullYear();
