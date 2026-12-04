@@ -1,362 +1,92 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
+@layer base {
+  :root {
+    --font-heading: var(--font-outfit), 'Outfit', sans-serif;
+    --font-body: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
 
-:root {
-  --primary-sscasn: #1D70B8;
-  --primary-hover: #155A96;
-  --primary-dark: #0B3B66;
-  --primary-navy: #0F2942;
-  --primary-soft: #EBF5FF;
-  --surface-bg: #F4F7FA;
-  --card-border: #E2E8F0;
-  --accent-cyan: #0EA5E9;
-  --accent-danger: #E11D48;
-}
-
-body {
-  color: #0F2942;
-  background-color: #F4F7FA;
-  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-tap-highlight-color: transparent !important;
-}
-
-*, *::before, *::after, html, body, button, a, div, span, input, select, textarea {
-  -webkit-tap-highlight-color: transparent !important;
-  -webkit-touch-callout: none;
-}
-
-:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2.5px solid #1D70B8 !important;
-  outline-offset: 2px !important;
-}
-
-/* Native <dialog> modal scroll containment & backdrop */
-dialog:modal {
-  overscroll-behavior: contain;
-  margin: auto;
-  border: none;
-  padding: 0;
-  background: transparent;
-  max-width: calc(100vw - 1.5rem);
-  max-height: calc(100dvh - 1.5rem);
-}
-
-dialog::backdrop {
-  background: rgba(15, 41, 66, 0.55);
-  backdrop-filter: blur(4px);
-  overflow: hidden;
-  overscroll-behavior: contain;
-}
-
-/* =========================================================
-   KOMPONEN UI KHAS SSCASN BKN (CLEAN CARD, PILL & BUTTONS)
-   ========================================================= */
-
-/* Kartu Putih Bersih dengan Sudut Membulat & Bayangan Halus */
-.sscasn-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 1rem;
-  box-shadow: 0 4px 20px -2px rgba(15, 41, 66, 0.05), 0 1px 3px 0 rgba(15, 41, 66, 0.03);
-}
-
-/* Kartu Profil Atas dengan Garis Aksen Gradasi Biru di Bagian Atas */
-.sscasn-profile-card {
-  position: relative;
-  overflow: hidden;
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 1rem;
-  box-shadow: 0 4px 20px -2px rgba(15, 41, 66, 0.05);
-}
-
-.sscasn-profile-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background: linear-gradient(90deg, #1D70B8 0%, #38BDF8 100%);
-}
-
-/* Tombol Utama Biru SSCASN */
-.btn-sscasn-primary,
-.btn-3d-bronze {
-  background-color: #1D70B8;
-  color: #FFFFFF;
-  border: 1px solid #1D70B8;
-  border-radius: 0.625rem;
-  font-weight: 600;
-  box-shadow: 0 2px 6px -1px rgba(29, 112, 184, 0.28);
-  transition: background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
-}
-
-.btn-sscasn-primary:hover,
-.btn-3d-bronze:hover {
-  background-color: #155A96;
-  border-color: #155A96;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px -1px rgba(29, 112, 184, 0.35);
-}
-
-.btn-sscasn-primary:active,
-.btn-3d-bronze:active {
-  transform: translateY(0);
-}
-
-/* Tombol Sekunder / Putih Bersih */
-.btn-sscasn-secondary,
-.btn-3d-cream {
-  background-color: #FFFFFF;
-  color: #1D70B8;
-  border: 1px solid #CBD5E1;
-  border-radius: 0.625rem;
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(15, 41, 66, 0.04);
-  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
-}
-
-.btn-sscasn-secondary:hover,
-.btn-3d-cream:hover {
-  background-color: #F0F7FF;
-  border-color: #93C5FD;
-  transform: translateY(-1px);
-}
-
-/* Tile Kartu Bersih (Kompatibel dengan kelas lama) */
-.tile-3d-cream {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 1rem;
-  box-shadow: 0 2px 10px -2px rgba(15, 41, 66, 0.04);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-}
-
-.tile-3d-cream:hover {
-  transform: translateY(-2px);
-  border-color: #93C5FD;
-  box-shadow: 0 10px 24px -6px rgba(29, 112, 184, 0.12);
-}
-
-.tile-3d-bronze {
-  background: linear-gradient(135deg, #0E4D8B 0%, #1D70B8 100%);
-  color: #FFFFFF;
-  border: 1px solid #2582D4;
-  border-radius: 1rem;
-  box-shadow: 0 8px 20px -6px rgba(14, 77, 139, 0.35);
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
-}
-
-.tile-3d-bronze:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px -6px rgba(14, 77, 139, 0.42);
-}
-
-/* Hero Banner Biru Gradasi Halus ala Portal SSCASN */
-.sscasn-hero-bg,
-.pattern-bg {
-  background: linear-gradient(125deg, #0A3D6E 0%, #1663A8 55%, #1E7AC9 100%);
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.08) 1.2px, transparent 1.2px),
-    linear-gradient(125deg, #0A3D6E 0%, #1663A8 55%, #1E7AC9 100%);
-  background-size: 26px 26px, 100% 100%;
-}
-
-.pattern-light {
-  background-color: #F4F7FA;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  letter-spacing: -0.02em;
-}
-
-/* Stagger animation utilities */
-.animate-fade-up {
-  animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.animate-fade-in {
-  animation: fade-in 0.4s ease-out both;
-}
-.delay-100 { animation-delay: 100ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-.delay-400 { animation-delay: 400ms; }
-.delay-500 { animation-delay: 500ms; }
-.delay-600 { animation-delay: 600ms; }
-
-/* Custom Scrollbar Bersih */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-::-webkit-scrollbar-track {
-  background: #EDF2F7;
-}
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #1D70B8;
-}
-
-/* Print Page Descriptor (Root Level, W3C Compliant without !important) */
-@page {
-  size: A4 portrait;
-  margin: 8mm 10mm 8mm 10mm;
-}
-
-/* Print Styling for Official Attendance Sheets (Strict A4 Portrait) */
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 8mm 10mm 8mm 10mm;
+    --brand-navy: #0F2942;
+    --brand-royal: #0B3B66;
+    --brand-blue: #1D70B8;
+    --brand-sky: #2B7CE9;
+    --surface-canvas: #F4F7FA;
   }
 
-  body.print-sheet-active > *:not(#printable-attendance-sheet-wrapper) {
-    display: none !important;
-    visibility: hidden !important;
-  }
-
-  html, body {
-    background: #ffffff !important;
-    color: #000000 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100% !important;
-    height: auto !important;
-    overflow: visible !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  .no-print,
-  nav,
-  header,
-  footer,
-  aside {
-    display: none !important;
-  }
-
-  main {
-    margin: 0 !important;
-    padding: 0 !important;
-    display: block !important;
-    overflow: visible !important;
-  }
-
-  #printable-attendance-sheet-wrapper {
-    position: static !important;
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    backdrop-filter: none !important;
-    overflow: visible !important;
-    inset: auto !important;
-    z-index: auto !important;
-  }
-
-  #printable-attendance-sheet {
-    position: static !important;
-    display: block !important;
-    width: 190mm !important;
-    max-width: 190mm !important;
-    min-width: 0 !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    box-shadow: none !important;
-    border: none !important;
-    border-radius: 0 !important;
-    overflow: visible !important;
-    box-sizing: border-box !important;
-  }
-
-  table {
-    border-collapse: collapse !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    page-break-inside: auto !important;
-  }
-
-  thead {
-    display: table-header-group !important;
-  }
-
-  tr {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-
-  th, td {
-    border: 1px solid #292524 !important;
-    padding: 3px 5px !important;
-    font-size: 8.5pt !important;
-    line-height: 1.25 !important;
-    color: #000000 !important;
-  }
-
-  th {
-    background-color: #f5f5f4 !important;
-    font-weight: 700 !important;
-    text-transform: uppercase !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  .signature-block {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-    margin-top: 1.2rem !important;
-  }
-}
-
-@keyframes floatUp {
-  0% {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(0.8);
-  }
-  50% {
-    opacity: 1;
-    transform: translate(-50%, -100px) scale(1.2);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -200px) scale(1.4);
-  }
-}
-
-@media print {
-  @page {
-    size: A4 portrait !important;
-    margin: 12mm 14mm;
-  }
-
-  html,
   body {
-    width: 210mm !important;
-    max-width: 210mm !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+    font-family: var(--font-body);
+    background-color: var(--surface-canvas);
+    color: var(--brand-navy);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Paksa semua pembungkus tabel/kontainer agar tidak melebar keluar batas A4 Portrait */
-  .print-container,
-  table {
-    width: 100% !important;
-    max-width: 100% !important;
-    table-layout: fixed;
+  h1, h2, h3, .font-display {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Latar Hero Biru dengan Tekstur Pola Halus & Gradasi Atmosferik */
+.sscasn-hero-bg {
+  background-color: #0B3B66;
+  background-image:
+    radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.22), transparent 52%),
+    radial-gradient(circle at 15% 85%, rgba(29, 112, 184, 0.35), transparent 55%),
+    linear-gradient(145deg, rgba(9, 36, 64, 0.96) 0%, rgba(11, 59, 102, 0.92) 52%, rgba(22, 92, 158, 0.90) 100%);
+}
+
+/* Tekstur Permukaan & Elevasi Kartu */
+.surface-card {
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid rgba(203, 213, 225, 0.65);
+  box-shadow: 0 10px 30px rgba(15, 41, 66, 0.045);
+}
+
+.surface-card-interactive {
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid rgba(203, 213, 225, 0.65);
+  box-shadow: 0 10px 30px rgba(15, 41, 66, 0.045);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+
+.surface-card-interactive:hover {
+  transform: translateY(-4px);
+  border-color: rgba(29, 112, 184, 0.35);
+  box-shadow: 0 18px 38px rgba(15, 41, 66, 0.09);
+}
+
+/* Animasi Masuk Halus pada Hero */
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpSoft 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+/* Utilitas Cetak */
+@media print {
+  .no-print {
+    display: none !important;
   }
 }
