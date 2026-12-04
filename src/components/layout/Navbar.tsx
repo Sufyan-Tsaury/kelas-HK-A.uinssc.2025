@@ -275,19 +275,19 @@ export default function Navbar() {
     navPhase === 'TOP_TRANSPARENT' && pathname === '/'
       ? 'bg-transparent border-b border-transparent'
       : navPhase === 'HERO_BLUR' && pathname === '/'
-      ? 'bg-[#0B3B66]/85 backdrop-blur-sm border-b border-white/15 shadow-[0_4px_16px_rgba(7,26,48,0.18)]'
-      : 'bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-[0_2px_12px_rgba(15,41,66,0.05)]';
+      ? 'bg-[#092B4E]/85 backdrop-blur-md border-b border-white/15 shadow-[0_8px_24px_rgba(7,26,48,0.18)]'
+      : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_9px_27px_rgba(15,41,66,0.045)]';
 
-  const portalButtonClass = `inline-flex items-center justify-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+  const portalButtonClass = `inline-flex items-center justify-center space-x-1.5 px-5 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 ${
     isHeroTheme
-      ? 'bg-white text-[#1D70B8] hover:bg-sky-50'
-      : 'bg-[#1D70B8] text-white hover:bg-[#155996]'
+      ? 'bg-white text-[#1D70B8] hover:bg-sky-50 shadow-[0_4px_14px_rgba(0,0,0,0.12)]'
+      : 'bg-[#1D70B8] text-white hover:bg-[#155996] shadow-[0_4px_14px_rgba(29,112,184,0.28)]'
   }`;
 
-  const iconActionClass = `w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
+  const iconActionClass = `w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
     isHeroTheme
       ? 'border-white/25 text-white hover:bg-white/10'
-      : 'border-slate-200 text-slate-600 hover:text-[#1D70B8] hover:border-[#1D70B8]/40'
+      : 'border-slate-200 text-slate-600 hover:text-[#1D70B8] hover:border-[#1D70B8]/40 hover:bg-sky-50/50'
   }`;
 
   const getActiveBottomIndex = () => {
@@ -367,12 +367,12 @@ export default function Navbar() {
         aria-label="Utama"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-[72px] gap-4">
+          <div className="flex items-center justify-between h-16 sm:h-[76px] gap-4">
             {/* Kiri: Brand Logo & Title */}
             <button
               type="button"
               onClick={() => scrollToSection('beranda')}
-              className="flex items-center space-x-3 group flex-shrink-0 text-left"
+              className="flex items-center space-x-3 group flex-shrink-0 text-left whitespace-nowrap"
             >
               <img
                 src="/logo.png"
@@ -381,7 +381,7 @@ export default function Navbar() {
               />
               <div>
                 <span
-                  className={`block font-extrabold text-base sm:text-[17px] tracking-tight leading-none transition-colors ${
+                  className={`font-display block font-bold text-base sm:text-[18px] tracking-tight leading-none transition-colors ${
                     isHeroTheme
                       ? 'text-white group-hover:text-sky-200'
                       : 'text-[#0F2942] group-hover:text-[#1D70B8]'
@@ -390,7 +390,7 @@ export default function Navbar() {
                   HK A 2025
                 </span>
                 <p
-                  className={`text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold mt-1 line-clamp-1 transition-colors ${
+                  className={`text-[10px] sm:text-[11px] uppercase tracking-[0.08em] font-semibold mt-1 line-clamp-1 transition-colors ${
                     isHeroTheme ? 'text-sky-200/85' : 'text-slate-400'
                   }`}
                 >
@@ -400,7 +400,7 @@ export default function Navbar() {
             </button>
 
             {/* Tengah: Menu Navigasi Desktop */}
-            <div className="hidden lg:flex items-center space-x-7">
+            <div className="hidden lg:flex items-center space-x-5 xl:space-x-7">
               {NAV_SECTIONS.map((item) => {
                 const isActive = pathname === '/' && activeSection === item.id;
                 return (
@@ -408,7 +408,7 @@ export default function Navbar() {
                     key={item.id}
                     type="button"
                     onClick={() => scrollToSection(item.id)}
-                    className={`relative py-1.5 text-[13px] transition-colors ${
+                    className={`relative py-1.5 text-[13.5px] whitespace-nowrap transition-colors ${
                       isHeroTheme
                         ? isActive
                           ? 'text-white font-bold'
@@ -421,7 +421,7 @@ export default function Navbar() {
                     <span>{item.label}</span>
                     {isActive && (
                       <span
-                        className={`absolute left-0 right-0 -bottom-0.5 h-[2px] ${
+                        className={`absolute left-0 right-0 -bottom-0.5 h-[2.5px] rounded-full ${
                           isHeroTheme ? 'bg-[#7DD3FC]' : 'bg-[#1D70B8]'
                         }`}
                       />
@@ -432,9 +432,9 @@ export default function Navbar() {
             </div>
 
             {/* Kanan: Semester + Tombol Portal Sinkron + Akun */}
-            <div className="hidden md:flex items-center space-x-4 flex-shrink-0">
+            <div className="hidden md:flex items-center space-x-3.5 flex-shrink-0">
               <div
-                className={`hidden xl:flex items-center space-x-2.5 pr-3 border-r ${
+                className={`hidden 2xl:flex items-center space-x-2.5 pr-3.5 border-r whitespace-nowrap ${
                   isHeroTheme ? 'border-white/20' : 'border-slate-200/80'
                 }`}
               >
@@ -445,7 +445,7 @@ export default function Navbar() {
                 />
                 <div className="leading-tight">
                   <span
-                    className={`block text-[10px] font-medium ${
+                    className={`block text-[10px] uppercase tracking-[0.06em] font-semibold ${
                       isHeroTheme ? 'text-sky-200/80' : 'text-slate-400'
                     }`}
                   >
@@ -462,17 +462,17 @@ export default function Navbar() {
               </div>
 
               {auth ? (
-                <div className="flex items-center space-x-2.5">
+                <div className="flex items-center space-x-2.5 whitespace-nowrap">
                   {auth.role === 'ADMIN' && (
                     <Link href="/admin" className={portalButtonClass}>
-                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                       <span>Portal Admin</span>
                     </Link>
                   )}
 
                   {auth.role !== 'ADMIN' && hasPjRole && (
                     <Link href="/pj" className={portalButtonClass}>
-                      <Sparkles className="w-3.5 h-3.5" />
+                      <Sparkles className="w-3.5 h-3.5 shrink-0" />
                       <span>Portal PJ</span>
                     </Link>
                   )}
@@ -516,7 +516,7 @@ export default function Navbar() {
                       onClick={handleLogout}
                       title="Keluar / Logout"
                       aria-label="Keluar dari akun"
-                      className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
+                      className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors shrink-0 ${
                         isHeroTheme
                           ? 'border-white/25 text-white hover:bg-rose-500/25 hover:border-rose-300'
                           : 'border-slate-200 text-slate-600 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50'
@@ -528,7 +528,7 @@ export default function Navbar() {
                 </div>
               ) : (
                 <Link href="/login" className={portalButtonClass}>
-                  <LogIn className="w-3.5 h-3.5" />
+                  <LogIn className="w-3.5 h-3.5 shrink-0" />
                   <span>Masuk Portal</span>
                 </Link>
               )}
@@ -541,10 +541,10 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setShowSettingsModal(true)}
                   title="Atur Nama Panggilan"
-                  className={`md:hidden text-xs font-bold px-2 py-1.5 transition-colors ${
+                  className={`md:hidden text-xs font-bold px-2.5 py-1.5 rounded-full whitespace-nowrap transition-colors ${
                     isHeroTheme
-                      ? 'text-white hover:text-sky-200'
-                      : 'text-[#1D70B8] hover:text-[#0B3B66]'
+                      ? 'text-white hover:bg-white/10'
+                      : 'text-[#1D70B8] hover:bg-sky-50'
                   }`}
                 >
                   {displayedNickname || (auth.name || 'User').split(' ')[0]}
@@ -632,13 +632,13 @@ export default function Navbar() {
               onClick={() => setIsMobileMenuOpen(false)}
             />
 
-            <div className="relative z-10 w-72 sm:w-80 max-w-[84vw] h-full bg-[#F4F7FA] shadow-2xl rounded-l-3xl p-5 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200 border-l border-slate-200">
+            <div className="relative z-10 w-72 sm:w-80 max-w-[84vw] h-full bg-[#F4F7FA] shadow-2xl rounded-l-[24px] p-5 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200 border-l border-slate-200">
               <div>
                 <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
                   <div className="flex items-center space-x-2.5">
                     <img src="/logo.png" alt="Logo HK A" className="w-9 h-9 object-contain flex-shrink-0" />
                     <div>
-                      <h3 className="font-extrabold text-[#0F2942] text-xs">HK A 2025</h3>
+                      <h3 className="font-display font-bold text-[#0F2942] text-sm">HK A 2025</h3>
                       <p className="text-[10px] text-slate-500 font-medium">
                         Semester {activeSemester} ({activeSemester % 2 === 1 ? 'Ganjil' : 'Genap'})
                       </p>
@@ -649,16 +649,16 @@ export default function Navbar() {
                     type="button"
                     onClick={() => setIsMobileMenuOpen(false)}
                     aria-label="Tutup Menu Navigasi"
-                    className="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600"
+                    className="w-9 h-9 flex items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
                 {auth && (
-                  <div className="my-3.5 p-3.5 rounded-2xl bg-gradient-to-r from-[#0B3B66] to-[#1D70B8] text-white flex items-center justify-between shadow-sm">
+                  <div className="my-3.5 p-3.5 rounded-[20px] bg-gradient-to-r from-[#092B4E] to-[#1D70B8] text-white flex items-center justify-between shadow-sm">
                     <div className="flex items-center space-x-2.5 overflow-hidden">
-                      <div className="w-9 h-9 rounded-xl bg-white text-[#1D70B8] font-extrabold text-xs flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-white text-[#1D70B8] font-extrabold text-xs flex items-center justify-center shrink-0">
                         {auth.name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase()}
                       </div>
                       <div className="truncate">
@@ -695,9 +695,9 @@ export default function Navbar() {
                         key={item.id}
                         type="button"
                         onClick={() => scrollToSection(item.id)}
-                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all text-left ${
+                        className={`flex items-center justify-between px-4 py-2.5 rounded-2xl text-xs font-semibold transition-all text-left ${
                           isActive
-                            ? 'bg-white text-[#1D70B8] font-bold border border-slate-200'
+                            ? 'bg-white text-[#1D70B8] font-bold shadow-[0_4px_12px_rgba(15,41,66,0.05)] border border-slate-200/80'
                             : 'text-slate-700 hover:bg-white'
                         }`}
                       >
@@ -717,7 +717,7 @@ export default function Navbar() {
                       href="/pj"
                       replace
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+                      className={`flex items-center justify-between px-4 py-2.5 rounded-2xl text-xs font-semibold transition-all ${
                         pathname === '/pj'
                           ? 'bg-white text-[#1D70B8] font-bold border border-slate-200'
                           : 'text-slate-700 hover:bg-white'
@@ -736,7 +736,7 @@ export default function Navbar() {
                       href="/admin"
                       replace
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#0F2942] hover:bg-white"
+                      className="flex items-center justify-between px-4 py-2.5 rounded-2xl text-xs font-semibold text-[#0F2942] hover:bg-white"
                     >
                       <div className="flex items-center space-x-3">
                         <ShieldCheck className="w-4 h-4 text-[#1D70B8]" />
@@ -753,7 +753,7 @@ export default function Navbar() {
                         setIsMobileMenuOpen(false);
                         setShowSettingsModal(true);
                       }}
-                      className="flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#0F2942] hover:bg-white text-left transition-all"
+                      className="flex items-center justify-between w-full px-4 py-2.5 rounded-2xl text-xs font-semibold text-[#0F2942] hover:bg-white text-left transition-all"
                     >
                       <div className="flex items-center space-x-3">
                         <Settings className="w-4 h-4 text-[#1D70B8]" />
@@ -776,7 +776,7 @@ export default function Navbar() {
                       handleLogout();
                       setIsMobileMenuOpen(false);
                     }}
-                    className="w-full flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#E11D48] text-xs font-bold transition-colors"
+                    className="w-full flex items-center justify-center space-x-2 py-2.5 px-4 rounded-full bg-rose-50 hover:bg-rose-100 text-[#E11D48] text-xs font-bold transition-colors"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>Keluar dari Akun</span>
@@ -786,7 +786,7 @@ export default function Navbar() {
                     href="/login"
                     replace
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center justify-center space-x-2 w-full py-3 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold transition-colors"
+                    className="flex items-center justify-center space-x-2 w-full py-3 rounded-full bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold transition-colors"
                   >
                     <LogIn className="w-4 h-4" />
                     <span>Masuk Portal</span>
@@ -809,14 +809,14 @@ export default function Navbar() {
           maxWidthClass="max-w-md"
         >
           {auth && (
-            <div className="overflow-y-auto flex-1">
+            <div className="overflow-y-auto flex-1 rounded-[20px]">
               <div className="p-4 sm:p-5 sscasn-hero-bg text-white flex items-center justify-between">
                 <div className="flex items-center space-x-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-white text-[#1D70B8] flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-full bg-white text-[#1D70B8] flex items-center justify-center">
                     <Settings className="w-4 h-4" />
                   </div>
                   <div>
-                    <h1 id="account-settings-title" className="font-extrabold text-sm text-white">
+                    <h1 id="account-settings-title" className="font-display font-bold text-base text-white">
                       Pengaturan Akun
                     </h1>
                     <p className="text-[10px] text-sky-100 font-medium">
@@ -831,7 +831,7 @@ export default function Navbar() {
                     setSettingsNotice(null);
                   }}
                   aria-label="Tutup Pengaturan Akun"
-                  className="bg-white hover:bg-slate-100 text-[#0F2942] w-9 h-9 rounded-xl flex items-center justify-center"
+                  className="bg-white hover:bg-slate-100 text-[#0F2942] w-9 h-9 rounded-full flex items-center justify-center"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -841,7 +841,7 @@ export default function Navbar() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className={`mx-4 mt-3 p-3 rounded-xl text-xs flex items-center space-x-2 ${
+                  className={`mx-4 mt-3 p-3 rounded-2xl text-xs flex items-center space-x-2 ${
                     settingsNotice.type === 'success'
                       ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                       : 'bg-rose-50 text-rose-800 border border-rose-200'
@@ -857,14 +857,14 @@ export default function Navbar() {
               )}
 
               <div className="p-3 bg-[#F4F7FA] border-b border-slate-200">
-                <div className="grid grid-cols-2 gap-1.5 bg-slate-200/70 p-1 rounded-xl">
+                <div className="grid grid-cols-2 gap-1.5 bg-slate-200/70 p-1 rounded-full">
                   <button
                     type="button"
                     onClick={() => {
                       setSettingsTab('NICKNAME');
                       setSettingsNotice(null);
                     }}
-                    className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center space-x-1.5 transition-all ${
+                    className={`py-2 px-3 rounded-full text-xs font-bold flex items-center justify-center space-x-1.5 transition-all ${
                       settingsTab === 'NICKNAME'
                         ? 'bg-white text-[#1D70B8] shadow-xs'
                         : 'text-slate-600 hover:text-[#0F2942]'
@@ -880,7 +880,7 @@ export default function Navbar() {
                         setSettingsTab('PIN');
                         setSettingsNotice(null);
                       }}
-                      className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center space-x-1.5 transition-all ${
+                      className={`py-2 px-3 rounded-full text-xs font-bold flex items-center justify-center space-x-1.5 transition-all ${
                         settingsTab === 'PIN'
                           ? 'bg-white text-[#1D70B8] shadow-xs'
                           : 'text-slate-600 hover:text-[#0F2942]'
@@ -900,7 +900,7 @@ export default function Navbar() {
                       <span className="block text-[11px] font-bold text-slate-600 mb-1">
                         Nama Lengkap:
                       </span>
-                      <p className="text-xs font-bold text-[#0F2942] bg-[#F4F7FA] p-2.5 rounded-xl border border-slate-200">
+                      <p className="text-xs font-bold text-[#0F2942] bg-[#F4F7FA] p-3 rounded-2xl border border-slate-200">
                         {auth.name}
                       </p>
                     </div>
@@ -921,7 +921,7 @@ export default function Navbar() {
                                 key={idx}
                                 type="button"
                                 onClick={() => setNicknameInput(word)}
-                                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
                                   isSelected
                                     ? 'bg-[#1D70B8] text-white'
                                     : 'bg-[#F4F7FA] text-slate-700 border border-slate-200 hover:border-[#1D70B8]'
@@ -945,7 +945,7 @@ export default function Navbar() {
                         value={nicknameInput}
                         onChange={(e) => setNicknameInput(e.target.value.replace(/\s+/g, ' '))}
                         placeholder="Contoh: Rizky"
-                        className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#1D70B8] font-bold text-[#0F2942]"
+                        className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-slate-300 focus:border-[#1D70B8] font-bold text-[#0F2942]"
                       />
                       <p className="text-[10px] text-slate-400 mt-1">
                         Maksimal 15 karakter huruf/angka.
@@ -956,13 +956,13 @@ export default function Navbar() {
                       <button
                         type="button"
                         onClick={() => setShowSettingsModal(false)}
-                        className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#0F2942]"
+                        className="px-4 py-2 rounded-full border border-slate-200 text-xs font-bold text-[#0F2942]"
                       >
                         Batal
                       </button>
                       <button
                         type="submit"
-                        className="px-5 py-2 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold"
+                        className="px-5 py-2 rounded-full bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold"
                       >
                         Simpan Nama
                       </button>
@@ -986,7 +986,7 @@ export default function Navbar() {
                         onChange={(e) => setOldPinInput(e.target.value.replace(/\D/g, ''))}
                         placeholder="PIN 6 digit lama"
                         autoComplete="current-password"
-                        className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                        className="w-full px-3.5 py-2.5 text-xs font-mono rounded-2xl border border-slate-300 focus:border-[#1D70B8]"
                       />
                     </div>
 
@@ -1003,7 +1003,7 @@ export default function Navbar() {
                         onChange={(e) => setNewPinInput(e.target.value.replace(/\D/g, ''))}
                         placeholder="6 angka baru (contoh: 123456)"
                         autoComplete="new-password"
-                        className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                        className="w-full px-3.5 py-2.5 text-xs font-mono rounded-2xl border border-slate-300 focus:border-[#1D70B8]"
                       />
                     </div>
 
@@ -1020,7 +1020,7 @@ export default function Navbar() {
                         onChange={(e) => setConfirmPinInput(e.target.value.replace(/\D/g, ''))}
                         placeholder="Ketik ulang 6 angka baru"
                         autoComplete="new-password"
-                        className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-300 focus:border-[#1D70B8]"
+                        className="w-full px-3.5 py-2.5 text-xs font-mono rounded-2xl border border-slate-300 focus:border-[#1D70B8]"
                       />
                     </div>
 
@@ -1028,13 +1028,13 @@ export default function Navbar() {
                       <button
                         type="button"
                         onClick={() => setShowSettingsModal(false)}
-                        className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#0F2942]"
+                        className="px-4 py-2 rounded-full border border-slate-200 text-xs font-bold text-[#0F2942]"
                       >
                         Batal
                       </button>
                       <button
                         type="submit"
-                        className="px-5 py-2 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold"
+                        className="px-5 py-2 rounded-full bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold"
                       >
                         Simpan PIN
                       </button>
