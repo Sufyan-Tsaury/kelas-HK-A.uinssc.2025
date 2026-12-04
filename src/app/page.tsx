@@ -341,7 +341,7 @@ export default function HomePage() {
       <section
         id="hero-section"
         ref={heroRef}
-        className="relative overflow-hidden sscasn-hero-bg text-white -mt-16 sm:-mt-[72px] min-h-[100dvh] flex flex-col justify-between pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8"
+        className="relative overflow-hidden sscasn-hero-bg text-white -mt-16 sm:-mt-[76px] min-h-[100dvh] flex flex-col justify-between pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8"
       >
         <div
           className="absolute inset-0 pointer-events-none"
@@ -365,15 +365,15 @@ export default function HomePage() {
               />
             </div>
 
-            <p className="animate-fade-up text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-sky-200 mb-3">
+            <p className="animate-fade-up text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-sky-200 mb-3">
               Sistem Informasi Akademik • HK A 2025
             </p>
 
-            <h1 className="animate-fade-up delay-100 text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-4">
+            <h1 className="font-display animate-fade-up delay-100 text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.15] mb-4">
               Hukum Keluarga A 2025
             </h1>
 
-            <p className="animate-fade-up delay-200 text-xs sm:text-base font-medium text-sky-100/90 tracking-wide max-w-2xl leading-relaxed">
+            <p className="animate-fade-up delay-200 text-xs sm:text-base font-normal text-sky-100/90 max-w-2xl leading-relaxed">
               Portal Terpadu Jadwal Perkuliahan, Repositori Materi, dan Informasi Akademik • Fakultas Syariah UIN Siber Syekh Nurjati Cirebon
             </p>
           </div>
@@ -386,29 +386,29 @@ export default function HomePage() {
         >
           <div className="grid grid-cols-3 divide-x divide-white/15 text-center">
             <div className="px-2">
-              <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <div className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
                 <AnimatedCounter value={students.length || 32} duration={1400} />
               </div>
-              <div className="text-[10px] sm:text-xs font-semibold text-sky-200/85 mt-1 uppercase tracking-wider">
+              <div className="text-[10px] sm:text-xs font-semibold text-sky-200/85 mt-1 uppercase tracking-[0.1em]">
                 Mahasiswa
               </div>
             </div>
 
             <div className="px-2">
-              <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center justify-center">
-                <span className="text-xs sm:text-sm font-semibold text-sky-200/80 mr-1.5">Sem</span>
+              <div className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center justify-center">
+                <span className="font-sans text-xs sm:text-sm font-semibold text-sky-200/80 mr-1.5">Sem</span>
                 <AnimatedCounter value={activeSemester} duration={1000} />
               </div>
-              <div className="text-[10px] sm:text-xs font-semibold text-sky-200/85 mt-1 uppercase tracking-wider">
+              <div className="text-[10px] sm:text-xs font-semibold text-sky-200/85 mt-1 uppercase tracking-[0.1em]">
                 Semester Aktif
               </div>
             </div>
 
             <div className="px-2">
-              <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <div className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
                 <AnimatedCounter value={courses.length || 11} duration={1200} />
               </div>
-              <div className="text-[10px] sm:text-xs font-semibold text-sky-200/85 mt-1 uppercase tracking-wider">
+              <div className="text-[10px] sm:text-xs font-semibold text-sky-200/85 mt-1 uppercase tracking-[0.1em]">
                 Mata Kuliah
               </div>
             </div>
@@ -423,10 +423,10 @@ export default function HomePage() {
           <section id="jadwal" className="scroll-mt-24">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D70B8]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#1D70B8]">
                   {todayFormatted}
                 </p>
-                <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight mt-0.5">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0F2942] tracking-tight mt-0.5">
                   Jadwal Kuliah Hari Ini
                 </h2>
               </div>
@@ -442,22 +442,22 @@ export default function HomePage() {
             </div>
 
             {todayCourses.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-7 text-center">
+              <div className="sscasn-card p-8 text-center">
                 <Calendar className="w-7 h-7 text-slate-400 mx-auto mb-2.5" />
-                <h3 className="text-sm font-extrabold text-[#0F2942]">Tidak Ada Jadwal Kuliah Hari Ini</h3>
-                <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+                <h3 className="font-display text-base font-bold text-[#0F2942]">Tidak Ada Jadwal Kuliah Hari Ini</h3>
+                <p className="text-xs sm:text-[13.5px] text-slate-500 mt-1 max-w-md mx-auto leading-relaxed">
                   Hari ini ({todayName}) tidak ada perkuliahan terjadwal. Gunakan linimasa di bawah untuk memeriksa jadwal hari lain.
                 </p>
               </div>
             ) : (
-              <div className="bg-white rounded-2xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden shadow-2xs">
+              <div className="sscasn-card divide-y divide-slate-100 overflow-hidden">
                 {todayCourses.map((c, index) => (
                   <div
                     key={c.id}
-                    className="p-4 sm:p-5 hover:bg-[#F8FAFC] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    className="p-5 sm:p-6 hover:bg-[#F8FAFC] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
-                    <div className="flex sm:flex-col items-baseline sm:items-start justify-between sm:justify-center sm:w-44 shrink-0 sm:border-r sm:border-slate-100 sm:pr-4">
-                      <span className="font-mono text-sm sm:text-base font-extrabold text-[#0F2942] tracking-tight">
+                    <div className="flex sm:flex-col items-baseline sm:items-start justify-between sm:justify-center sm:w-44 shrink-0 sm:border-r sm:border-slate-100 sm:pr-5">
+                      <span className="font-mono text-sm sm:text-base font-bold text-[#0F2942] tracking-tight">
                         {c.time.replace(' WIB', '')}
                       </span>
                       <span className="text-[11px] font-semibold text-slate-400 mt-0.5">
@@ -471,19 +471,19 @@ export default function HomePage() {
                         <span className="text-slate-300">•</span>
                         <span className="text-slate-600 font-sans font-bold">{c.room}</span>
                       </div>
-                      <h3 className="font-extrabold text-base text-[#0F2942] mt-0.5 leading-snug">
+                      <h3 className="font-display font-bold text-base sm:text-[17px] text-[#0F2942] mt-0.5 leading-snug">
                         {c.name}
                       </h3>
-                      <p className="text-xs text-slate-500 mt-1">
+                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                         {c.dosen} <span className="text-slate-300 mx-1">•</span> PJ: {getPjNames(c.pjNims)}
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                    <div className="flex items-center gap-2.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                       <button
                         type="button"
                         onClick={() => setSelectedCourse(c)}
-                        className="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#1D70B8] text-[#0F2942] hover:text-[#1D70B8] font-bold text-xs flex items-center gap-1.5 transition-colors"
+                        className="px-4 py-2 rounded-full border border-slate-200 hover:border-[#1D70B8] text-[#0F2942] hover:text-[#1D70B8] font-bold text-xs flex items-center gap-1.5 transition-all hover:-translate-y-0.5"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>Materi</span>
@@ -493,14 +493,14 @@ export default function HomePage() {
                           href={c.meetingUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-2 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white font-bold text-xs flex items-center gap-1.5 transition-colors"
+                          className="px-4.5 py-2 rounded-full bg-[#1D70B8] hover:bg-[#155996] text-white font-bold text-xs flex items-center gap-1.5 shadow-[0_2px_6px_rgba(29,112,184,0.25)] transition-all hover:-translate-y-0.5"
                           title={`Buka ${detectMeetingPlatform(c.meetingUrl).label}`}
                         >
                           <Video className="w-3.5 h-3.5" />
                           <span>{detectMeetingPlatform(c.meetingUrl).actionText}</span>
                         </a>
                       ) : (
-                        <span className="px-3.5 py-2 rounded-xl bg-slate-50 text-slate-400 font-medium text-xs flex items-center gap-1.5">
+                        <span className="px-4 py-2 rounded-full bg-slate-100/80 text-slate-500 font-semibold text-xs flex items-center gap-1.5">
                           <MapPin className="w-3.5 h-3.5" />
                           <span>Tatap Muka</span>
                         </span>
@@ -516,10 +516,10 @@ export default function HomePage() {
           <section id="matakuliah" className="scroll-mt-24">
             <div className="flex flex-wrap items-end justify-between gap-2 mb-5">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D70B8]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#1D70B8]">
                   Repositori Akademik • {courses.length} Mata Kuliah
                 </p>
-                <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight mt-0.5">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0F2942] tracking-tight mt-0.5">
                   Mata Kuliah & Berkas Tugas
                 </h2>
               </div>
@@ -528,8 +528,8 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-7 shadow-2xs">
-              <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-7">
+            <div className="sscasn-card p-6 sm:p-8">
+              <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8">
                 {courses.map((c) => {
                   const iconSrc = getCourseIconSrc(c.name);
 
@@ -540,16 +540,16 @@ export default function HomePage() {
                       onClick={() => setSelectedCourse(c)}
                       className="group flex flex-col items-center text-center focus:outline-none"
                     >
-                      <div className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
+                      <div className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center transition-transform duration-200 group-hover:-translate-y-1 group-hover:scale-105 group-active:scale-95">
                         <img
                           src={iconSrc}
                           alt={c.name}
                           loading="lazy"
-                          className="w-full h-full object-contain drop-shadow-[0_6px_12px_rgba(15,41,66,0.12)]"
+                          className="w-full h-full object-contain drop-shadow-[0_8px_14px_rgba(15,41,66,0.12)]"
                         />
                       </div>
 
-                      <h3 className="mt-2 font-bold text-[11px] sm:text-xs leading-snug line-clamp-2 text-[#0F2942] group-hover:text-[#1D70B8] transition-colors px-0.5">
+                      <h3 className="font-sans mt-2.5 font-bold text-[11px] sm:text-xs leading-snug line-clamp-2 text-[#0F2942] group-hover:text-[#1D70B8] transition-colors px-0.5">
                         {c.name}
                       </h3>
                     </button>
@@ -563,10 +563,10 @@ export default function HomePage() {
           <section id="jadwal-seminggu" className="scroll-mt-24">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D70B8]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#1D70B8]">
                   Semester {activeSemester} ({activeSemester % 2 === 1 ? 'Ganjil' : 'Genap'}) • {courses.reduce((sum, c) => sum + (c.sks || 0), 0)} SKS
                 </p>
-                <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight mt-0.5">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0F2942] tracking-tight mt-0.5">
                   Jadwal Kuliah Seminggu
                 </h2>
               </div>
@@ -575,7 +575,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
+            <div className="sscasn-card overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 {/* Sisi Kiri: Jalur Ular / Winding Timeline Senin - Minggu */}
                 <div className="lg:col-span-5 p-6 sm:p-8 bg-[#F8FAFC] border-b lg:border-b-0 lg:border-r border-slate-200/80 flex flex-col items-center justify-center">
@@ -633,7 +633,7 @@ export default function HomePage() {
                           className="absolute -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center focus:outline-none"
                         >
                           <div
-                            className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-extrabold text-[11px] sm:text-xs transition-all duration-200 ${
+                            className={`font-display w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-bold text-[11px] sm:text-xs transition-all duration-200 ${
                               isSelected
                                 ? 'bg-[#1D70B8] text-white scale-115 ring-4 ring-[#2B7CE9]/25 shadow-md'
                                 : dayCount > 0
@@ -679,12 +679,12 @@ export default function HomePage() {
                 </div>
 
                 {/* Sisi Kanan: Daftar Mata Kuliah untuk Hari yang Dipilih */}
-                <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between bg-white">
+                <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between bg-white">
                   <div>
                     <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-lg sm:text-xl font-extrabold text-[#0F2942]">
+                          <h3 className="font-display text-lg sm:text-xl font-bold text-[#0F2942]">
                             Hari {selectedTimelineDay}
                           </h3>
                           {selectedTimelineDay.toLowerCase() === todayName.toLowerCase() && (
@@ -711,7 +711,7 @@ export default function HomePage() {
                               key={d.name}
                               type="button"
                               onClick={() => setSelectedTimelineDay(d.name)}
-                              className={`hidden sm:inline-flex w-7 h-7 rounded-lg text-[11px] font-bold items-center justify-center transition-colors ${
+                              className={`hidden sm:inline-flex w-7 h-7 rounded-full text-[11px] font-bold items-center justify-center transition-colors ${
                                 active
                                   ? 'bg-[#0F2942] text-white'
                                   : 'text-slate-400 hover:bg-slate-100 hover:text-[#0F2942]'
@@ -728,12 +728,12 @@ export default function HomePage() {
                     {selectedDayCourses.length === 0 ? (
                       <div className="py-14 text-center">
                         <CalendarDays className="w-8 h-8 text-slate-300 mx-auto mb-2.5" />
-                        <p className="text-sm font-bold text-[#0F2942]">
+                        <p className="font-display text-base font-bold text-[#0F2942]">
                           {selectedTimelineDay === 'Sabtu' || selectedTimelineDay === 'Minggu'
                             ? 'Libur Akhir Pekan'
                             : 'Jadwal Kosong'}
                         </p>
-                        <p className="text-xs text-slate-400 mt-1 max-w-xs mx-auto">
+                        <p className="text-xs text-slate-400 mt-1 max-w-xs mx-auto leading-relaxed">
                           Tidak ada perkuliahan pada hari {selectedTimelineDay}. Silakan klik titik hari lain pada linimasa.
                         </p>
                       </div>
@@ -743,7 +743,7 @@ export default function HomePage() {
                           <div
                             key={c.id}
                             onClick={() => setSelectedCourse(c)}
-                            className="py-4 first:pt-4 last:pb-2 group cursor-pointer flex items-start justify-between gap-4 hover:bg-slate-50/70 -mx-2 px-2 rounded-xl transition-colors"
+                            className="py-4 first:pt-4 last:pb-2 group cursor-pointer flex items-start justify-between gap-4 hover:bg-slate-50/80 -mx-2.5 px-2.5 rounded-2xl transition-colors"
                           >
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
@@ -756,7 +756,7 @@ export default function HomePage() {
                                 <span className="text-slate-500">{c.sks} SKS</span>
                               </div>
 
-                              <h4 className="font-extrabold text-sm sm:text-base text-[#0F2942] group-hover:text-[#1D70B8] transition-colors mt-1 leading-snug">
+                              <h4 className="font-display font-bold text-sm sm:text-base text-[#0F2942] group-hover:text-[#1D70B8] transition-colors mt-1 leading-snug">
                                 {c.name}
                               </h4>
 
@@ -790,10 +790,10 @@ export default function HomePage() {
           <section id="pengumuman" className="scroll-mt-24">
             <div className="flex flex-wrap items-end justify-between gap-2 mb-5">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D70B8]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#1D70B8]">
                   Informasi Kelas • {announcements.length} Pengumuman
                 </p>
-                <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight mt-0.5">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0F2942] tracking-tight mt-0.5">
                   Papan Informasi & Pengumuman
                 </h2>
               </div>
@@ -802,18 +802,18 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
               {announcements.map((ann) => (
                 <button
                   key={ann.id}
                   type="button"
                   onClick={() => setSelectedAnnouncement(ann)}
-                  className="text-left bg-white rounded-2xl border border-slate-200/80 p-5 hover:border-[#1D70B8]/50 transition-all flex flex-col justify-between group shadow-2xs"
+                  className="text-left tile-3d-cream p-6 flex flex-col justify-between group"
                 >
                   <div className="w-full">
-                    <div className="flex items-center justify-between text-[11px] mb-2">
+                    <div className="flex items-center justify-between text-[11px] mb-2.5">
                       <span
-                        className={`font-bold uppercase tracking-wider ${
+                        className={`font-bold uppercase tracking-[0.08em] ${
                           ann.category === 'PENTING'
                             ? 'text-[#E11D48]'
                             : ann.category === 'TUGAS'
@@ -825,14 +825,14 @@ export default function HomePage() {
                       </span>
                       <span className="text-slate-400 font-mono">{ann.date}</span>
                     </div>
-                    <h3 className="font-bold text-sm text-[#0F2942] group-hover:text-[#1D70B8] transition-colors line-clamp-2 mb-1.5 leading-snug">
+                    <h3 className="font-display font-bold text-[15px] text-[#0F2942] group-hover:text-[#1D70B8] transition-colors line-clamp-2 mb-2 leading-snug">
                       {ann.title}
                     </h3>
                     <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
                       {ann.content}
                     </p>
                   </div>
-                  <div className="w-full mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="w-full mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
                     <span className="truncate max-w-[140px]">Oleh: {ann.author}</span>
                     <span className="text-[#1D70B8] font-bold flex items-center space-x-1 group-hover:translate-x-0.5 transition-transform">
                       <span>Selengkapnya</span>
@@ -848,10 +848,10 @@ export default function HomePage() {
           <section id="mahasiswa-kelas" className="scroll-mt-24">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D70B8]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#1D70B8]">
                   Direktori Angkatan • {students.length} Mahasiswa
                 </p>
-                <h2 className="text-lg sm:text-xl font-extrabold text-[#0F2942] tracking-tight mt-0.5">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0F2942] tracking-tight mt-0.5">
                   Daftar Mahasiswa Resmi HK A 2025
                 </h2>
               </div>
@@ -863,21 +863,21 @@ export default function HomePage() {
                   value={rosterSearchQuery}
                   onChange={(e) => setRosterSearchQuery(e.target.value)}
                   placeholder="Cari nama mahasiswa..."
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-white rounded-xl border border-slate-200 text-[#0F2942] placeholder:text-slate-400 focus:border-[#1D70B8] focus:outline-none"
+                  className="w-full pl-9 pr-4 py-2 text-xs bg-white rounded-full border border-slate-200 text-[#0F2942] placeholder:text-slate-400 focus:border-[#1D70B8] focus:outline-none shadow-2xs"
                 />
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
+            <div className="sscasn-card overflow-hidden">
               <div className="max-h-[420px] overflow-y-auto">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="sticky top-0 z-10 bg-[#F8FAFC] border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px] tracking-wider">
+                  <thead className="sticky top-0 z-10 bg-[#F8FAFC] border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px] tracking-[0.08em]">
                     <tr>
-                      <th className="py-3 px-4 text-center w-12">No</th>
-                      <th className="py-3 px-4">NIM</th>
-                      <th className="py-3 px-4">Nama Lengkap</th>
-                      <th className="py-3 px-4 text-center">L/P</th>
-                      <th className="py-3 px-4 text-right sm:text-center">Status Akun</th>
+                      <th className="py-3.5 px-4 text-center w-12">No</th>
+                      <th className="py-3.5 px-4">NIM</th>
+                      <th className="py-3.5 px-4">Nama Lengkap</th>
+                      <th className="py-3.5 px-4 text-center">L/P</th>
+                      <th className="py-3.5 px-4 text-right sm:text-center">Status Akun</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 bg-white">
@@ -886,13 +886,13 @@ export default function HomePage() {
                       const maskedNim = cleanNim.length > 4 ? cleanNim.slice(0, -4) + 'xxxx' : 'xxxx';
                       return (
                         <tr key={st.nim} className="hover:bg-[#F8FAFC] transition-colors">
-                          <td className="py-3 px-4 text-center text-slate-400 font-medium">{idx + 1}</td>
-                          <td className="py-3 px-4 font-mono font-semibold text-[#1D70B8]">
+                          <td className="py-3.5 px-4 text-center text-slate-400 font-medium">{idx + 1}</td>
+                          <td className="py-3.5 px-4 font-mono font-semibold text-[#1D70B8]">
                             {maskedNim}
                           </td>
-                          <td className="py-3 px-4 font-semibold text-[#0F2942]">{st.name}</td>
-                          <td className="py-3 px-4 text-center text-slate-600">{st.gender}</td>
-                          <td className="py-3 px-4 text-right sm:text-center">
+                          <td className="py-3.5 px-4 font-semibold text-[#0F2942]">{st.name}</td>
+                          <td className="py-3.5 px-4 text-center text-slate-600">{st.gender}</td>
+                          <td className="py-3.5 px-4 text-right sm:text-center">
                             {st.isPinSet ? (
                               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -911,7 +911,7 @@ export default function HomePage() {
                   </tbody>
                 </table>
               </div>
-              <div className="px-4 py-3 bg-[#F8FAFC] border-t border-slate-100 text-[11px] text-slate-400">
+              <div className="px-5 py-3 bg-[#F8FAFC] border-t border-slate-100 text-[11px] text-slate-400">
                 Demi privasi identitas, 4 digit terakhir NIM disensor. Hanya mahasiswa pada daftar ini yang dapat masuk ke portal.
               </div>
             </div>
@@ -927,13 +927,13 @@ export default function HomePage() {
         maxWidthClass="max-w-2xl"
       >
         {selectedCourse && (
-          <>
-            <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between shrink-0">
+          <div className="rounded-[20px] overflow-hidden flex flex-col max-h-[88dvh]">
+            <div className="sscasn-hero-bg p-5 sm:p-6 text-white flex items-start justify-between shrink-0">
               <div className="pr-4">
                 <span className="text-xs font-mono text-sky-200 font-bold">
                   {selectedCourse.code} • {selectedCourse.sks} SKS
                 </span>
-                <h1 id="course-modal-title" className="text-lg font-extrabold mt-1">
+                <h1 id="course-modal-title" className="font-display text-lg sm:text-xl font-bold mt-1">
                   {selectedCourse.name}
                 </h1>
                 <p className="text-xs text-sky-100 mt-0.5">
@@ -944,7 +944,7 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setSelectedCourse(null)}
                 aria-label="Tutup Detail Mata Kuliah"
-                className="bg-white hover:bg-slate-100 text-[#0F2942] w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                className="bg-white hover:bg-slate-100 text-[#0F2942] w-9 h-9 rounded-full flex items-center justify-center shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -952,19 +952,19 @@ export default function HomePage() {
 
             <div className="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1 text-xs bg-[#F4F7FA]">
               <div>
-                <h2 className="font-extrabold text-[#0F2942] uppercase tracking-wider text-[11px] mb-1.5">
+                <h2 className="font-sans font-bold text-[#0F2942] uppercase tracking-[0.08em] text-[11px] mb-1.5">
                   Deskripsi & Silabus
                 </h2>
-                <p className="text-slate-600 leading-relaxed bg-white p-3.5 rounded-2xl border border-slate-200">
+                <p className="text-slate-600 leading-relaxed bg-white p-4 rounded-[20px] border border-slate-200/80">
                   {selectedCourse.description}
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 sm:p-5 rounded-[20px] bg-white border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-start space-x-3">
                   <Video className="w-5 h-5 text-[#1D70B8] flex-shrink-0 mt-0.5" />
                   <div>
-                    <h2 className="font-extrabold text-[#0F2942] text-xs sm:text-sm">
+                    <h2 className="font-display font-bold text-[#0F2942] text-sm">
                       Kuliah Online (Tatap Muka Virtual)
                     </h2>
                     <p className="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
@@ -975,7 +975,7 @@ export default function HomePage() {
                 <div className="flex items-center space-x-2 self-end sm:self-center flex-shrink-0">
                   <Link
                     href={auth ? `/kuliah-online/${selectedCourse.id}` : `/login?redirect=/kuliah-online/${selectedCourse.id}`}
-                    className="px-4 py-2 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white font-bold text-xs flex items-center space-x-1.5 transition-colors"
+                    className="px-4 py-2 rounded-full bg-[#1D70B8] hover:bg-[#155996] text-white font-bold text-xs flex items-center space-x-1.5 transition-all hover:-translate-y-0.5"
                   >
                     <Video className="w-3.5 h-3.5" />
                     <span>Masuk Ruang Kuliah</span>
@@ -984,9 +984,9 @@ export default function HomePage() {
               </div>
 
               <div>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 p-3.5 bg-white rounded-2xl border border-slate-200">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 p-4 bg-white rounded-[20px] border border-slate-200/80">
                   <div>
-                    <h2 className="font-extrabold text-[#0F2942] uppercase tracking-wider text-[11px]">
+                    <h2 className="font-sans font-bold text-[#0F2942] uppercase tracking-[0.08em] text-[11px]">
                       Berkas Materi & Tugas Kuliah
                     </h2>
                     <p className="text-[11px] text-slate-500">
@@ -998,10 +998,10 @@ export default function HomePage() {
                   <div className="flex items-center space-x-2">
                     {auth ? (
                       <label
-                        className={`cursor-pointer px-4 py-2 rounded-xl font-bold text-xs flex items-center space-x-2 ${
+                        className={`cursor-pointer px-4 py-2 rounded-full font-bold text-xs flex items-center space-x-2 transition-all ${
                           isUploading
                             ? 'bg-slate-400 text-white cursor-not-allowed'
-                            : 'bg-[#1D70B8] hover:bg-[#155996] text-white'
+                            : 'bg-[#1D70B8] hover:bg-[#155996] text-white hover:-translate-y-0.5'
                         }`}
                       >
                         <Upload className="w-4 h-4" />
@@ -1016,7 +1016,7 @@ export default function HomePage() {
                     ) : (
                       <Link
                         href="/login"
-                        className="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#1D70B8] text-[#0F2942] font-bold text-xs flex items-center space-x-1.5"
+                        className="px-4 py-2 rounded-full border border-slate-200 hover:border-[#1D70B8] text-[#0F2942] font-bold text-xs flex items-center space-x-1.5 transition-colors"
                       >
                         <Lock className="w-3.5 h-3.5 text-[#1D70B8]" />
                         <span>Login untuk Upload</span>
@@ -1028,7 +1028,7 @@ export default function HomePage() {
                         href={selectedCourse.driveLink}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#1D70B8] text-[#0F2942] font-bold text-xs flex items-center space-x-1"
+                        className="px-4 py-2 rounded-full border border-slate-200 hover:border-[#1D70B8] text-[#0F2942] font-bold text-xs flex items-center space-x-1 transition-colors"
                       >
                         <span>Google Drive</span>
                         <ExternalLink className="w-3 h-3" />
@@ -1038,7 +1038,7 @@ export default function HomePage() {
                 </div>
 
                 {materials.filter((m) => m.courseId === selectedCourse.id).length === 0 ? (
-                  <div className="text-center py-8 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500 space-y-1.5">
+                  <div className="text-center py-8 bg-white rounded-[20px] border border-dashed border-slate-300 text-slate-500 space-y-1.5">
                     <FileText className="w-8 h-8 mx-auto text-slate-400" />
                     <p className="font-semibold text-[#0F2942]">
                       Belum ada berkas atau tugas yang diunggah untuk mata kuliah ini.
@@ -1056,7 +1056,7 @@ export default function HomePage() {
                       .map((mat) => (
                         <div
                           key={mat.id}
-                          className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D70B8]/50 transition-all bg-white gap-3"
+                          className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-[20px] border border-slate-200/80 hover:border-[#1D70B8]/50 transition-all bg-white gap-3"
                         >
                           <div className="flex items-start space-x-3">
                             <FileText className="w-5 h-5 text-[#1D70B8] flex-shrink-0 mt-0.5" />
@@ -1090,7 +1090,7 @@ export default function HomePage() {
                                 download={mat.title}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:bg-[#1D70B8] text-[#1D70B8] hover:text-white font-bold text-xs flex items-center space-x-1.5 transition-colors"
+                                className="px-4 py-1.5 rounded-full border border-slate-200 hover:bg-[#1D70B8] text-[#1D70B8] hover:text-white font-bold text-xs flex items-center space-x-1.5 transition-colors"
                               >
                                 <Download className="w-3.5 h-3.5" />
                                 <span>Unduh / Buka</span>
@@ -1098,7 +1098,7 @@ export default function HomePage() {
                             ) : (
                               <Link
                                 href="/login"
-                                className="px-3 py-1.5 rounded-xl border border-slate-200 text-[#0F2942] font-bold text-xs flex items-center space-x-1.5"
+                                className="px-3.5 py-1.5 rounded-full border border-slate-200 text-[#0F2942] font-bold text-xs flex items-center space-x-1.5"
                               >
                                 <Lock className="w-3.5 h-3.5 text-[#1D70B8]" />
                                 <span>Login untuk Unduh</span>
@@ -1111,7 +1111,7 @@ export default function HomePage() {
                                 onClick={() => handleDeleteMaterial(mat.id, mat.title)}
                                 title="Hapus berkas ini"
                                 aria-label={`Hapus berkas ${mat.title}`}
-                                className="p-2 rounded-xl text-[#E11D48] hover:bg-rose-50 transition-colors"
+                                className="p-2 rounded-full text-[#E11D48] hover:bg-rose-50 transition-colors"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -1128,12 +1128,12 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setSelectedCourse(null)}
-                className="px-5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-[#0F2942]"
+                className="px-5 py-2 rounded-full border border-slate-200 hover:bg-slate-50 text-xs font-bold text-[#0F2942]"
               >
                 Tutup
               </button>
             </div>
-          </>
+          </div>
         )}
       </ModalDialog>
 
@@ -1145,13 +1145,13 @@ export default function HomePage() {
         maxWidthClass="max-w-lg"
       >
         {selectedAnnouncement && (
-          <>
-            <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between shrink-0">
+          <div className="rounded-[20px] overflow-hidden flex flex-col max-h-[88dvh]">
+            <div className="sscasn-hero-bg p-5 sm:p-6 text-white flex items-start justify-between shrink-0">
               <div className="pr-4">
-                <span className="text-[10px] font-bold text-sky-200 uppercase tracking-widest">
+                <span className="text-[10px] font-bold text-sky-200 uppercase tracking-[0.12em]">
                   {selectedAnnouncement.category}
                 </span>
-                <h1 id="announcement-modal-title" className="text-base sm:text-lg font-extrabold mt-1 text-white leading-snug">
+                <h1 id="announcement-modal-title" className="font-display text-base sm:text-lg font-bold mt-1 text-white leading-snug">
                   {selectedAnnouncement.title}
                 </h1>
                 <p className="text-xs text-sky-100 mt-1">
@@ -1162,7 +1162,7 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setSelectedAnnouncement(null)}
                 aria-label="Tutup Detail Pengumuman"
-                className="bg-white hover:bg-slate-100 text-[#0F2942] w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                className="bg-white hover:bg-slate-100 text-[#0F2942] w-9 h-9 rounded-full flex items-center justify-center shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1174,18 +1174,18 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setSelectedAnnouncement(null)}
-                className="px-5 py-2 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold"
+                className="px-5 py-2 rounded-full bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold"
               >
                 Tutup
               </button>
             </div>
-          </>
+          </div>
         )}
       </ModalDialog>
 
       {/* Floating Toast Notification */}
       {toastMsg && (
-        <div role="status" aria-live="polite" className="fixed bottom-24 md:bottom-6 right-4 md:right-6 z-50 bg-[#0B3B66] text-white px-4 py-3 rounded-xl shadow-xl flex items-center space-x-2 text-xs font-semibold">
+        <div role="status" aria-live="polite" className="fixed bottom-24 md:bottom-6 right-4 md:right-6 z-50 bg-[#092B4E] text-white px-5 py-3 rounded-full shadow-xl flex items-center space-x-2 text-xs font-semibold">
           <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           <span>{toastMsg}</span>
         </div>
@@ -1193,7 +1193,7 @@ export default function HomePage() {
 
       {/* Mobile Double-Back to Exit Toast */}
       {showExitToast && (
-        <div role="status" aria-live="polite" className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#0F2942] text-white px-5 py-2.5 rounded-xl shadow-2xl flex items-center space-x-2 text-xs font-semibold pointer-events-none">
+        <div role="status" aria-live="polite" className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#0F2942] text-white px-5 py-2.5 rounded-full shadow-2xl flex items-center space-x-2 text-xs font-semibold pointer-events-none">
           <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
           <span>Tekan sekali lagi untuk keluar</span>
         </div>
