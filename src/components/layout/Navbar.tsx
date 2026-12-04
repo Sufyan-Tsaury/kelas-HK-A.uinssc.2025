@@ -563,15 +563,14 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* FLOATING CURVED BOTTOM NAVIGATION BAR */}
+        {/* DOCKED CURVED BOTTOM NAVIGATION BAR (NEMPEL PENUH DI BAWAH) */}
         {mounted && !pathname?.startsWith('/login') && createPortal(
           <nav
             aria-label="Navigasi Bawah Mobile"
-            className="md:hidden fixed bottom-3 inset-x-3 z-40 no-print pointer-events-none flex justify-center"
+            className="md:hidden fixed bottom-0 inset-x-0 z-40 w-full no-print bg-white/95 backdrop-blur-md border-t border-slate-200/90 rounded-t-[24px] rounded-b-none shadow-[0_-6px_24px_rgba(15,41,66,0.08)] pb-[env(safe-area-inset-bottom)]"
           >
-            <div className="pointer-events-auto relative w-full max-w-md h-[68px]">
-              <div className="absolute inset-0 bg-white rounded-[26px] shadow-[0_10px_30px_rgba(15,41,66,0.14)] border border-slate-200/80" />
-
+            <div className="relative w-full max-w-lg mx-auto h-[66px]">
+              {/* Indikator Lingkaran Biru Aktif */}
               <div
                 className="absolute top-0 bottom-0 w-1/5 transition-transform duration-300 ease-out pointer-events-none flex justify-center"
                 style={{ transform: `translateX(${activeBottomIndex * 100}%)` }}
@@ -585,6 +584,7 @@ export default function Navbar() {
                 </div>
               </div>
 
+              {/* 5 Tombol Menu Bawah */}
               <div className="relative z-10 grid grid-cols-5 h-full">
                 {bottomNavItems.map((item, idx) => {
                   const IconComp = item.icon;
