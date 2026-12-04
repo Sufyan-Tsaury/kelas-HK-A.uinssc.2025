@@ -3,6 +3,7 @@ import { Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import SmoothScrollProvider from '@/components/common/SmoothScroll';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -116,9 +117,11 @@ export default function RootLayout({
       <body
         className={`${jakarta.className} min-h-screen w-full overflow-x-hidden flex flex-col bg-[#F4F7FA] text-[#0F2942] antialiased selection:bg-[#1D70B8]/15 selection:text-[#0B3B66] font-sans`}
       >
-        <Navbar />
-        <main className="flex-1 w-full flex flex-col">{children}</main>
-        <Footer />
+        <SmoothScrollProvider>
+          <Navbar />
+          <main className="flex-1 w-full flex flex-col">{children}</main>
+          <Footer />
+        </SmoothScrollProvider>
       </body>
     </html>
   );
