@@ -16,7 +16,7 @@ export default function SmoothScrollProvider({
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.2,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 0.95,
@@ -42,7 +42,7 @@ export default function SmoothScrollProvider({
 }
 
 /**
- * Komponen pembungkus bagian/kartu agar muncul halus saat digulir (GPU-only: opacity & transform)
+ * Komponen pembungkus bagian/kartu agar efek fade & slide-up terlihat jelas saat digulir
  */
 export function SmoothReveal({
   children,
@@ -55,11 +55,11 @@ export function SmoothReveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
+      initial={{ opacity: 0, y: 36, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: 0.15, margin: '-60px' }}
       transition={{
-        duration: 0.55,
+        duration: 0.75,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
@@ -71,7 +71,7 @@ export function SmoothReveal({
 }
 
 /**
- * Kontainer grup untuk memunculkan anak-anak kartu secara berurutan (stagger) saat digulir
+ * Kontainer grup untuk memunculkan kartu secara berurutan (stagger) saat digulir
  */
 export function SmoothStaggerGroup({
   children,
@@ -84,12 +84,12 @@ export function SmoothStaggerGroup({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: false, amount: 0.15, margin: '-50px' }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.055,
+            staggerChildren: 0.08,
           },
         },
       }}
@@ -113,12 +113,13 @@ export function SmoothStaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 16 },
+        hidden: { opacity: 0, y: 28, scale: 0.98 },
         visible: {
           opacity: 1,
           y: 0,
+          scale: 1,
           transition: {
-            duration: 0.48,
+            duration: 0.65,
             ease: [0.22, 1, 0.36, 1],
           },
         },
