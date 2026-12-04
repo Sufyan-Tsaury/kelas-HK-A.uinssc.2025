@@ -18,6 +18,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: 'swap',
 });
 
+
 export const metadata: Metadata = {
   title: 'Portal Kelas HK A 2025 | Fakultas Syariah UIN SSC',
   description:
