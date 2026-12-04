@@ -15,8 +15,8 @@ export default function Footer() {
 
   return (
     <footer className="bg-white border-t border-slate-200/80 text-slate-600 mt-auto pb-24 md:pb-0 no-print">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-8">
-        {/* Bagian Atas: Identitas Kelas & Kontak Langsung Tanpa Kapsul */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-9">
+        {/* Bagian Atas: Identitas Kelas & Kontak Langsung */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-100">
           <div className="flex items-center space-x-3.5">
             <img
@@ -26,11 +26,11 @@ export default function Footer() {
             />
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-extrabold text-[#0F2942] text-base tracking-tight">
+                <h2 className="font-display font-bold text-[#0F2942] text-lg tracking-tight">
                   HK A 2025
                 </h2>
                 <span className="text-slate-300">•</span>
-                <span className="text-[11px] font-bold text-[#1D70B8] uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[#1D70B8] uppercase tracking-[0.08em]">
                   Fakultas Syariah
                 </span>
               </div>
@@ -60,9 +60,9 @@ export default function Footer() {
         </div>
 
         {/* Bagian Tengah: 4 Kolom Informasi */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-8 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-9 text-xs">
           <div>
-            <h3 className="font-bold text-[#0F2942] uppercase tracking-wider text-[11px] mb-3.5">
+            <h3 className="font-sans font-bold text-[#0F2942] uppercase tracking-[0.08em] text-[11px] mb-3.5">
               Layanan Utama
             </h3>
             <ul className="space-y-2.5 text-slate-600 font-medium">
@@ -95,7 +95,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-bold text-[#0F2942] uppercase tracking-wider text-[11px] mb-3.5">
+            <h3 className="font-sans font-bold text-[#0F2942] uppercase tracking-[0.08em] text-[11px] mb-3.5">
               Portal Akses
             </h3>
             <ul className="space-y-2.5 text-slate-600 font-medium">
@@ -118,7 +118,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-bold text-[#0F2942] uppercase tracking-wider text-[11px] mb-3.5">
+            <h3 className="font-sans font-bold text-[#0F2942] uppercase tracking-[0.08em] text-[11px] mb-3.5">
               Standar Sistem
             </h3>
             <ul className="space-y-2.5 text-slate-600">
@@ -142,13 +142,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-bold text-[#0F2942] uppercase tracking-wider text-[11px] mb-3.5">
+            <h3 className="font-sans font-bold text-[#0F2942] uppercase tracking-[0.08em] text-[11px] mb-3.5">
               Institusi
             </h3>
             <p className="text-slate-600 leading-relaxed">
               Program Studi Hukum Keluarga, Fakultas Syariah, UIN Siber Syekh Nurjati Cirebon.
             </p>
-            <p className="text-[11px] font-semibold text-[#1D70B8] mt-2.5">
+            <p className="text-[11px] font-bold text-[#1D70B8] mt-2.5">
               Angkatan 2025 • Kelas A
             </p>
           </div>
