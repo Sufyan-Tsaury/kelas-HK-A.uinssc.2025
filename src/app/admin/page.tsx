@@ -94,6 +94,14 @@ export default function AdminDashboard() {
   const [toastRev, setToastRev] = useState<string | null>(null);
   const [showRevPrintModal, setShowRevPrintModal] = useState<boolean>(false);
 
+  // Inline Edit Session State
+  const [isEditingSessionInline, setIsEditingSessionInline] = useState<boolean>(false);
+  const [editSessMeetingNumber, setEditSessMeetingNumber] = useState<number>(1);
+  const [editSessStartTime, setEditSessStartTime] = useState<string>('08:00');
+  const [editSessEndTime, setEditSessEndTime] = useState<string>('09:40');
+  const [editSessTopic, setEditSessTopic] = useState<string>('');
+  const [editSessDosenPresent, setEditSessDosenPresent] = useState<boolean>(true);
+
   // Active course and session for revision and print modal
   const revDateParts = selectedRevDate.split('-').map(Number);
   const selDateObj =
@@ -129,6 +137,11 @@ export default function AdminDashboard() {
   const activeRevRecords = activeRevSession
     ? records.filter((r) => r.sessionId === activeRevSession.id)
     : [];
+
+  // Reset inline edit mode when date or course changes
+  useEffect(() => {
+    setIsEditingSessionInline(false);
+  }, [selectedRevDate, selectedRevCourseId]);
 
   // Modals & Form States
   const [searchStudent, setSearchStudent] = useState('');
@@ -522,7 +535,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        {/* SIDEBAR KIRI (Minimalis & Bersih Tanpa Kotak, Nomor, Kapsul, dan Ikon) */}
+        {/* SIDEBAR KIRI */}
         {mobileSidebarOpen && (
           <div
             className="fixed inset-0 bg-[#0F2942]/40 z-40 md:hidden backdrop-blur-xs transition-opacity"
@@ -536,7 +549,7 @@ export default function AdminDashboard() {
           }`}
         >
           <div>
-            {/* 1. Header Brand Tanpa Kotak Pembungkus */}
+            {/* Header Brand */}
             <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <img
@@ -562,7 +575,7 @@ export default function AdminDashboard() {
               </button>
             </div>
 
-            {/* 2, 3, 4. Navigasi Hanya Teks (Tanpa Nomor, Tanpa Kapsul, Tanpa Ikon) */}
+            {/* Navigasi Sidebar */}
             <div className="px-6 py-6 space-y-7">
               <div>
                 <div className="pb-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
@@ -653,7 +666,7 @@ export default function AdminDashboard() {
                 </nav>
               </div>
 
-              {/* Tautan Mode PJ Tanpa Kapsul & Tanpa Ikon */}
+              {/* Tautan Mode PJ */}
               <div className="pt-4 border-t border-slate-100">
                 <Link
                   href="/pj"
@@ -665,7 +678,7 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          {/* 5. Footer Hanya Teks Administrator Tanpa Kotak & Tanpa Superadmin */}
+          {/* Footer Sidebar */}
           <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between">
             <span className="text-xs font-bold text-[#0F2942]">Administrator</span>
             <Link
@@ -716,7 +729,6 @@ export default function AdminDashboard() {
             {/* TAB 1: PENUGASAN PJ & KELOLA MATA KULIAH */}
             {activeTab === 'PJ' && (
               <div className="space-y-5">
-                {/* Header Bersih & Rapi */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <h1 className="text-xl sm:text-2xl font-extrabold text-[#0F2942] tracking-tight">
@@ -735,7 +747,7 @@ export default function AdminDashboard() {
                   </button>
                 </div>
 
-                {/* 3 Metric Cards Ringkas Tanpa Icon SVG & Font Proporsional */}
+                {/* 3 Metric Cards Ringkas */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                   <div className="bg-white px-4 py-3.5 rounded-2xl border border-slate-200/80 shadow-2xs">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
@@ -765,7 +777,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                {/* Simple Course Cards Grid (Hanya Nama Mata Kuliah & 4 Tombol Aksi) */}
+                {/* Simple Course Cards Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {courses.map((crs) => {
                     const iconSrc = getCourseIconSrc(crs.name);
@@ -775,7 +787,6 @@ export default function AdminDashboard() {
                         key={crs.id}
                         className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-[#1D70B8]/60 hover:shadow-sm transition-all flex flex-col justify-between gap-3 group"
                       >
-                        {/* Atas: Ikon + Nama Mata Kuliah */}
                         <div className="flex items-center gap-3">
                           <Link
                             href={`/mata-kuliah/${crs.id}`}
@@ -799,7 +810,6 @@ export default function AdminDashboard() {
                           </Link>
                         </div>
 
-                        {/* Bawah: 4 Tombol Aksi (Edit, Atur PJ, Atur Mahasiswa, Hapus) */}
                         <div className="pt-2.5 border-t border-slate-100 grid grid-cols-4 gap-1.5">
                           <button
                             type="button"
@@ -944,9 +954,9 @@ export default function AdminDashboard() {
 
               const handleCreateSessionForDate = () => {
                 if (!activeRevCourse) return;
-                const courseSessions = sessions.filter((s) => s.courseId === activeRevCourse.id);
-                const nextMeetingNumber = courseSessions.length + 1;
-                const timeParts = activeRevCourse.time.replace('WIB', '').split('-');
+                // Mulai dari pertemuan ke-1 agar tidak meloncat ke angka tinggi dari riwayat/dummy lama
+                const nextMeetingNumber = 1;
+                const timeParts = activeRevCourse.time.replace('WIB', '').replace(/\./g, ':').split('-');
                 const startTime = timeParts[0]?.trim() || '08:00';
                 const endTime = timeParts[1]?.trim() || '09:40';
 
@@ -968,10 +978,41 @@ export default function AdminDashboard() {
                 setTimeout(() => setToastRev(null), 3000);
               };
 
+              const handleStartInlineEditSession = () => {
+                if (!activeRevSession) return;
+                setEditSessMeetingNumber(activeRevSession.meetingNumber || 1);
+                setEditSessStartTime(activeRevSession.startTime || '08:00');
+                setEditSessEndTime(activeRevSession.endTime || '09:40');
+                setEditSessTopic(activeRevSession.topic || '');
+                setEditSessDosenPresent(Boolean(activeRevSession.dosenPresent));
+                setIsEditingSessionInline(true);
+              };
+
+              const handleSaveInlineSession = (e: React.FormEvent) => {
+                e.preventDefault();
+                if (!activeRevSession) return;
+                const safeMeeting = Math.max(1, Number(editSessMeetingNumber) || 1);
+                const cleanTopic =
+                  editSessTopic.trim() || `Perkuliahan Pertemuan ke-${safeMeeting}`;
+
+                appStore.updateSession(activeRevSession.id, {
+                  meetingNumber: safeMeeting,
+                  startTime: editSessStartTime.trim() || '08:00',
+                  endTime: editSessEndTime.trim() || '09:40',
+                  topic: cleanTopic,
+                  dosenPresent: editSessDosenPresent,
+                });
+
+                setIsEditingSessionInline(false);
+                setToastRev(`Detail Pertemuan ke-${safeMeeting} berhasil diperbarui!`);
+                setTimeout(() => setToastRev(null), 3000);
+              };
+
               const handleDeleteRevSession = () => {
                 if (!activeRevSession) return;
                 if (confirm(`Hapus sesi pertemuan tanggal ${selectedRevDate} untuk mata kuliah ${activeRevCourse.name}?`)) {
                   appStore.deleteSession(activeRevSession.id);
+                  setIsEditingSessionInline(false);
                   setToastRev('Sesi pertemuan berhasil dihapus.');
                   setTimeout(() => setToastRev(null), 3000);
                 }
@@ -998,7 +1039,7 @@ export default function AdminDashboard() {
                     </div>
                   )}
 
-                  {/* Header Bersih & Rapi (Poin 2: Tanpa Icon AI & Bentuk Tombol Kotak Tumpul) */}
+                  {/* Header */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                       <h1 className="text-2xl font-extrabold text-[#0F2942] tracking-tight">
@@ -1024,7 +1065,6 @@ export default function AdminDashboard() {
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     {/* LEFT COLUMN: INTERACTIVE MONTHLY CALENDAR */}
                     <div className="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs space-y-4">
-                      {/* Calendar Navigation Header */}
                       <div className="flex items-center justify-between">
                         <div>
                           <h3 className="text-base font-extrabold text-[#0F2942]">
@@ -1050,14 +1090,12 @@ export default function AdminDashboard() {
                         </div>
                       </div>
 
-                      {/* Day Names Header */}
                       <div className="grid grid-cols-7 gap-1 text-center font-bold text-[11px] text-slate-400 py-1 border-b border-slate-100">
                         {DAY_NAMES_SHORT.map((dn, idx) => (
                           <div key={idx} className={idx >= 5 ? 'text-rose-500' : ''}>{dn}</div>
                         ))}
                       </div>
 
-                      {/* Calendar Days Grid */}
                       <div className="grid grid-cols-7 gap-1.5 pt-1">
                         {Array.from({ length: firstDayIdx }).map((_, i) => (
                           <div key={`empty-${i}`} className="h-10 rounded-xl bg-slate-50/70" />
@@ -1102,7 +1140,6 @@ export default function AdminDashboard() {
                         })}
                       </div>
 
-                      {/* Calendar Legend */}
                       <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-[11px] text-slate-500 gap-2 font-medium">
                         <div className="flex items-center space-x-1.5">
                           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
@@ -1120,7 +1157,7 @@ export default function AdminDashboard() {
                     </div>
 
                     {/* RIGHT COLUMN: ATTENDANCE REVISION WORKSPACE */}
-                    <div className="lg:col-span-7 space-y-5">
+                    <div className="lg:col-span-7 min-w-0 space-y-5">
                       {/* Active Date Header Card */}
                       <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs space-y-4">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
@@ -1137,7 +1174,6 @@ export default function AdminDashboard() {
                             </h3>
                           </div>
 
-                          {/* Quick Date Picker Rata Kanan */}
                           <div className="flex items-center gap-2 shrink-0">
                             <label
                               htmlFor="rev-date-input"
@@ -1160,7 +1196,7 @@ export default function AdminDashboard() {
                           </div>
                         </div>
 
-                        {/* Course Selector for Selected Day (Poin 1: Kotak Selaras Tanpa Blok Berwarna) */}
+                        {/* Course Selector for Selected Day */}
                         {relevantCourses.length === 0 ? (
                           <div className="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
                             Tidak ada jadwal kuliah reguler pada hari <strong className="text-[#0F2942]">{selDayName}</strong>. Anda dapat menggunakan mata kuliah yang ditampilkan di bawah jika mengadakan kelas pengganti.
@@ -1226,7 +1262,7 @@ export default function AdminDashboard() {
                               </p>
                             </div>
 
-                            {/* Export / Print Actions if session exists (Tombol Kotak Tumpul Selaras) */}
+                            {/* Export / Print Actions if session exists */}
                             {activeRevSession && (
                               <div className="flex flex-wrap items-center gap-2 shrink-0">
                                 <button
@@ -1259,31 +1295,157 @@ export default function AdminDashboard() {
                           {/* CASE 1: SESSION EXISTS */}
                           {activeRevSession ? (
                             <div className="space-y-4">
-                              {/* Session Metadata Banner (Poin 4: Kapsul Biru Pertemuan Ke-1 Dihapus) */}
-                              <div className="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                                <div>
-                                  <div className="font-extrabold text-[#0F2942] text-xs sm:text-sm">
-                                    {activeRevSession.topic}
-                                  </div>
-                                  <p className="text-slate-500 text-[11px] mt-1 font-medium">
-                                    Waktu: {activeRevSession.startTime} - {activeRevSession.endTime} WIB • Dosen Hadir: {activeRevSession.dosenPresent ? 'Ya' : 'Tidak'}
-                                  </p>
-                                </div>
+                              {/* Session Metadata Banner + Inline Edit Form */}
+                              <div className="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200/80 text-xs">
+                                {!isEditingSessionInline ? (
+                                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div>
+                                      <div className="font-extrabold text-[#0F2942] text-xs sm:text-sm">
+                                        Pertemuan Ke-{activeRevSession.meetingNumber} — {activeRevSession.topic}
+                                      </div>
+                                      <p className="text-slate-500 text-[11px] mt-1 font-medium">
+                                        Waktu: {activeRevSession.startTime} - {activeRevSession.endTime} WIB • Dosen Hadir: {activeRevSession.dosenPresent ? 'Ya' : 'Tidak'}
+                                      </p>
+                                    </div>
 
-                                <div className="flex items-center shrink-0">
-                                  <button
-                                    type="button"
-                                    onClick={handleDeleteRevSession}
-                                    className="px-3.5 py-2 text-[#E11D48] bg-white hover:bg-rose-50 border border-rose-200 rounded-xl text-xs font-bold transition-colors flex items-center space-x-1.5"
-                                    title="Hapus sesi ini"
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                    <span>Hapus Sesi</span>
-                                  </button>
-                                </div>
+                                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                                      <button
+                                        type="button"
+                                        onClick={handleStartInlineEditSession}
+                                        className="px-3.5 py-2 text-[#1D70B8] bg-white hover:bg-[#EBF5FF] border border-slate-200 hover:border-[#1D70B8] rounded-xl text-xs font-bold transition-colors flex items-center space-x-1.5"
+                                        title="Ubah nomor pertemuan, jam, atau topik"
+                                      >
+                                        <Edit2 className="w-3.5 h-3.5" />
+                                        <span>Edit Sesi</span>
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={handleDeleteRevSession}
+                                        className="px-3.5 py-2 text-[#E11D48] bg-white hover:bg-rose-50 border border-rose-200 rounded-xl text-xs font-bold transition-colors flex items-center space-x-1.5"
+                                        title="Hapus sesi ini"
+                                      >
+                                        <Trash2 className="w-3.5 h-3.5" />
+                                        <span>Hapus Sesi</span>
+                                      </button>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <form onSubmit={handleSaveInlineSession} className="space-y-3">
+                                    <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                                      <span className="font-extrabold text-[#0F2942] text-xs">
+                                        Pengaturan Sesi Perkuliahan
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() => setIsEditingSessionInline(false)}
+                                        className="text-slate-400 hover:text-slate-700 font-bold text-xs"
+                                      >
+                                        Batal
+                                      </button>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                      <div>
+                                        <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                                          Pertemuan Ke-
+                                        </label>
+                                        <input
+                                          type="number"
+                                          min={1}
+                                          max={32}
+                                          value={editSessMeetingNumber}
+                                          onChange={(e) => {
+                                            const val = Number(e.target.value);
+                                            setEditSessMeetingNumber(val);
+                                            if (/^Perkuliahan Pertemuan ke-\d+$/i.test(editSessTopic.trim())) {
+                                              setEditSessTopic(`Perkuliahan Pertemuan ke-${val || 1}`);
+                                            }
+                                          }}
+                                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-[#0F2942] focus:outline-none focus:border-[#1D70B8]"
+                                          required
+                                        />
+                                      </div>
+
+                                      <div>
+                                        <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                                          Jam Mulai
+                                        </label>
+                                        <input
+                                          type="text"
+                                          placeholder="08:00"
+                                          value={editSessStartTime}
+                                          onChange={(e) => setEditSessStartTime(e.target.value)}
+                                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-mono font-bold text-[#0F2942] focus:outline-none focus:border-[#1D70B8]"
+                                          required
+                                        />
+                                      </div>
+
+                                      <div>
+                                        <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                                          Jam Selesai
+                                        </label>
+                                        <input
+                                          type="text"
+                                          placeholder="09:40"
+                                          value={editSessEndTime}
+                                          onChange={(e) => setEditSessEndTime(e.target.value)}
+                                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-mono font-bold text-[#0F2942] focus:outline-none focus:border-[#1D70B8]"
+                                          required
+                                        />
+                                      </div>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                      <div className="sm:col-span-2">
+                                        <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                                          Materi / Topik Perkuliahan
+                                        </label>
+                                        <input
+                                          type="text"
+                                          placeholder="Masukkan materi atau topik pertemuan..."
+                                          value={editSessTopic}
+                                          onChange={(e) => setEditSessTopic(e.target.value)}
+                                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-[#0F2942] focus:outline-none focus:border-[#1D70B8]"
+                                          required
+                                        />
+                                      </div>
+
+                                      <div>
+                                        <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                                          Kehadiran Dosen
+                                        </label>
+                                        <select
+                                          value={editSessDosenPresent ? 'YA' : 'TIDAK'}
+                                          onChange={(e) => setEditSessDosenPresent(e.target.value === 'YA')}
+                                          className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-[#0F2942] focus:outline-none focus:border-[#1D70B8]"
+                                        >
+                                          <option value="YA">Dosen Hadir (Ya)</option>
+                                          <option value="TIDAK">Tidak Hadir (Tidak)</option>
+                                        </select>
+                                      </div>
+                                    </div>
+
+                                    <div className="flex items-center justify-end gap-2 pt-1">
+                                      <button
+                                        type="button"
+                                        onClick={() => setIsEditingSessionInline(false)}
+                                        className="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-bold"
+                                      >
+                                        Batal
+                                      </button>
+                                      <button
+                                        type="submit"
+                                        className="px-4 py-1.5 rounded-lg bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold flex items-center space-x-1.5"
+                                      >
+                                        <Save className="w-3.5 h-3.5" />
+                                        <span>Simpan Perubahan</span>
+                                      </button>
+                                    </div>
+                                  </form>
+                                )}
                               </div>
 
-                              {/* Status Summary Counters & Bulk Mark Hadir (Tombol Kotak Tumpul Selaras) */}
+                              {/* Status Summary Counters & Bulk Mark Hadir */}
                               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F4F7FA] border border-slate-200/80">
                                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
                                   <span className="font-bold text-slate-600 mr-1 text-[11px]">Rekap:</span>
@@ -1326,17 +1488,17 @@ export default function AdminDashboard() {
                                 />
                               </div>
 
-                              {/* Student Attendance List Table for Revision */}
+                              {/* Student Attendance List Table with Horizontal & Vertical Scroll */}
                               <div className="border border-slate-200 rounded-2xl overflow-hidden">
-                                <div className="max-h-96 overflow-y-auto">
-                                  <table className="w-full text-left text-xs">
+                                <div className="max-h-96 overflow-x-auto overflow-y-auto">
+                                  <table className="w-full min-w-[680px] text-left text-xs">
                                     <thead className="bg-[#F4F7FA] text-slate-600 font-bold uppercase tracking-wider text-[10px] sticky top-0 z-10 border-b border-slate-200">
                                       <tr>
                                         <th className="py-2.5 px-3 text-center w-10">No</th>
                                         <th className="py-2.5 px-3 w-28">NIM</th>
-                                        <th className="py-2.5 px-3">Nama Mahasiswa</th>
+                                        <th className="py-2.5 px-3 min-w-[180px]">Nama Mahasiswa</th>
                                         <th className="py-2.5 px-3 text-center w-12">L/P</th>
-                                        <th className="py-2.5 px-3 text-center">Intervensi Status</th>
+                                        <th className="py-2.5 px-3 text-center min-w-[260px]">Intervensi Status</th>
                                       </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-100 bg-white">
@@ -1351,7 +1513,7 @@ export default function AdminDashboard() {
                                             <td className="py-2.5 px-3 text-center text-slate-400 text-[11px]">
                                               {index + 1}
                                             </td>
-                                            <td className="py-2.5 px-3 font-mono text-[#1D70B8] font-bold">
+                                            <td className="py-2.5 px-3 font-mono text-[#1D70B8] font-bold whitespace-nowrap">
                                               {st.nim}
                                             </td>
                                             <td className="py-2.5 px-3 font-semibold text-[#0F2942]">
@@ -1365,7 +1527,7 @@ export default function AdminDashboard() {
                                             <td className="py-2.5 px-3 text-center text-slate-500 font-semibold text-[11px]">
                                               {st.gender}
                                             </td>
-                                            <td className="py-2 px-3 text-center">
+                                            <td className="py-2 px-3 text-center whitespace-nowrap">
                                               <div className="inline-flex items-center gap-1 bg-[#F4F7FA] p-1 rounded-xl border border-slate-200">
                                                 {(['HADIR', 'IZIN', 'SAKIT', 'DISPENSASI', 'ALPA'] as AttendanceStatus[]).map((statusOption) => {
                                                   const isSelected = curStatus === statusOption;
@@ -1402,7 +1564,7 @@ export default function AdminDashboard() {
                               </div>
                             </div>
                           ) : (
-                            /* CASE 2: NO SESSION YET FOR THIS COURSE ON SELECTED DATE (Poin 3: Tataletak & Tombol Kotak Tumpul Selaras) */
+                            /* CASE 2: NO SESSION YET FOR THIS COURSE ON SELECTED DATE */
                             <div className="p-6 sm:p-8 rounded-xl border border-dashed border-slate-300 bg-[#F8FAFC] flex flex-col items-center text-center gap-4">
                               <div className="w-11 h-11 rounded-xl bg-white text-[#1D70B8] border border-slate-200 flex items-center justify-center shadow-2xs">
                                 <CalendarDays className="w-5 h-5" />
@@ -1412,7 +1574,7 @@ export default function AdminDashboard() {
                                   Belum Ada Sesi Presensi Tercatat
                                 </h4>
                                 <p className="text-xs text-slate-500 leading-relaxed">
-                                  Mata kuliah <strong className="text-[#0F2942]">{activeRevCourse.name}</strong> belum memiliki berita acara atau lembar presensi pada tanggal <strong className="text-[#0F2942]">{selDateFormatted}</strong>.
+                                  Mata kuliah <strong className="text-[#0F2942]">{activeRevCourse.name}</strong> belum memiliki daftar hadir pada tanggal <strong className="text-[#0F2942]">{selDateFormatted}</strong>.
                                 </p>
                               </div>
                               <button
@@ -1436,7 +1598,6 @@ export default function AdminDashboard() {
             {/* TAB 3: WHITELIST MAHASISWA & UPLOAD PDF */}
             {activeTab === 'STUDENTS' && (
               <div className="space-y-6">
-                {/* Header Bersih & Rapi */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <h1 className="text-2xl font-extrabold text-[#0F2942] tracking-tight">
@@ -1575,7 +1736,6 @@ export default function AdminDashboard() {
             {/* TAB 4: PENGUMUMAN KELAS */}
             {activeTab === 'ANNOUNCEMENTS' && (
               <div className="space-y-6">
-                {/* Header Bersih & Rapi */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <h1 className="text-2xl font-extrabold text-[#0F2942] tracking-tight">
@@ -1628,7 +1788,6 @@ export default function AdminDashboard() {
             {/* TAB 5: PENGATURAN & BACKUP */}
             {activeTab === 'SETTINGS' && (
               <div className="space-y-6">
-                {/* Header Bersih & Rapi */}
                 <div>
                   <h1 className="text-2xl font-extrabold text-[#0F2942] tracking-tight">
                     Pengaturan & Pencadangan Data
@@ -1781,7 +1940,6 @@ export default function AdminDashboard() {
             {activePjCourse && (
               <div className="fixed inset-0 z-50 bg-[#0F2942]/50 backdrop-blur-xs flex items-center justify-center p-4">
                 <div className="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
-                  {/* Header */}
                   <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between">
                     <div>
                       <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-md text-sky-100 font-bold">
@@ -1802,7 +1960,6 @@ export default function AdminDashboard() {
                     </button>
                   </div>
 
-                  {/* Search Input */}
                   <div className="p-3 border-b border-slate-200 bg-[#F4F7FA]">
                     <div className="relative">
                       <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -1816,7 +1973,6 @@ export default function AdminDashboard() {
                     </div>
                   </div>
 
-                  {/* Student Checkbox List */}
                   <div className="p-4 overflow-y-auto flex-1 space-y-1.5">
                     {students
                       .filter(
@@ -1859,7 +2015,6 @@ export default function AdminDashboard() {
                       })}
                   </div>
 
-                  {/* Footer */}
                   <div className="p-4 bg-[#F4F7FA] border-t border-slate-200 flex justify-end">
                     <button
                       onClick={() => setSelectedCourseForPj(null)}
@@ -1876,7 +2031,6 @@ export default function AdminDashboard() {
             {showUploadModal && (
               <div className="fixed inset-0 z-50 bg-[#0F2942]/50 backdrop-blur-xs flex items-center justify-center p-4">
                 <div className="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200">
-                  {/* Header */}
                   <div className="sscasn-hero-bg p-5 text-white flex items-center justify-between">
                     <div>
                       <h3 className="text-base font-extrabold">Unggah PDF Daftar Kelas / SK Mahasiswa</h3>
@@ -1896,7 +2050,6 @@ export default function AdminDashboard() {
                     </button>
                   </div>
 
-                  {/* Content */}
                   <div className="p-6 overflow-y-auto space-y-4 flex-1 text-xs">
                     <div className="border-2 border-dashed border-slate-300 hover:border-[#1D70B8] rounded-2xl p-6 text-center transition-colors bg-[#F8FAFC]">
                       <Upload className="w-8 h-8 text-[#1D70B8] mx-auto mb-2" />
@@ -2103,11 +2256,10 @@ export default function AdminDashboard() {
               </div>
             )}
 
-            {/* MODAL: SETTING MATA KULIAH (NAMA, DOSEN, JAM & RUANG) */}
+            {/* MODAL: SETTING MATA KULIAH */}
             {editingCourse && (
               <div className="fixed inset-0 z-50 bg-[#0F2942]/50 backdrop-blur-xs flex items-center justify-center p-4">
                 <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
-                  {/* Header */}
                   <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between">
                     <div>
                       <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-md text-sky-100 font-bold">
@@ -2128,7 +2280,6 @@ export default function AdminDashboard() {
                     </button>
                   </div>
 
-                  {/* Form */}
                   <form onSubmit={handleSaveCourse} className="p-6 overflow-y-auto space-y-3.5 flex-1 text-xs">
                     {courseEditNotice && (
                       <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 flex items-center space-x-2 font-semibold">
@@ -2296,7 +2447,6 @@ export default function AdminDashboard() {
             {showAddCourseModal && (
               <div className="fixed inset-0 z-50 bg-[#0F2942]/50 backdrop-blur-xs flex items-center justify-center p-4">
                 <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
-                  {/* Header */}
                   <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between">
                     <div>
                       <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-md text-sky-100 uppercase font-bold">
@@ -2317,7 +2467,6 @@ export default function AdminDashboard() {
                     </button>
                   </div>
 
-                  {/* Form */}
                   <form onSubmit={handleCreateCourse} className="p-6 overflow-y-auto space-y-3.5 flex-1 text-xs">
                     <div className="grid grid-cols-3 gap-3">
                       <div className="col-span-1">
@@ -2474,11 +2623,10 @@ export default function AdminDashboard() {
               </div>
             )}
 
-            {/* MODAL: ATUR MAHASISWA PESERTA MATA KULIAH (KRS / SKS VARIATIF) */}
+            {/* MODAL: ATUR MAHASISWA PESERTA MATA KULIAH */}
             {enrollCourse && (
               <div className="fixed inset-0 z-50 bg-[#0F2942]/50 backdrop-blur-xs flex items-center justify-center p-4">
                 <div className="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
-                  {/* Header */}
                   <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between">
                     <div>
                       <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-md text-sky-100 font-bold">
@@ -2499,7 +2647,6 @@ export default function AdminDashboard() {
                     </button>
                   </div>
 
-                  {/* Content & Student List */}
                   <div className="p-5 overflow-y-auto flex-1 text-xs space-y-4">
                     {enrollNotice && (
                       <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 flex items-center space-x-2 font-semibold">
@@ -2508,7 +2655,6 @@ export default function AdminDashboard() {
                       </div>
                     )}
 
-                    {/* Stats & Search Toolbar */}
                     <div className="space-y-3 bg-[#F4F7FA] p-3.5 rounded-2xl border border-slate-200/80">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="flex items-center space-x-2">
@@ -2536,7 +2682,6 @@ export default function AdminDashboard() {
                         </div>
                       </div>
 
-                      {/* Search Box */}
                       <div className="relative">
                         <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                         <input
@@ -2549,7 +2694,6 @@ export default function AdminDashboard() {
                       </div>
                     </div>
 
-                    {/* Roster Checkbox List */}
                     <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
                       {students
                         .filter((s) =>
@@ -2601,7 +2745,6 @@ export default function AdminDashboard() {
                     </div>
                   </div>
 
-                  {/* Footer */}
                   <div className="p-4 bg-[#F4F7FA] border-t border-slate-200 flex items-center justify-between gap-3">
                     <p className="text-[11px] text-slate-500">
                       Pencetakan PDF dan rekap absensi MK ini akan otomatis menyesuaikan mahasiswa terpilih.
@@ -2631,7 +2774,7 @@ export default function AdminDashboard() {
         </main>
       </div>
 
-      {/* Print Official Sheet Modal (Outside dashboard to allow clean paper print without UI) */}
+      {/* Print Official Sheet Modal */}
       {showRevPrintModal && activeRevCourse && activeRevSession && (
         <AttendanceSheetPrint
           course={activeRevCourse}
