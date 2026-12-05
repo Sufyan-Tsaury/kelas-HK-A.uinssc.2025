@@ -24,8 +24,6 @@ import {
   ChevronRight,
   Printer,
   ArrowRight,
-  Clock,
-  MapPin,
   Save,
   Check,
   ArrowLeft,
@@ -47,8 +45,29 @@ import {
 import { parsePdfRoster, parseCsvRoster } from '@/lib/pdfParser';
 import AttendanceSheetPrint from '@/components/attendance/AttendanceSheetPrint';
 import { exportSingleSessionCsv } from '@/lib/exportUtils';
-import { detectMeetingPlatform } from '@/lib/meetUtils';
 import confetti from 'canvas-confetti';
+
+function getCourseIconSrc(courseName: string): string {
+  const normalized = (courseName || '')
+    .toLowerCase()
+    .replace(/[’']/g, '')
+    .trim();
+
+  if (normalized.includes('praktik ibadah')) return '/icons/Praktik Ibadah.webp';
+  if (normalized.includes('ilmu tafsir')) return '/icons/Ilmu Tafsir.webp';
+  if (normalized.includes('bisnis islam')) return '/icons/Hukum Bisnis Islam.webp';
+  if (normalized.includes('qowaid')) return '/icons/Qowaid Fiqhiyyah.webp';
+  if (normalized.includes('perkawinan')) return '/icons/Hukum Perkawinan Islam.webp';
+  if (normalized.includes('perdata islam')) return '/icons/Hukum Perdata islam Indonesia.webp';
+  if (normalized.includes('kewarisan')) return '/icons/Hukum Kewarisan.webp';
+  if (normalized.includes('perdata internasional')) return '/icons/Hukum Perdata Internasional.webp';
+  if (normalized.includes('tarikh')) return '/icons/Tarikh Tasyri.webp';
+  if (normalized.includes('agraria')) return '/icons/Hukum Agraria.webp';
+  if (normalized.includes('hadits') || normalized.includes('hadis')) {
+    return '/icons/Hadis Hukum Keluarga.webp';
+  }
+  return '/logo.png';
+}
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -471,6 +490,10 @@ export default function AdminDashboard() {
     )
     .sort((a, b) => a.nim.trim().localeCompare(b.nim.trim(), undefined, { numeric: true }));
 
+  const activePjCourse = selectedCourseForPj
+    ? courses.find((c) => c.id === selectedCourseForPj.id) || selectedCourseForPj
+    : null;
+
   return (
     <>
       <div className={`min-h-screen bg-[#F4F7FA] flex flex-col md:flex-row text-[#0F2942] ${showRevPrintModal ? 'print:hidden' : ''}`}>
@@ -807,130 +830,109 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {/* Compact Cards Grid (Seukuran Kartu Ringkas 11 MK: Icon Kiri + Info Tengah + Tombol Edit Kanan) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {courses.map((crs) => {
-                    const assignedStudents = students.filter((s) => crs.pjNims.includes(s.nim));
+                    const iconSrc = getCourseIconSrc(crs.name);
+                    const pjCount = crs.pjNims.length;
+                    const enrolledCount =
+                      crs.enrolledStudentNims && crs.enrolledStudentNims.length > 0
+                        ? crs.enrolledStudentNims.length
+                        : students.length;
 
                     return (
                       <div
                         key={crs.id}
-                        className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs hover:border-[#1D70B8]/60 hover:shadow-sm transition-all flex flex-col justify-between group"
+                        className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-[#1D70B8]/60 hover:shadow-sm transition-all flex items-center justify-between gap-3 group"
                       >
-                        <div>
-                          <div className="flex items-center justify-between text-xs mb-2.5">
-                            <span className="font-mono font-bold text-[#1D70B8] bg-[#EBF5FF] border border-[#D0E4F7] px-2.5 py-0.5 rounded-md">
-                              {crs.code}
-                            </span>
-                            <span className="text-[11px] font-semibold text-slate-500">
-                              {crs.sks} SKS • Smt {crs.semester || 3} • {crs.day}
-                            </span>
-                          </div>
+                        {/* Kiri: Icon 3D Mata Kuliah */}
+                        <Link
+                          href={`/mata-kuliah/${crs.id}`}
+                          title={`Buka halaman ${crs.name}`}
+                          className="w-14 h-14 rounded-2xl bg-[#F4F7FA] border border-slate-200/70 p-2 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
+                        >
+                          <img
+                            src={iconSrc}
+                            alt={crs.name}
+                            loading="lazy"
+                            className="w-full h-full object-contain drop-shadow-2xs"
+                          />
+                        </Link>
 
-                          <h3 className="font-extrabold text-base text-[#0F2942] group-hover:text-[#1D70B8] transition-colors mb-1">
-                            {crs.name}
-                          </h3>
-                          <p className="text-xs text-slate-600 mb-3 font-medium">{crs.dosen}</p>
-
-                          {/* Schedule & Room info */}
-                          <div className="flex items-center space-x-2 text-[11px] text-slate-700 mb-3 bg-[#F8FAFC] p-2.5 rounded-xl border border-slate-200/80">
-                            <Clock className="w-3.5 h-3.5 text-[#1D70B8] flex-shrink-0" />
-                            <span className="font-mono font-bold">{crs.time}</span>
+                        {/* Tengah: Kode, Judul MK, Jadwal Ringkas & Status PJ */}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-[#1D70B8]">
+                            <span>{crs.code}</span>
                             <span className="text-slate-300">•</span>
-                            <MapPin className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
-                            <span className="font-semibold line-clamp-1">{crs.room}</span>
+                            <span className="font-sans text-slate-500 font-semibold">
+                              {crs.day}, {crs.time.replace(' WIB', '')}
+                            </span>
                           </div>
 
-                          {/* Kuliah Online / Meet Status */}
-                          <div className="flex items-center justify-between text-[11px] p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 mb-3">
-                            <span className="text-slate-500 font-semibold">Link Kuliah:</span>
-                            {crs.meetingUrl && crs.meetingUrl.trim() ? (
-                              <a
-                                href={crs.meetingUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-emerald-700 font-bold hover:underline flex items-center gap-1"
-                              >
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                <span>{detectMeetingPlatform(crs.meetingUrl).label} (Aktif)</span>
-                                <ExternalLink className="w-3 h-3" />
-                              </a>
-                            ) : (
-                              <span className="text-slate-400 font-medium text-[11px]">Belum ada tautan</span>
-                            )}
-                          </div>
+                          <Link
+                            href={`/mata-kuliah/${crs.id}`}
+                            className="block font-extrabold text-sm text-[#0F2942] group-hover:text-[#1D70B8] transition-colors truncate mt-0.5"
+                            title={crs.name}
+                          >
+                            {crs.name}
+                          </Link>
 
-                          {/* Assigned PJ List */}
-                          <div className="bg-[#F4F7FA] rounded-xl p-3.5 border border-slate-200/70 space-y-2">
-                            <div className="flex items-center justify-between text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">
-                              <span>Penanggung Jawab ({assignedStudents.length})</span>
-                            </div>
-
-                            {assignedStudents.length === 0 ? (
-                              <p className="text-xs text-[#1D70B8] italic py-1 font-medium">
-                                Belum ada PJ yang ditugaskan.
-                              </p>
-                            ) : (
-                              <div className="space-y-1.5">
-                                {assignedStudents.map((st) => (
-                                  <div
-                                    key={st.nim}
-                                    className="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200 text-xs shadow-2xs"
-                                  >
-                                    <div>
-                                      <p className="font-bold text-[#0F2942]">{st.name}</p>
-                                      <p className="text-[10px] text-slate-400 font-mono">NIM: {st.nim}</p>
-                                    </div>
-                                    <button
-                                      onClick={() => handleTogglePj(crs.id, st.nim)}
-                                      title="Cabut Penugasan PJ"
-                                      className="text-slate-400 hover:text-rose-600 p-1 rounded-lg hover:bg-rose-50 transition-colors"
-                                    >
-                                      ✕
-                                    </button>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
+                          <div className="flex items-center gap-2 mt-1.5 text-[10px]">
+                            <span
+                              className={`px-2 py-0.5 rounded-full font-bold ${
+                                pjCount > 0
+                                  ? 'bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]'
+                                  : 'bg-amber-50 text-amber-700 border border-amber-200'
+                              }`}
+                            >
+                              {pjCount > 0 ? `${pjCount} PJ` : 'Belum ada PJ'}
+                            </span>
+                            <span className="text-slate-400 font-semibold">
+                              {crs.sks} SKS • {enrolledCount} Mhs
+                            </span>
                           </div>
                         </div>
 
-                        {/* Action Buttons: 2x2 Grid Rapi & Kompak */}
-                        <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
+                        {/* Kanan: Tombol Edit & Aksi Cepat */}
+                        <div className="flex flex-col items-end gap-1.5 shrink-0">
                           <button
                             type="button"
                             onClick={() => handleOpenEditCourse(crs)}
-                            className="btn-sscasn-primary py-2 px-2.5 text-xs font-bold rounded-xl flex items-center justify-center space-x-1.5 active:scale-95"
+                            title="Edit Info & Jadwal MK"
+                            className="px-3 py-1.5 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white text-[11px] font-bold flex items-center gap-1 shadow-2xs transition-colors active:scale-95"
                           >
-                            <Edit2 className="w-3.5 h-3.5" />
-                            <span>Edit Info</span>
+                            <Edit2 className="w-3 h-3" />
+                            <span>Edit</span>
                           </button>
 
-                          <button
-                            type="button"
-                            onClick={() => setSelectedCourseForPj(crs)}
-                            className="btn-sscasn-secondary py-2 px-2.5 text-xs font-bold rounded-xl flex items-center justify-center space-x-1.5 active:scale-95"
-                          >
-                            <UserPlus className="w-3.5 h-3.5 text-[#1D70B8]" />
-                            <span>Atur PJ</span>
-                          </button>
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedCourseForPj(crs)}
+                              title="Atur Penanggung Jawab (PJ)"
+                              className="p-1.5 rounded-lg bg-[#F4F7FA] hover:bg-[#EBF5FF] text-slate-600 hover:text-[#1D70B8] border border-slate-200/80 transition-colors"
+                            >
+                              <UserPlus className="w-3.5 h-3.5" />
+                            </button>
 
-                          <button
-                            type="button"
-                            onClick={() => handleOpenEnrollModal(crs)}
-                            className="py-2 px-2.5 bg-[#EBF5FF] hover:bg-sky-100 text-[#1D70B8] text-xs font-bold rounded-xl border border-[#D0E4F7] transition-all flex items-center justify-center space-x-1.5 active:scale-95"
-                          >
-                            <Users className="w-3.5 h-3.5 text-[#1D70B8]" />
-                            <span>Peserta ({crs.enrolledStudentNims && crs.enrolledStudentNims.length > 0 ? crs.enrolledStudentNims.length : students.length})</span>
-                          </button>
+                            <button
+                              type="button"
+                              onClick={() => handleOpenEnrollModal(crs)}
+                              title={`Atur Mahasiswa Peserta (${enrolledCount})`}
+                              className="p-1.5 rounded-lg bg-[#F4F7FA] hover:bg-[#EBF5FF] text-slate-600 hover:text-[#1D70B8] border border-slate-200/80 transition-colors"
+                            >
+                              <Users className="w-3.5 h-3.5" />
+                            </button>
 
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteCourse(crs)}
-                            className="py-2 px-2.5 bg-[#FFF1F2] hover:bg-rose-100 text-[#E11D48] text-xs font-bold rounded-xl border border-rose-200 transition-all flex items-center justify-center space-x-1.5 active:scale-95"
-                          >
-                            <Trash2 className="w-3.5 h-3.5 text-[#E11D48]" />
-                            <span>Hapus MK</span>
-                          </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteCourse(crs)}
+                              title="Hapus Mata Kuliah"
+                              className="p-1.5 rounded-lg bg-[#F4F7FA] hover:bg-rose-50 text-slate-400 hover:text-[#E11D48] border border-slate-200/80 transition-colors"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
                         </div>
                       </div>
                     );
@@ -1865,17 +1867,17 @@ export default function AdminDashboard() {
             )}
 
             {/* MODAL: ASSIGN PJ FOR A COURSE */}
-            {selectedCourseForPj && (
+            {activePjCourse && (
               <div className="fixed inset-0 z-50 bg-[#0F2942]/50 backdrop-blur-xs flex items-center justify-center p-4">
                 <div className="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
                   {/* Header */}
                   <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between">
                     <div>
                       <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full text-sky-100 font-bold">
-                        {selectedCourseForPj.code}
+                        {activePjCourse.code}
                       </span>
                       <h3 className="text-base font-extrabold mt-1.5">
-                        Penugasan PJ: {selectedCourseForPj.name}
+                        Penugasan PJ: {activePjCourse.name}
                       </h3>
                       <p className="text-xs text-sky-100/90 mt-0.5">
                         Centang mahasiswa dari daftar di bawah untuk menjadikannya PJ mata kuliah ini.
@@ -1913,7 +1915,7 @@ export default function AdminDashboard() {
                       )
                       .sort((a, b) => a.nim.trim().localeCompare(b.nim.trim(), undefined, { numeric: true }))
                       .map((st) => {
-                        const isChecked = selectedCourseForPj.pjNims.includes(st.nim);
+                        const isChecked = activePjCourse.pjNims.includes(st.nim);
 
                         return (
                           <label
@@ -1928,7 +1930,7 @@ export default function AdminDashboard() {
                               <input
                                 type="checkbox"
                                 checked={isChecked}
-                                onChange={() => handleTogglePj(selectedCourseForPj.id, st.nim)}
+                                onChange={() => handleTogglePj(activePjCourse.id, st.nim)}
                                 className="w-4 h-4 rounded text-[#1D70B8] focus:ring-[#1D70B8]"
                               />
                               <div>
