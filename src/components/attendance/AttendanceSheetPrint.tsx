@@ -77,9 +77,6 @@ export default function AttendanceSheetPrint({
     exportSingleSessionCsv(course, session, sortedStudents, sessionRecords);
   };
 
-  const pjStudents = students.filter((s) => course.pjNims.includes(s.nim));
-  const pjNames = pjStudents.length > 0 ? pjStudents.map((s) => s.name).join(' & ') : 'Penanggung Jawab MK';
-
   const cleanCourseName = (course.name || '').replace(/[’‘]/g, "'");
   const cleanCourseCode = (course.code || '').replace(/[–—]/g, "-");
 
@@ -101,22 +98,6 @@ export default function AttendanceSheetPrint({
     }
   })();
 
-  const formattedDateOnly = (() => {
-    try {
-      const parts = session.date.split('-');
-      const d =
-        parts.length === 3
-          ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
-          : new Date(session.date);
-      const dayNum = String(d.getDate()).padStart(2, '0');
-      const monthName = d.toLocaleDateString('id-ID', { month: 'long' });
-      const yearNum = d.getFullYear();
-      return `${dayNum} ${monthName} ${yearNum}`;
-    } catch {
-      return session.date;
-    }
-  })();
-
   if (!mounted) return null;
 
   return createPortal(
@@ -130,12 +111,12 @@ export default function AttendanceSheetPrint({
           __html: `
             @page {
               size: A4 portrait;
-              margin: 8mm 10mm 8mm 10mm;
+              margin: 10mm 12mm 10mm 12mm;
             }
             @media print {
               @page {
                 size: A4 portrait;
-                margin: 8mm 10mm 8mm 10mm;
+                margin: 10mm 12mm 10mm 12mm;
               }
               body.print-sheet-active > *:not(#printable-attendance-sheet-wrapper) {
                 display: none !important;
@@ -147,13 +128,13 @@ export default function AttendanceSheetPrint({
       />
       <div
         id="printable-attendance-sheet"
-        className="bg-white text-slate-900 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200 my-6 print:m-0 print:p-0 print:w-[190mm] print:max-w-[190mm] print:shadow-none print:border-none print:rounded-none print:overflow-visible"
+        className="bg-white text-slate-900 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200 my-6 print:m-0 print:p-0 print:w-[186mm] print:max-w-[186mm] print:shadow-none print:border-none print:rounded-none print:overflow-visible"
       >
         {/* Action Header - Hidden when printing */}
         <div className="no-print bg-[#F4F7FA] p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center space-x-2.5">
             <span className="text-xs font-extrabold uppercase tracking-wider text-[#0F2942]">
-              Pratinjau Cetak Lembar Presensi Resmi
+              Pratinjau Cetak Daftar Hadir
             </span>
             <span className="text-[11px] px-2.5 py-1 rounded-lg bg-[#EBF5FF] text-[#1D70B8] font-bold border border-[#D0E4F7]">
               Siap Cetak / Simpan PDF
@@ -184,38 +165,20 @@ export default function AttendanceSheetPrint({
           </div>
         </div>
 
-        {/* Printable Document Content */}
+        {/* Printable Document Content (Simpel & Bersih Tanpa Kop Surat dan Tanda Tangan) */}
         <div className="p-6 sm:p-10 print:p-0 font-sans text-slate-900">
-          {/* Kop Surat Resmi Universitas */}
-          <div className="text-center pb-2 mb-3">
-            <h3 className="text-xs uppercase tracking-widest font-bold text-slate-800">
-              KEMENTERIAN AGAMA REPUBLIK INDONESIA
-            </h3>
-            <h1 className="text-base sm:text-lg font-black tracking-tight uppercase text-slate-950 mt-0.5">
-              UNIVERSITAS ISLAM NEGERI SIBER SYEKH NURJATI CIREBON
-            </h1>
-            <h2 className="text-xs sm:text-sm font-bold uppercase text-slate-800 mt-0.5">
-              FAKULTAS SYARIAH — PROGRAM STUDI HUKUM KELUARGA (AHWAL SYAKHSHIYYAH)
-            </h2>
-            <p className="text-[10px] text-slate-600 mt-0.5">
-              Alamat: Jl. Perjuangan, Sunyaragi, Kec. Kesambi, Kota Cirebon, Jawa Barat 45132 | Website: syekhnurjati.ac.id
-            </p>
-            <div className="border-b-2 border-slate-900 mt-2 mb-0.5"></div>
-            <div className="border-b border-slate-900"></div>
-          </div>
-
           {/* Document Title */}
-          <div className="text-center my-3">
-            <h3 className="text-sm sm:text-base font-black uppercase tracking-wider underline text-slate-950">
-              BERITA ACARA & DAFTAR HADIR PERKULIAHAN
-            </h3>
-            <p className="text-[11px] font-semibold text-slate-700 mt-0.5 tracking-wide">
-              KELAS HUKUM KELUARGA A (HK A) — ANGKATAN 2025 / SEMESTER GANJIL
+          <div className="text-center pb-3 mb-4 border-b-2 border-slate-900">
+            <h1 className="text-base sm:text-lg font-black uppercase tracking-wider text-slate-950">
+              DAFTAR HADIR PERKULIAHAN
+            </h1>
+            <p className="text-xs font-semibold text-slate-700 mt-0.5 tracking-wide">
+              KELAS HUKUM KELUARGA A (HK A) — ANGKATAN 2025
             </p>
           </div>
 
           {/* Metadata Grid */}
-          <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs bg-slate-50/70 print:bg-transparent p-3 rounded-lg border border-slate-200 print:border-none mb-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-x-6 gap-y-1.5 text-xs bg-slate-50/70 print:bg-transparent p-3.5 print:p-0 rounded-lg border border-slate-200 print:border-none mb-4">
             <div className="flex items-center">
               <span className="w-32 text-slate-600 font-medium">Mata Kuliah</span>
               <span className="font-bold text-slate-900">: {cleanCourseName} ({cleanCourseCode})</span>
@@ -240,21 +203,21 @@ export default function AttendanceSheetPrint({
               <span className="w-32 text-slate-600 font-medium">Waktu Perkuliahan</span>
               <span className="text-slate-900 font-medium">: {session.startTime} - {session.endTime} WIB</span>
             </div>
-            <div className="col-span-2 flex mt-1 pt-1 border-t border-slate-200 print:border-slate-300">
+            <div className="sm:col-span-2 print:col-span-2 flex mt-1 pt-1.5 border-t border-slate-200 print:border-slate-300">
               <span className="w-32 text-slate-600 font-medium flex-shrink-0">Materi / Topik</span>
-              <span className="text-slate-900 font-medium italic">: &quot;{session.topic}&quot;</span>
+              <span className="text-slate-900 font-medium">: {session.topic}</span>
             </div>
           </div>
 
           {/* Attendance Table */}
-          <table className="w-full text-left border-collapse border border-slate-700 font-sans text-[10.5px] mb-3">
+          <table className="w-full text-left border-collapse border border-slate-700 font-sans text-[11px] mb-4">
             <thead>
               <tr className="bg-slate-100 print:bg-slate-200/80 text-slate-900">
-                <th className="border border-slate-600 px-2 py-1 text-center w-10">No</th>
-                <th className="border border-slate-600 px-2 py-1 text-center w-32 font-mono">NIM</th>
-                <th className="border border-slate-600 px-2.5 py-1">Nama Mahasiswa</th>
-                <th className="border border-slate-600 px-2 py-1 text-center w-12">L/P</th>
-                <th className="border border-slate-600 px-2 py-1 text-center w-32">Status</th>
+                <th className="border border-slate-600 px-2 py-1.5 text-center w-10">No</th>
+                <th className="border border-slate-600 px-2 py-1.5 text-center w-32 font-mono">NIM</th>
+                <th className="border border-slate-600 px-2.5 py-1.5">Nama Mahasiswa</th>
+                <th className="border border-slate-600 px-2 py-1.5 text-center w-12">L/P</th>
+                <th className="border border-slate-600 px-2 py-1.5 text-center w-32">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -267,11 +230,11 @@ export default function AttendanceSheetPrint({
                     key={st.nim}
                     className={index % 2 === 0 ? 'bg-white' : 'bg-slate-50/40 print:bg-transparent'}
                   >
-                    <td className="border border-slate-400 px-2 py-0.5 text-center text-slate-700">{index + 1}</td>
-                    <td className="border border-slate-400 px-2 py-0.5 text-center font-mono text-slate-800">{st.nim}</td>
-                    <td className="border border-slate-400 px-2.5 py-0.5 font-semibold text-slate-900">{st.name}</td>
-                    <td className="border border-slate-400 px-2 py-0.5 text-center text-slate-700">{st.gender}</td>
-                    <td className="border border-slate-400 px-2 py-0.5 text-center font-bold">
+                    <td className="border border-slate-400 px-2 py-1 text-center text-slate-700">{index + 1}</td>
+                    <td className="border border-slate-400 px-2 py-1 text-center font-mono text-slate-800">{st.nim}</td>
+                    <td className="border border-slate-400 px-2.5 py-1 font-semibold text-slate-900">{st.name}</td>
+                    <td className="border border-slate-400 px-2 py-1 text-center text-slate-700">{st.gender}</td>
+                    <td className="border border-slate-400 px-2 py-1 text-center font-bold">
                       {status === 'HADIR' && <span className="text-emerald-800">HADIR</span>}
                       {status === 'IZIN' && <span className="text-blue-800">IZIN</span>}
                       {status === 'SAKIT' && <span className="text-amber-800">SAKIT</span>}
@@ -285,7 +248,7 @@ export default function AttendanceSheetPrint({
           </table>
 
           {/* Summary Box */}
-          <div className="font-sans text-xs border border-slate-400 p-2.5 rounded-lg bg-slate-50/50 print:bg-transparent flex flex-wrap items-center justify-between mb-4">
+          <div className="font-sans text-xs border border-slate-400 p-3 rounded-lg bg-slate-50/50 print:bg-transparent flex flex-wrap items-center justify-between">
             <div className="space-x-1">
               <span className="font-bold text-slate-900">Rekapitulasi: </span>
               <span>Total: <strong>{total} Mahasiswa</strong> | </span>
@@ -297,28 +260,6 @@ export default function AttendanceSheetPrint({
             </div>
             <div className="font-bold text-slate-900 mt-1 sm:mt-0">
               Persentase Kehadiran: <span className="text-[#1D70B8] print:text-slate-950 font-black">{pct}%</span>
-            </div>
-          </div>
-
-          {/* Signature Block */}
-          <div className="font-sans grid grid-cols-2 gap-8 text-xs pt-4 signature-block">
-            <div className="text-center space-y-16">
-              <p className="text-slate-800 font-medium">Mengetahui,<br />Dosen Pengampu Mata Kuliah</p>
-              <div className="pt-2 border-b border-slate-900 w-52 mx-auto">
-                <p className="font-bold text-slate-900">{course.dosen}</p>
-              </div>
-              <p className="text-[10px] text-slate-600 -mt-14 font-mono">NIP/NIDN. —</p>
-            </div>
-
-            <div className="text-center space-y-16">
-              <p className="text-slate-800 font-medium">
-                Cirebon, {formattedDateOnly}<br />
-                Penanggung Jawab (PJ) Mata Kuliah
-              </p>
-              <div className="pt-2 border-b border-slate-900 w-52 mx-auto">
-                <p className="font-bold text-slate-900">{pjNames}</p>
-              </div>
-              <p className="text-[10px] text-slate-600 -mt-14 font-mono">NIM Mahasiswa PJ</p>
             </div>
           </div>
         </div>
