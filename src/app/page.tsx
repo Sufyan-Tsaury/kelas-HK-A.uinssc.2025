@@ -6,22 +6,15 @@ import {
   BookOpen,
   Calendar,
   CalendarDays,
-  FileText,
   CheckCircle2,
-  Upload,
-  Trash2,
-  Download,
-  Lock,
-  User,
   Video,
-  ExternalLink,
   X,
   MapPin,
   ChevronRight,
   Search,
 } from 'lucide-react';
 import { appStore } from '@/lib/store';
-import { Course, Announcement, Student, CourseMaterial, AuthSession } from '@/lib/types';
+import { Course, Announcement, Student, AuthSession } from '@/lib/types';
 import { detectMeetingPlatform } from '@/lib/meetUtils';
 import ModalDialog from '@/components/common/ModalDialog';
 
@@ -111,8 +104,7 @@ export default function HomePage() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [students, setStudents] = useState<Student[]>([]);
-  const [materials, setMaterials] = useState<CourseMaterial[]>([]);
-  const [auth, setAuth] = useState<AuthSession | null>(null);
+  const [, setAuth] = useState<AuthSession | null>(null);
   const [activeSemester, setActiveSemester] = useState<number>(3);
 
   // Ref langsung ke DOM Hero (0 re-render React saat scroll)
@@ -126,21 +118,11 @@ export default function HomePage() {
   // Inline Roster Search
   const [rosterSearchQuery, setRosterSearchQuery] = useState<string>('');
 
-  // Detail Modals
-  const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  // Detail Modal Pengumuman
   const [selectedAnnouncement, setSelectedAnnouncement] = useState<Announcement | null>(null);
-
-  // Direct File Upload State
-  const [isUploading, setIsUploading] = useState(false);
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [showExitToast, setShowExitToast] = useState(false);
 
-  const selectedCourseRef = useRef(selectedCourse);
   const selectedAnnouncementRef = useRef(selectedAnnouncement);
-
-  useEffect(() => {
-    selectedCourseRef.current = selectedCourse;
-  }, [selectedCourse]);
 
   useEffect(() => {
     selectedAnnouncementRef.current = selectedAnnouncement;
@@ -197,8 +179,7 @@ export default function HomePage() {
     window.history.pushState({ isHomeRoot: true }, '', window.location.pathname);
 
     const handlePopState = () => {
-      if (selectedCourseRef.current || selectedAnnouncementRef.current) {
-        setSelectedCourse(null);
+      if (selectedAnnouncementRef.current) {
         setSelectedAnnouncement(null);
         window.history.pushState({ isHomeRoot: true }, '', window.location.pathname);
         return;
@@ -223,65 +204,11 @@ export default function HomePage() {
     };
   }, []);
 
-  const showToast = (msg: string) => {
-    setToastMsg(msg);
-    setTimeout(() => setToastMsg(null), 3500);
-  };
-
-  const handleDirectFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!auth) {
-      alert('Akses Ditolak: Anda harus login sebagai Mahasiswa, PJ, atau Admin untuk mengunggah berkas.');
-      e.target.value = '';
-      return;
-    }
-
-    const file = e.target.files?.[0];
-    if (!file || !selectedCourse) return;
-
-    setIsUploading(true);
-    const sizeInMb = (file.size / (1024 * 1024)).toFixed(2);
-    const fileSizeStr = `${sizeInMb} MB`;
-    const cleanFileName = file.name;
-
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const result = event.target?.result as string;
-      appStore.addMaterial({
-        courseId: selectedCourse.id,
-        title: cleanFileName,
-        type: 'TUGAS',
-        url: result,
-        uploadedBy: auth?.role === 'ADMIN' ? 'Admin' : (auth?.name || 'Mahasiswa'),
-        fileSize: fileSizeStr,
-      });
-      setIsUploading(false);
-      showToast(`Berkas "${cleanFileName}" berhasil diunggah!`);
-      e.target.value = '';
-    };
-    reader.onerror = () => {
-      setIsUploading(false);
-      alert('Gagal membaca berkas. Silakan coba lagi.');
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const handleDeleteMaterial = (id: string, title: string) => {
-    if (!auth) {
-      alert('Akses Ditolak: Anda harus login untuk menghapus berkas.');
-      return;
-    }
-    if (confirm(`Hapus berkas "${title}"? Tindakan ini akan menghapus berkas secara permanen.`)) {
-      appStore.deleteMaterial(id);
-      showToast(`Berkas "${title}" berhasil dihapus.`);
-    }
-  };
-
   useEffect(() => {
     const updateData = () => {
       setCourses(appStore.getCourses());
       setAnnouncements(appStore.getAnnouncements());
       setStudents(appStore.getStudents());
-      setMaterials(appStore.getMaterials());
       setAuth(appStore.getAuth());
       setActiveSemester(appStore.getActiveSemester());
     };
@@ -464,14 +391,13 @@ export default function HomePage() {
                     </div>
 
                     <div className="flex items-center gap-2.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedCourse(c)}
+                      <Link
+                        href={`/mata-kuliah/${c.id}`}
                         className="px-4 py-2 rounded-full border border-slate-200 hover:border-[#1D70B8] text-[#0F2942] hover:text-[#1D70B8] font-bold text-xs flex items-center gap-1.5 transition-all hover:-translate-y-0.5"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>Materi</span>
-                      </button>
+                      </Link>
                       {c.meetingUrl && c.meetingUrl.trim() ? (
                         <a
                           href={c.meetingUrl}
@@ -512,10 +438,9 @@ export default function HomePage() {
                   const iconSrc = getCourseIconSrc(c.name);
 
                   return (
-                    <button
+                    <Link
                       key={c.id}
-                      type="button"
-                      onClick={() => setSelectedCourse(c)}
+                      href={`/mata-kuliah/${c.id}`}
                       className="group flex flex-col items-center text-center focus:outline-none"
                     >
                       <div className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center transition-transform duration-200 group-hover:-translate-y-1 group-hover:scale-105 group-active:scale-95">
@@ -530,7 +455,7 @@ export default function HomePage() {
                       <h3 className="font-sans mt-2.5 font-bold text-[11px] sm:text-xs leading-snug line-clamp-2 text-[#0F2942] group-hover:text-[#1D70B8] transition-colors px-0.5">
                         {c.name}
                       </h3>
-                    </button>
+                    </Link>
                   );
                 })}
               </div>
@@ -715,10 +640,10 @@ export default function HomePage() {
                     ) : (
                       <div className="divide-y divide-slate-100">
                         {selectedDayCourses.map((c) => (
-                          <div
+                          <Link
                             key={c.id}
-                            onClick={() => setSelectedCourse(c)}
-                            className="py-4 first:pt-4 last:pb-2 group cursor-pointer flex items-start justify-between gap-4 hover:bg-slate-50/80 -mx-2.5 px-2.5 rounded-2xl transition-colors"
+                            href={`/mata-kuliah/${c.id}`}
+                            className="py-4 first:pt-4 last:pb-2 group flex items-start justify-between gap-4 hover:bg-slate-50/80 -mx-2.5 px-2.5 rounded-2xl transition-colors"
                           >
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
@@ -746,7 +671,7 @@ export default function HomePage() {
                             <div className="self-center shrink-0 text-slate-300 group-hover:text-[#1D70B8] group-hover:translate-x-0.5 transition-all">
                               <ChevronRight className="w-5 h-5" />
                             </div>
-                          </div>
+                          </Link>
                         ))}
                       </div>
                     )}
@@ -886,227 +811,6 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Modal: Detail Materi Mata Kuliah */}
-      <ModalDialog
-        open={Boolean(selectedCourse)}
-        onClose={() => setSelectedCourse(null)}
-        labelledBy="course-modal-title"
-        maxWidthClass="max-w-2xl"
-      >
-        {selectedCourse && (
-          <div className="rounded-[20px] overflow-hidden flex flex-col max-h-[88dvh]">
-            <div className="sscasn-hero-bg p-5 sm:p-6 text-white flex items-start justify-between shrink-0">
-              <div className="pr-4">
-                <span className="text-xs font-mono text-sky-200 font-bold">
-                  {selectedCourse.code} • {selectedCourse.sks} SKS
-                </span>
-                <h1 id="course-modal-title" className="font-display text-lg sm:text-xl font-bold mt-1">
-                  {selectedCourse.name}
-                </h1>
-                <p className="text-xs text-sky-100 mt-0.5">
-                  Dosen: {selectedCourse.dosen} | PJ: {getPjNames(selectedCourse.pjNims)}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedCourse(null)}
-                aria-label="Tutup Detail Mata Kuliah"
-                className="bg-white hover:bg-slate-100 text-[#0F2942] w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div
-              data-lenis-prevent
-              className="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1 text-xs bg-[#F4F7FA]"
-            >
-              <div>
-                <h2 className="font-sans font-bold text-[#0F2942] uppercase tracking-[0.08em] text-[11px] mb-1.5">
-                  Deskripsi & Silabus
-                </h2>
-                <p className="text-slate-600 leading-relaxed bg-white p-4 rounded-[20px] border border-slate-200/80">
-                  {selectedCourse.description}
-                </p>
-              </div>
-
-              <div className="p-4 sm:p-5 rounded-[20px] bg-white border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-start space-x-3">
-                  <Video className="w-5 h-5 text-[#1D70B8] flex-shrink-0 mt-0.5" />
-                  <div>
-                    <h2 className="font-display font-bold text-[#0F2942] text-sm">
-                      Kuliah Online (Tatap Muka Virtual)
-                    </h2>
-                    <p className="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
-                      Ruang tatap muka virtual tanpa batas waktu. Mahasiswa wajib login terlebih dahulu untuk bergabung.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-2 self-end sm:self-center flex-shrink-0">
-                  <Link
-                    href={auth ? `/kuliah-online/${selectedCourse.id}` : `/login?redirect=/kuliah-online/${selectedCourse.id}`}
-                    className="px-4 py-2 rounded-full bg-[#1D70B8] hover:bg-[#155996] text-white font-bold text-xs flex items-center space-x-1.5 transition-all hover:-translate-y-0.5"
-                  >
-                    <Video className="w-3.5 h-3.5" />
-                    <span>Masuk Ruang Kuliah</span>
-                  </Link>
-                </div>
-              </div>
-
-              <div>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 p-4 bg-white rounded-[20px] border border-slate-200/80">
-                  <div>
-                    <h2 className="font-sans font-bold text-[#0F2942] uppercase tracking-[0.08em] text-[11px]">
-                      Berkas Materi & Tugas Kuliah
-                    </h2>
-                    <p className="text-[11px] text-slate-500">
-                      {auth
-                        ? 'Daftar materi dan tugas perkuliahan.'
-                        : 'Login diperlukan untuk mengunggah materi.'}
-                    </p>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    {auth ? (
-                      <label
-                        className={`cursor-pointer px-4 py-2 rounded-full font-bold text-xs flex items-center space-x-2 transition-all ${
-                          isUploading
-                            ? 'bg-slate-400 text-white cursor-not-allowed'
-                            : 'bg-[#1D70B8] hover:bg-[#155996] text-white hover:-translate-y-0.5'
-                        }`}
-                      >
-                        <Upload className="w-4 h-4" />
-                        <span>{isUploading ? 'Mengunggah Berkas...' : 'Upload File / Tugas'}</span>
-                        <input
-                          type="file"
-                          onChange={handleDirectFileUpload}
-                          disabled={isUploading}
-                          className="hidden"
-                        />
-                      </label>
-                    ) : (
-                      <Link
-                        href="/login"
-                        className="px-4 py-2 rounded-full border border-slate-200 hover:border-[#1D70B8] text-[#0F2942] font-bold text-xs flex items-center space-x-1.5 transition-colors"
-                      >
-                        <Lock className="w-3.5 h-3.5 text-[#1D70B8]" />
-                        <span>Login untuk Upload</span>
-                      </Link>
-                    )}
-
-                    {selectedCourse.driveLink && auth && (
-                      <a
-                        href={selectedCourse.driveLink}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="px-4 py-2 rounded-full border border-slate-200 hover:border-[#1D70B8] text-[#0F2942] font-bold text-xs flex items-center space-x-1 transition-colors"
-                      >
-                        <span>Google Drive</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                {materials.filter((m) => m.courseId === selectedCourse.id).length === 0 ? (
-                  <div className="text-center py-8 bg-white rounded-[20px] border border-dashed border-slate-300 text-slate-500 space-y-1.5">
-                    <FileText className="w-8 h-8 mx-auto text-slate-400" />
-                    <p className="font-semibold text-[#0F2942]">
-                      Belum ada berkas atau tugas yang diunggah untuk mata kuliah ini.
-                    </p>
-                    {!auth && (
-                      <p className="text-[11px] text-slate-400">
-                        Silakan login terlebih dahulu untuk mengunggah materi perkuliahan.
-                      </p>
-                    )}
-                  </div>
-                ) : (
-                  <div className="space-y-2.5">
-                    {materials
-                      .filter((m) => m.courseId === selectedCourse.id)
-                      .map((mat) => (
-                        <div
-                          key={mat.id}
-                          className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-[20px] border border-slate-200/80 hover:border-[#1D70B8]/50 transition-all bg-white gap-3"
-                        >
-                          <div className="flex items-start space-x-3">
-                            <FileText className="w-5 h-5 text-[#1D70B8] flex-shrink-0 mt-0.5" />
-                            <div className="min-w-0 flex-1">
-                              <p className="font-bold text-[#0F2942] text-xs sm:text-sm">
-                                {mat.title}
-                              </p>
-                              <div className="text-[11px] text-slate-500 mt-1 flex flex-wrap items-center gap-1.5">
-                                <span className="inline-flex items-center gap-1 font-semibold text-[#1D70B8]">
-                                  <User className="w-3 h-3" />
-                                  <span>Oleh: {mat.uploadedBy || 'Mahasiswa'}</span>
-                                </span>
-                                <span>•</span>
-                                <span>{mat.uploadedAt}</span>
-                                {mat.fileSize && (
-                                  <>
-                                    <span>•</span>
-                                    <span className="font-mono text-slate-500">
-                                      {mat.fileSize}
-                                    </span>
-                                  </>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center space-x-2 self-end sm:self-center flex-shrink-0">
-                            {auth ? (
-                              <a
-                                href={mat.url}
-                                download={mat.title}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="px-4 py-1.5 rounded-full border border-slate-200 hover:bg-[#1D70B8] text-[#1D70B8] hover:text-white font-bold text-xs flex items-center space-x-1.5 transition-colors"
-                              >
-                                <Download className="w-3.5 h-3.5" />
-                                <span>Unduh / Buka</span>
-                              </a>
-                            ) : (
-                              <Link
-                                href="/login"
-                                className="px-3.5 py-1.5 rounded-full border border-slate-200 text-[#0F2942] font-bold text-xs flex items-center space-x-1.5"
-                              >
-                                <Lock className="w-3.5 h-3.5 text-[#1D70B8]" />
-                                <span>Login untuk Unduh</span>
-                              </Link>
-                            )}
-
-                            {auth && (
-                              <button
-                                type="button"
-                                onClick={() => handleDeleteMaterial(mat.id, mat.title)}
-                                title="Hapus berkas ini"
-                                aria-label={`Hapus berkas ${mat.title}`}
-                                className="p-2 rounded-full text-[#E11D48] hover:bg-rose-50 transition-colors"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="p-4 bg-white border-t border-slate-200 flex justify-end shrink-0">
-              <button
-                type="button"
-                onClick={() => setSelectedCourse(null)}
-                className="px-5 py-2 rounded-full border border-slate-200 hover:bg-slate-50 text-xs font-bold text-[#0F2942]"
-              >
-                Tutup
-              </button>
-            </div>
-          </div>
-        )}
-      </ModalDialog>
-
       {/* Modal: Detail Pengumuman */}
       <ModalDialog
         open={Boolean(selectedAnnouncement)}
@@ -1155,14 +859,6 @@ export default function HomePage() {
           </div>
         )}
       </ModalDialog>
-
-      {/* Floating Toast Notification */}
-      {toastMsg && (
-        <div role="status" aria-live="polite" className="fixed bottom-24 md:bottom-6 right-4 md:right-6 z-50 bg-[#092B4E] text-white px-5 py-3 rounded-full shadow-xl flex items-center space-x-2 text-xs font-semibold">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-          <span>{toastMsg}</span>
-        </div>
-      )}
 
       {/* Mobile Double-Back to Exit Toast */}
       {showExitToast && (
