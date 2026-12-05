@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Course, AttendanceSession, AttendanceRecord, Student } from '@/lib/types';
-import { Printer, Download, X, CheckCircle2 } from 'lucide-react';
+import { Printer, Download, X } from 'lucide-react';
 import { exportSingleSessionCsv } from '@/lib/exportUtils';
 
 interface AttendanceSheetPrintProps {
@@ -122,7 +122,7 @@ export default function AttendanceSheetPrint({
   return createPortal(
     <div
       id="printable-attendance-sheet-wrapper"
-      className="fixed inset-0 z-50 bg-stone-900/75 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 flex justify-center items-start print:static print:p-0 print:m-0 print:bg-white print:overflow-visible print:w-full print:h-auto print:block"
+      className="fixed inset-0 z-50 bg-[#0F2942]/60 backdrop-blur-xs overflow-y-auto p-4 sm:p-6 flex justify-center items-start print:static print:p-0 print:m-0 print:bg-white print:overflow-visible print:w-full print:h-auto print:block"
     >
       {/* Strict inline print stylesheet to guarantee desktop portrait orientation */}
       <style
@@ -147,114 +147,114 @@ export default function AttendanceSheetPrint({
       />
       <div
         id="printable-attendance-sheet"
-        className="bg-white text-stone-900 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden border border-stone-200 my-6 print:m-0 print:p-0 print:w-[190mm] print:max-w-[190mm] print:shadow-none print:border-none print:rounded-none print:overflow-visible"
+        className="bg-white text-slate-900 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200 my-6 print:m-0 print:p-0 print:w-[190mm] print:max-w-[190mm] print:shadow-none print:border-none print:rounded-none print:overflow-visible"
       >
         {/* Action Header - Hidden when printing */}
-        <div className="no-print bg-stone-100 p-4 border-b border-stone-200 flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-stone-700">
+        <div className="no-print bg-[#F4F7FA] p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center space-x-2.5">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#0F2942]">
               Pratinjau Cetak Lembar Presensi Resmi
             </span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold border border-amber-200">
+            <span className="text-[11px] px-2.5 py-1 rounded-lg bg-[#EBF5FF] text-[#1D70B8] font-bold border border-[#D0E4F7]">
               Siap Cetak / Simpan PDF
             </span>
           </div>
           <div className="flex items-center space-x-2">
             <button
               onClick={handleCsvDownload}
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white border border-stone-300 text-stone-700 hover:bg-stone-50 text-xs font-semibold shadow-xs transition-colors"
+              className="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:border-slate-400 text-xs font-bold shadow-2xs transition-colors"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5 text-[#1D70B8]" />
               <span>Unduh Excel (CSV)</span>
             </button>
             <button
               onClick={handlePrint}
-              className="flex items-center space-x-1.5 px-4 py-1.5 rounded-xl bg-[#9d5f2f] hover:bg-[#864d23] text-white text-xs font-bold shadow-md shadow-[#9d5f2f]/20 transition-all active:scale-95"
+              className="flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold shadow-sm transition-all active:scale-95"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Cetak / Simpan PDF</span>
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 text-stone-400 hover:text-stone-700 hover:bg-stone-200 rounded-xl transition-colors ml-2"
+              className="p-2 text-slate-400 hover:text-[#0F2942] hover:bg-slate-200/70 rounded-xl transition-colors ml-1"
               title="Tutup Pratinjau"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
         {/* Printable Document Content */}
-        <div className="p-6 sm:p-10 print:p-0 font-sans text-stone-900">
+        <div className="p-6 sm:p-10 print:p-0 font-sans text-slate-900">
           {/* Kop Surat Resmi Universitas */}
           <div className="text-center pb-2 mb-3">
-            <h3 className="text-xs uppercase tracking-widest font-bold text-stone-800">
+            <h3 className="text-xs uppercase tracking-widest font-bold text-slate-800">
               KEMENTERIAN AGAMA REPUBLIK INDONESIA
             </h3>
-            <h1 className="text-base sm:text-lg font-black tracking-tight uppercase text-stone-950 mt-0.5">
+            <h1 className="text-base sm:text-lg font-black tracking-tight uppercase text-slate-950 mt-0.5">
               UNIVERSITAS ISLAM NEGERI SIBER SYEKH NURJATI CIREBON
             </h1>
-            <h2 className="text-xs sm:text-sm font-bold uppercase text-stone-800 mt-0.5">
+            <h2 className="text-xs sm:text-sm font-bold uppercase text-slate-800 mt-0.5">
               FAKULTAS SYARIAH — PROGRAM STUDI HUKUM KELUARGA (AHWAL SYAKHSHIYYAH)
             </h2>
-            <p className="text-[10px] text-stone-600 mt-0.5">
+            <p className="text-[10px] text-slate-600 mt-0.5">
               Alamat: Jl. Perjuangan, Sunyaragi, Kec. Kesambi, Kota Cirebon, Jawa Barat 45132 | Website: syekhnurjati.ac.id
             </p>
-            <div className="border-b-2 border-stone-900 mt-2 mb-0.5"></div>
-            <div className="border-b border-stone-900"></div>
+            <div className="border-b-2 border-slate-900 mt-2 mb-0.5"></div>
+            <div className="border-b border-slate-900"></div>
           </div>
 
           {/* Document Title */}
           <div className="text-center my-3">
-            <h3 className="text-sm sm:text-base font-black uppercase tracking-wider underline text-stone-950">
+            <h3 className="text-sm sm:text-base font-black uppercase tracking-wider underline text-slate-950">
               BERITA ACARA & DAFTAR HADIR PERKULIAHAN
             </h3>
-            <p className="text-[11px] font-semibold text-stone-700 mt-0.5 tracking-wide">
+            <p className="text-[11px] font-semibold text-slate-700 mt-0.5 tracking-wide">
               KELAS HUKUM KELUARGA A (HK A) — ANGKATAN 2025 / SEMESTER GANJIL
             </p>
           </div>
 
           {/* Metadata Grid */}
-          <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs bg-stone-50/70 print:bg-transparent p-3 rounded-lg border border-stone-200 print:border-none mb-3">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs bg-slate-50/70 print:bg-transparent p-3 rounded-lg border border-slate-200 print:border-none mb-3">
             <div className="flex items-center">
-              <span className="w-32 text-stone-600 font-medium">Mata Kuliah</span>
-              <span className="font-bold text-stone-900">: {cleanCourseName} ({cleanCourseCode})</span>
+              <span className="w-32 text-slate-600 font-medium">Mata Kuliah</span>
+              <span className="font-bold text-slate-900">: {cleanCourseName} ({cleanCourseCode})</span>
             </div>
             <div className="flex items-center">
-              <span className="w-32 text-stone-600 font-medium">Pertemuan Ke</span>
-              <span className="font-bold text-stone-900">: Ke-{session.meetingNumber}</span>
+              <span className="w-32 text-slate-600 font-medium">Pertemuan Ke</span>
+              <span className="font-bold text-slate-900">: Ke-{session.meetingNumber}</span>
             </div>
             <div className="flex items-center">
-              <span className="w-32 text-stone-600 font-medium">Dosen Pengampu</span>
-              <span className="font-bold text-stone-900">: {course.dosen}</span>
+              <span className="w-32 text-slate-600 font-medium">Dosen Pengampu</span>
+              <span className="font-bold text-slate-900">: {course.dosen}</span>
             </div>
             <div className="flex items-center">
-              <span className="w-32 text-stone-600 font-medium">Hari / Tanggal</span>
-              <span className="text-stone-900 font-medium">: {formattedDate}</span>
+              <span className="w-32 text-slate-600 font-medium">Hari / Tanggal</span>
+              <span className="text-slate-900 font-medium">: {formattedDate}</span>
             </div>
             <div className="flex items-center">
-              <span className="w-32 text-stone-600 font-medium">Bobot SKS / Ruang</span>
-              <span className="text-stone-900 font-medium">: {course.sks} SKS / {course.room}</span>
+              <span className="w-32 text-slate-600 font-medium">Bobot SKS / Ruang</span>
+              <span className="text-slate-900 font-medium">: {course.sks} SKS / {course.room}</span>
             </div>
             <div className="flex items-center">
-              <span className="w-32 text-stone-600 font-medium">Waktu Perkuliahan</span>
-              <span className="text-stone-900 font-medium">: {session.startTime} - {session.endTime} WIB</span>
+              <span className="w-32 text-slate-600 font-medium">Waktu Perkuliahan</span>
+              <span className="text-slate-900 font-medium">: {session.startTime} - {session.endTime} WIB</span>
             </div>
-            <div className="col-span-2 flex mt-1 pt-1 border-t border-stone-200 print:border-stone-300">
-              <span className="w-32 text-stone-600 font-medium flex-shrink-0">Materi / Topik</span>
-              <span className="text-stone-900 font-medium italic">: &quot;{session.topic}&quot;</span>
+            <div className="col-span-2 flex mt-1 pt-1 border-t border-slate-200 print:border-slate-300">
+              <span className="w-32 text-slate-600 font-medium flex-shrink-0">Materi / Topik</span>
+              <span className="text-slate-900 font-medium italic">: &quot;{session.topic}&quot;</span>
             </div>
           </div>
 
           {/* Attendance Table */}
-          <table className="w-full text-left border-collapse border border-stone-700 font-sans text-[10.5px] mb-3">
+          <table className="w-full text-left border-collapse border border-slate-700 font-sans text-[10.5px] mb-3">
             <thead>
-              <tr className="bg-stone-100 print:bg-stone-200/80 text-stone-900">
-                <th className="border border-stone-600 px-2 py-1 text-center w-10">No</th>
-                <th className="border border-stone-600 px-2 py-1 text-center w-32 font-mono">NIM</th>
-                <th className="border border-stone-600 px-2.5 py-1">Nama Mahasiswa</th>
-                <th className="border border-stone-600 px-2 py-1 text-center w-12">L/P</th>
-                <th className="border border-stone-600 px-2 py-1 text-center w-32">Status</th>
+              <tr className="bg-slate-100 print:bg-slate-200/80 text-slate-900">
+                <th className="border border-slate-600 px-2 py-1 text-center w-10">No</th>
+                <th className="border border-slate-600 px-2 py-1 text-center w-32 font-mono">NIM</th>
+                <th className="border border-slate-600 px-2.5 py-1">Nama Mahasiswa</th>
+                <th className="border border-slate-600 px-2 py-1 text-center w-12">L/P</th>
+                <th className="border border-slate-600 px-2 py-1 text-center w-32">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -265,13 +265,13 @@ export default function AttendanceSheetPrint({
                 return (
                   <tr
                     key={st.nim}
-                    className={index % 2 === 0 ? 'bg-white' : 'bg-stone-50/40 print:bg-transparent'}
+                    className={index % 2 === 0 ? 'bg-white' : 'bg-slate-50/40 print:bg-transparent'}
                   >
-                    <td className="border border-stone-400 px-2 py-0.5 text-center text-stone-700">{index + 1}</td>
-                    <td className="border border-stone-400 px-2 py-0.5 text-center font-mono text-stone-800">{st.nim}</td>
-                    <td className="border border-stone-400 px-2.5 py-0.5 font-semibold text-stone-900">{st.name}</td>
-                    <td className="border border-stone-400 px-2 py-0.5 text-center text-stone-700">{st.gender}</td>
-                    <td className="border border-stone-400 px-2 py-0.5 text-center font-bold">
+                    <td className="border border-slate-400 px-2 py-0.5 text-center text-slate-700">{index + 1}</td>
+                    <td className="border border-slate-400 px-2 py-0.5 text-center font-mono text-slate-800">{st.nim}</td>
+                    <td className="border border-slate-400 px-2.5 py-0.5 font-semibold text-slate-900">{st.name}</td>
+                    <td className="border border-slate-400 px-2 py-0.5 text-center text-slate-700">{st.gender}</td>
+                    <td className="border border-slate-400 px-2 py-0.5 text-center font-bold">
                       {status === 'HADIR' && <span className="text-emerald-800">HADIR</span>}
                       {status === 'IZIN' && <span className="text-blue-800">IZIN</span>}
                       {status === 'SAKIT' && <span className="text-amber-800">SAKIT</span>}
@@ -285,9 +285,9 @@ export default function AttendanceSheetPrint({
           </table>
 
           {/* Summary Box */}
-          <div className="font-sans text-xs border border-stone-400 p-2.5 rounded-lg bg-stone-50/50 print:bg-transparent flex flex-wrap items-center justify-between mb-4">
+          <div className="font-sans text-xs border border-slate-400 p-2.5 rounded-lg bg-slate-50/50 print:bg-transparent flex flex-wrap items-center justify-between mb-4">
             <div className="space-x-1">
-              <span className="font-bold text-stone-900">Rekapitulasi: </span>
+              <span className="font-bold text-slate-900">Rekapitulasi: </span>
               <span>Total: <strong>{total} Mahasiswa</strong> | </span>
               <span className="text-emerald-800 font-bold">Hadir: {hadirCount}</span> |{' '}
               <span className="text-blue-800 font-bold">Izin: {izinCount}</span> |{' '}
@@ -295,30 +295,30 @@ export default function AttendanceSheetPrint({
               <span className="text-purple-800 font-bold">Dispensasi: {dispensasiCount}</span> |{' '}
               <span className="text-red-800 font-bold">Alpa: {alpaCount}</span>
             </div>
-            <div className="font-bold text-stone-900 mt-1 sm:mt-0">
-              Persentase Kehadiran: <span className="text-[#9d5f2f] font-black">{pct}%</span>
+            <div className="font-bold text-slate-900 mt-1 sm:mt-0">
+              Persentase Kehadiran: <span className="text-[#1D70B8] print:text-slate-950 font-black">{pct}%</span>
             </div>
           </div>
 
           {/* Signature Block */}
           <div className="font-sans grid grid-cols-2 gap-8 text-xs pt-4 signature-block">
             <div className="text-center space-y-16">
-              <p className="text-stone-800 font-medium">Mengetahui,<br />Dosen Pengampu Mata Kuliah</p>
-              <div className="pt-2 border-b border-stone-900 w-52 mx-auto">
-                <p className="font-bold text-stone-900">{course.dosen}</p>
+              <p className="text-slate-800 font-medium">Mengetahui,<br />Dosen Pengampu Mata Kuliah</p>
+              <div className="pt-2 border-b border-slate-900 w-52 mx-auto">
+                <p className="font-bold text-slate-900">{course.dosen}</p>
               </div>
-              <p className="text-[10px] text-stone-600 -mt-14 font-mono">NIP/NIDN. —</p>
+              <p className="text-[10px] text-slate-600 -mt-14 font-mono">NIP/NIDN. —</p>
             </div>
 
             <div className="text-center space-y-16">
-              <p className="text-stone-800 font-medium">
+              <p className="text-slate-800 font-medium">
                 Cirebon, {formattedDateOnly}<br />
                 Penanggung Jawab (PJ) Mata Kuliah
               </p>
-              <div className="pt-2 border-b border-stone-900 w-52 mx-auto">
-                <p className="font-bold text-stone-900">{pjNames}</p>
+              <div className="pt-2 border-b border-slate-900 w-52 mx-auto">
+                <p className="font-bold text-slate-900">{pjNames}</p>
               </div>
-              <p className="text-[10px] text-stone-600 -mt-14 font-mono">NIM Mahasiswa PJ</p>
+              <p className="text-[10px] text-slate-600 -mt-14 font-mono">NIM Mahasiswa PJ</p>
             </div>
           </div>
         </div>
