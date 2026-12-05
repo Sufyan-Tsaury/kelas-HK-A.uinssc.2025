@@ -8,7 +8,6 @@ import {
   AuthSession,
   AttendanceStatus,
   LibraryItem,
-  LibraryCategory,
 } from './types';
 import {
   INITIAL_STUDENTS,
@@ -45,6 +44,39 @@ export function sortStudentsByNim(studentsList?: Student[] | null): Student[] {
     const nimB = (b?.nim || '').trim();
     return nimA.localeCompare(nimB, undefined, { numeric: true });
   });
+}
+
+// Helper to normalize pj_nims / enrolled_student_nims from Supabase (text[], jsonb, or JSON string)
+export function normalizeNimArray(raw: unknown): string[] {
+  if (!raw) return [];
+  let list: unknown[] = [];
+
+  if (Array.isArray(raw)) {
+    list = raw;
+  } else if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (!trimmed) return [];
+    if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) list = parsed;
+      } catch {
+        list = trimmed.slice(1, -1).split(',');
+      }
+    } else if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+      list = trimmed.slice(1, -1).split(',');
+    } else {
+      list = trimmed.split(',');
+    }
+  }
+
+  return Array.from(
+    new Set(
+      list
+        .map((item) => String(item ?? '').replace(/^["']|["']$/g, '').trim())
+        .filter(Boolean)
+    )
+  );
 }
 
 // Helpers to encode/decode enrolled students and meeting link into course description for cloud persistence
@@ -123,10 +155,10 @@ class Store {
       this.syncFromSupabase();
     });
 
-    // Periodic heartbeat sync every 5 seconds
+    // Periodic heartbeat sync every 30 seconds to conserve Supabase free-tier egress quota
     setInterval(() => {
       this.syncFromSupabase();
-    }, 5000);
+    }, 30000);
 
     // Supabase Realtime Channel
     if (isSupabaseConfigured()) {
@@ -144,7 +176,6 @@ class Store {
             'postgres_changes',
             { event: '*', schema: 'public', table: 'library_items' },
             () => {
-              console.log('Realtime update: Perubahan data library_items terdeteksi dari cloud.');
               this.syncFromSupabase();
             }
           )
@@ -165,7 +196,7 @@ class Store {
           courses: Array.isArray(parsed.courses) && parsed.courses.length > 0
             ? parsed.courses.map((c: any) => ({
                 ...c,
-                pjNims: Array.isArray(c?.pjNims) ? c.pjNims.filter(Boolean) : [],
+                pjNims: normalizeNimArray(c?.pjNims),
                 day: c?.day || 'Senin',
                 time: c?.time || '07:30 - 09:10 WIB',
                 code: c?.code || 'HKI-000',
@@ -231,7 +262,7 @@ class Store {
       const { data: remoteStudents } = await supabase.from('students').select('*');
       if (remoteStudents && remoteStudents.length > 0) {
         this.state.students = sortStudentsByNim(remoteStudents.map((s: any) => ({
-          nim: s.nim,
+          nim: String(s.nim || '').trim(),
           name: s.name,
           gender: s.gender || 'L',
           pin: s.pin || undefined,
@@ -247,15 +278,17 @@ class Store {
       if (remoteCourses && remoteCourses.length > 0) {
         this.state.courses = remoteCourses.map((c: any) => {
           const { cleanDescription, enrolledStudentNims: decodedEnrolled, meetingUrl: decodedMeet } = decodeCourseDescription(c.description);
-          let enrolled = Array.isArray(c.enrolled_student_nims) && c.enrolled_student_nims.length > 0
-            ? c.enrolled_student_nims
-            : decodedEnrolled;
+          const remoteEnrolled = normalizeNimArray(c.enrolled_student_nims);
+          let enrolled = remoteEnrolled.length > 0 ? remoteEnrolled : decodedEnrolled;
 
           // Preserve from existing local state if remote does not specify
           const existing = this.state.courses.find((x) => x.id === c.id);
           if (!enrolled && existing?.enrolledStudentNims && existing.enrolledStudentNims.length > 0) {
             enrolled = existing.enrolledStudentNims;
           }
+
+          const remotePjNims = normalizeNimArray(c.pj_nims);
+          const pjNims = remotePjNims.length > 0 ? remotePjNims : normalizeNimArray(existing?.pjNims);
           const meetingUrl = decodedMeet || existing?.meetingUrl || undefined;
 
           return {
@@ -268,7 +301,7 @@ class Store {
             day: c.day,
             time: c.time,
             room: c.room,
-            pjNims: c.pj_nims || [],
+            pjNims,
             description: cleanDescription,
             driveLink: c.drive_link || undefined,
             rpsLink: c.rps_link || undefined,
@@ -308,7 +341,7 @@ class Store {
             id: r.id,
             sessionId: r.session_id,
             courseId: r.course_id,
-            studentNim: r.student_nim,
+            studentNim: String(r.student_nim || '').trim(),
             status: (isDispensasi ? 'DISPENSASI' : r.status) as AttendanceStatus,
             notes:
               typeof r.notes === 'string' && r.notes.startsWith('[DISPENSASI]')
@@ -386,7 +419,6 @@ class Store {
         }));
       }
 
-
       // 7. Fetch Library Items & Auto-Sync Local Uploads to Cloud
       try {
         const { data: remoteLib, error: libErr } = await supabase.from('library_items').select('*');
@@ -408,7 +440,6 @@ class Store {
             uploadedAt: l.uploaded_at || new Date().toISOString().split('T')[0],
           }));
 
-          // Deteksi berkas tugas yang tersimpan di perangkat lokal Admin tapi belum masuk ke Supabase Cloud
           const remoteIds = new Set(remoteItems.map((r: any) => r.id));
           const currentLocal = this.state.libraryItems || [];
           const pendingSync = currentLocal.filter(
@@ -416,7 +447,6 @@ class Store {
           );
 
           if (pendingSync.length > 0) {
-            console.log(`Sinkronisasi Cloud: Mengunggah ${pendingSync.length} berkas lokal ke Supabase...`);
             for (const item of pendingSync) {
               await supabase.from('library_items').upsert({
                 id: item.id,
@@ -440,7 +470,7 @@ class Store {
             this.state.libraryItems = remoteItems.length > 0 ? remoteItems : (this.state.libraryItems || INITIAL_LIBRARY_ITEMS);
           }
         }
-      } catch (libErr) {
+      } catch {
         // Fallback: table might not exist in Supabase yet, keep local libraryItems
       }
 
@@ -518,17 +548,18 @@ class Store {
     if (this.findStudentByNim(student.nim)) {
       return false;
     }
-    this.state.students.push(student);
+    const cleanStudent = { ...student, nim: student.nim.trim() };
+    this.state.students.push(cleanStudent);
     this.state.students = sortStudentsByNim(this.state.students);
     this.save();
 
     if (isSupabaseConfigured()) {
       supabase.from('students').upsert({
-        nim: student.nim,
-        name: student.name,
-        gender: student.gender,
-        is_pin_set: student.isPinSet,
-        status: student.status,
+        nim: cleanStudent.nim,
+        name: cleanStudent.name,
+        gender: cleanStudent.gender,
+        is_pin_set: cleanStudent.isPinSet,
+        status: cleanStudent.status,
       }).then();
     }
     return true;
@@ -536,18 +567,20 @@ class Store {
 
   public importStudents(newStudents: Student[], replace: boolean = false) {
     if (replace) {
-      this.state.students = sortStudentsByNim(newStudents);
+      this.state.students = sortStudentsByNim(newStudents.map((s) => ({ ...s, nim: s.nim.trim() })));
     } else {
       newStudents.forEach((ns) => {
-        const idx = this.state.students.findIndex((s) => s.nim.trim() === ns.nim.trim());
+        const cleanNim = ns.nim.trim();
+        const idx = this.state.students.findIndex((s) => s.nim.trim() === cleanNim);
         if (idx >= 0) {
           this.state.students[idx] = {
             ...ns,
+            nim: cleanNim,
             pin: this.state.students[idx].pin || ns.pin,
             isPinSet: this.state.students[idx].isPinSet || ns.isPinSet,
           };
         } else {
-          this.state.students.push(ns);
+          this.state.students.push({ ...ns, nim: cleanNim });
         }
       });
       this.state.students = sortStudentsByNim(this.state.students);
@@ -556,7 +589,7 @@ class Store {
 
     if (isSupabaseConfigured()) {
       const dbRows = this.state.students.map((s) => ({
-        nim: s.nim,
+        nim: s.nim.trim(),
         name: s.name,
         gender: s.gender,
         is_pin_set: s.isPinSet,
@@ -647,24 +680,28 @@ class Store {
     if (existing) {
       return false;
     }
-    this.state.courses.push(course);
+    const cleanCourse = {
+      ...course,
+      pjNims: normalizeNimArray(course.pjNims),
+    };
+    this.state.courses.push(cleanCourse);
     this.save();
 
     if (isSupabaseConfigured()) {
       const payload: any = {
-        id: course.id,
-        code: course.code,
-        name: course.name,
-        dosen: course.dosen,
-        sks: course.sks,
-        semester: course.semester || 3,
-        day: course.day,
-        time: course.time,
-        room: course.room,
-        pj_nims: course.pjNims || [],
-        description: encodeCourseDescription(course.description, course.enrolledStudentNims, course.meetingUrl),
-        drive_link: course.driveLink || '',
-        rps_link: course.rpsLink || null,
+        id: cleanCourse.id,
+        code: cleanCourse.code,
+        name: cleanCourse.name,
+        dosen: cleanCourse.dosen,
+        sks: cleanCourse.sks,
+        semester: cleanCourse.semester || 3,
+        day: cleanCourse.day,
+        time: cleanCourse.time,
+        room: cleanCourse.room,
+        pj_nims: cleanCourse.pjNims,
+        description: encodeCourseDescription(cleanCourse.description, cleanCourse.enrolledStudentNims, cleanCourse.meetingUrl),
+        drive_link: cleanCourse.driveLink || '',
+        rps_link: cleanCourse.rpsLink || null,
       };
       supabase.from('courses').insert(payload).then();
     }
@@ -695,7 +732,11 @@ class Store {
   public updateCourse(id: string, updates: Partial<Course>) {
     const idx = this.state.courses.findIndex((c) => c.id === id);
     if (idx >= 0) {
-      this.state.courses[idx] = { ...this.state.courses[idx], ...updates };
+      const merged = { ...this.state.courses[idx], ...updates };
+      if (updates.pjNims !== undefined) {
+        merged.pjNims = normalizeNimArray(updates.pjNims);
+      }
+      this.state.courses[idx] = merged;
       this.save();
 
       if (isSupabaseConfigured()) {
@@ -704,7 +745,7 @@ class Store {
         const updatePayload: any = {
           code: c.code,
           name: c.name,
-          pj_nims: c.pjNims,
+          pj_nims: normalizeNimArray(c.pjNims),
           dosen: c.dosen,
           room: c.room,
           day: c.day,
@@ -782,12 +823,13 @@ class Store {
   public assignPj(courseId: string, pjNims: string[]) {
     const idx = this.state.courses.findIndex((c) => c.id === courseId);
     if (idx >= 0) {
-      this.state.courses[idx].pjNims = pjNims;
+      const cleanPjNims = normalizeNimArray(pjNims);
+      this.state.courses[idx].pjNims = cleanPjNims;
       this.save();
 
       if (isSupabaseConfigured()) {
         supabase.from('courses').update({
-          pj_nims: pjNims,
+          pj_nims: cleanPjNims,
         }).eq('id', courseId).then();
       }
     }
@@ -830,7 +872,11 @@ class Store {
         is_open_for_self_checkin: sessionData.isOpenForSelfCheckin,
         checkin_code: sessionData.checkinCode,
         created_by_nim: sessionData.createdByNim,
-      }).then();
+      }).then(({ error }) => {
+        if (error) {
+          console.error('Supabase insert attendance_sessions error:', error.message, error.details);
+        }
+      });
     }
 
     return newSession;
@@ -884,8 +930,9 @@ class Store {
     verifiedBy: string,
     notes?: string
   ) {
+    const cleanNim = studentNim.trim();
     const existingIdx = this.state.records.findIndex(
-      (r) => r.sessionId === sessionId && r.studentNim.trim() === studentNim.trim()
+      (r) => r.sessionId === sessionId && r.studentNim.trim() === cleanNim
     );
 
     let recId = `rec-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
@@ -905,7 +952,7 @@ class Store {
         id: recId,
         sessionId,
         courseId,
-        studentNim: studentNim.trim(),
+        studentNim: cleanNim,
         status,
         notes,
         timestamp: now,
@@ -916,8 +963,6 @@ class Store {
     this.save();
 
     if (isSupabaseConfigured()) {
-      // Supabase table has check constraint: status IN ('HADIR', 'IZIN', 'SAKIT', 'ALPA')
-      // If status is DISPENSASI, store in Supabase as status: 'IZIN' with '[DISPENSASI]' in notes
       const isDispensasi = status === 'DISPENSASI';
       const supabaseStatus = isDispensasi ? 'IZIN' : status;
       const actualNotes =
@@ -933,18 +978,21 @@ class Store {
         : actualNotes || null;
 
       try {
-        await supabase.from('attendance_records').upsert(
+        const { error } = await supabase.from('attendance_records').upsert(
           {
             id: recId,
             session_id: sessionId,
             course_id: courseId,
-            student_nim: studentNim.trim(),
+            student_nim: cleanNim,
             status: supabaseStatus,
             notes: supabaseNotes,
             verified_by: verifiedBy,
           },
           { onConflict: 'session_id, student_nim' }
         );
+        if (error) {
+          console.error('Supabase upsert attendance_records error:', error.message, error.details);
+        }
       } catch (err) {
         console.error('Error syncing record to Supabase:', err);
       }
@@ -966,9 +1014,10 @@ class Store {
     const upsertPayload: any[] = [];
 
     targetStudents.forEach((student) => {
+      const cleanNim = student.nim.trim();
       const existingIdx = this.state.records.findIndex(
         (r) =>
-          r.sessionId === sessionId && r.studentNim.trim() === student.nim.trim()
+          r.sessionId === sessionId && r.studentNim.trim() === cleanNim
       );
       let recId = `rec-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
       if (existingIdx >= 0) {
@@ -984,7 +1033,7 @@ class Store {
           id: recId,
           sessionId,
           courseId,
-          studentNim: student.nim.trim(),
+          studentNim: cleanNim,
           status,
           timestamp: now,
           verifiedBy,
@@ -995,7 +1044,7 @@ class Store {
         id: recId,
         session_id: sessionId,
         course_id: courseId,
-        student_nim: student.nim.trim(),
+        student_nim: cleanNim,
         status: supabaseStatus,
         notes: supabaseNotes,
         verified_by: verifiedBy,
@@ -1006,15 +1055,17 @@ class Store {
 
     if (isSupabaseConfigured() && upsertPayload.length > 0) {
       try {
-        await supabase
+        const { error } = await supabase
           .from('attendance_records')
           .upsert(upsertPayload, { onConflict: 'session_id, student_nim' });
+        if (error) {
+          console.error('Supabase batch upsert attendance_records error:', error.message, error.details);
+        }
       } catch (err) {
         console.error('Error batch syncing records to Supabase:', err);
       }
     }
   }
-
 
   // --- E-Library & Repositori Tugas (Semester 1 s.d. 8) ---
   public getLibraryItems(semester?: number, courseId?: string, category?: string): LibraryItem[] {
@@ -1077,7 +1128,6 @@ class Store {
     const target = this.state.libraryItems.find((i) => i.id === id);
     if (!target) return false;
 
-    // Hanya Admin atau mahasiswa yang mengunggah berkas tersebut yang berhak menghapus
     if (!isAdmin && requesterNim && target.uploadedByNim && target.uploadedByNim !== requesterNim) {
       return false;
     }
