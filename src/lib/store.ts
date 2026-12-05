@@ -258,57 +258,89 @@ class Store {
     this.isSyncingWithSupabase = true;
 
     try {
-      // 1. Fetch Students
-      const { data: remoteStudents } = await supabase.from('students').select('*');
-      if (remoteStudents && remoteStudents.length > 0) {
-        this.state.students = sortStudentsByNim(remoteStudents.map((s: any) => ({
-          nim: String(s.nim || '').trim(),
-          name: s.name,
-          gender: s.gender || 'L',
-          pin: s.pin || undefined,
-          isPinSet: Boolean(s.is_pin_set),
-          phone: s.phone || undefined,
-          status: s.status || 'AKTIF',
-          createdAt: s.created_at || '2025-09-01',
-        })));
+      // 1. Fetch Students (Auto-seed ke Supabase jika tabel baru masih 0 baris)
+      const { data: remoteStudents, error: errStudents } = await supabase.from('students').select('*');
+      if (!errStudents && remoteStudents) {
+        if (remoteStudents.length > 0) {
+          this.state.students = sortStudentsByNim(remoteStudents.map((s: any) => ({
+            nim: String(s.nim || '').trim(),
+            name: s.name,
+            gender: s.gender || 'L',
+            pin: s.pin || undefined,
+            isPinSet: Boolean(s.is_pin_set),
+            phone: s.phone || undefined,
+            status: s.status || 'AKTIF',
+            createdAt: s.created_at || '2025-09-01',
+          })));
+        } else if (this.state.students.length > 0) {
+          const seedRows = this.state.students.map((s) => ({
+            nim: s.nim.trim(),
+            name: s.name,
+            gender: s.gender || 'L',
+            pin: s.pin || null,
+            is_pin_set: Boolean(s.isPinSet),
+            phone: s.phone || null,
+            status: s.status || 'AKTIF',
+            created_at: s.createdAt || '2025-09-01',
+          }));
+          await supabase.from('students').upsert(seedRows);
+        }
       }
 
-      // 2. Fetch Courses
-      const { data: remoteCourses } = await supabase.from('courses').select('*');
-      if (remoteCourses && remoteCourses.length > 0) {
-        this.state.courses = remoteCourses.map((c: any) => {
-          const { cleanDescription, enrolledStudentNims: decodedEnrolled, meetingUrl: decodedMeet } = decodeCourseDescription(c.description);
-          const remoteEnrolled = normalizeNimArray(c.enrolled_student_nims);
-          let enrolled = remoteEnrolled.length > 0 ? remoteEnrolled : decodedEnrolled;
+      // 2. Fetch Courses (Auto-seed ke Supabase jika tabel baru masih 0 baris)
+      const { data: remoteCourses, error: errCourses } = await supabase.from('courses').select('*');
+      if (!errCourses && remoteCourses) {
+        if (remoteCourses.length > 0) {
+          this.state.courses = remoteCourses.map((c: any) => {
+            const { cleanDescription, enrolledStudentNims: decodedEnrolled, meetingUrl: decodedMeet } = decodeCourseDescription(c.description);
+            const remoteEnrolled = normalizeNimArray(c.enrolled_student_nims);
+            let enrolled = remoteEnrolled.length > 0 ? remoteEnrolled : decodedEnrolled;
 
-          // Preserve from existing local state if remote does not specify
-          const existing = this.state.courses.find((x) => x.id === c.id);
-          if (!enrolled && existing?.enrolledStudentNims && existing.enrolledStudentNims.length > 0) {
-            enrolled = existing.enrolledStudentNims;
-          }
+            const existing = this.state.courses.find((x) => x.id === c.id);
+            if (!enrolled && existing?.enrolledStudentNims && existing.enrolledStudentNims.length > 0) {
+              enrolled = existing.enrolledStudentNims;
+            }
 
-          const remotePjNims = normalizeNimArray(c.pj_nims);
-          const pjNims = remotePjNims.length > 0 ? remotePjNims : normalizeNimArray(existing?.pjNims);
-          const meetingUrl = decodedMeet || existing?.meetingUrl || undefined;
+            const remotePjNims = normalizeNimArray(c.pj_nims);
+            const pjNims = remotePjNims.length > 0 ? remotePjNims : normalizeNimArray(existing?.pjNims);
+            const meetingUrl = decodedMeet || existing?.meetingUrl || undefined;
 
-          return {
+            return {
+              id: c.id,
+              code: c.code,
+              name: c.name,
+              dosen: c.dosen,
+              sks: c.sks !== undefined && c.sks !== null ? Number(c.sks) : 2,
+              semester: c.semester || 3,
+              day: c.day,
+              time: c.time,
+              room: c.room,
+              pjNims,
+              description: cleanDescription,
+              driveLink: c.drive_link || undefined,
+              rpsLink: c.rps_link || undefined,
+              enrolledStudentNims: enrolled,
+              meetingUrl: meetingUrl,
+            };
+          });
+        } else if (this.state.courses.length > 0) {
+          const seedCourses = this.state.courses.map((c) => ({
             id: c.id,
             code: c.code,
             name: c.name,
             dosen: c.dosen,
-            sks: c.sks !== undefined && c.sks !== null ? Number(c.sks) : 2,
+            sks: c.sks || 2,
             semester: c.semester || 3,
             day: c.day,
             time: c.time,
             room: c.room,
-            pjNims,
-            description: cleanDescription,
-            driveLink: c.drive_link || undefined,
-            rpsLink: c.rps_link || undefined,
-            enrolledStudentNims: enrolled,
-            meetingUrl: meetingUrl,
-          };
-        });
+            pj_nims: normalizeNimArray(c.pjNims),
+            description: encodeCourseDescription(c.description, c.enrolledStudentNims, c.meetingUrl),
+            drive_link: c.driveLink || null,
+            rps_link: c.rpsLink || null,
+          }));
+          await supabase.from('courses').upsert(seedCourses);
+        }
       }
 
       // 3. Fetch Sessions
