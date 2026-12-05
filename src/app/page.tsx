@@ -437,14 +437,7 @@ export default function HomePage() {
                   </h2>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('jadwal-seminggu')}
-                  className="text-xs font-bold text-[#1D70B8] hover:text-[#0B3B66] flex items-center gap-1 transition-colors"
-                >
-                  <span>Lihat Jadwal Seminggu</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                
               </div>
 
               {todayCourses.length === 0 ? (
@@ -524,16 +517,11 @@ export default function HomePage() {
             <section id="matakuliah" className="scroll-mt-24">
               <div className="flex flex-wrap items-end justify-between gap-2 mb-5">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#1D70B8]">
-                    Repositori Akademik • {courses.length} Mata Kuliah
-                  </p>
+                
                   <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0F2942] tracking-tight mt-0.5">
                     Mata Kuliah & Berkas Tugas
                   </h2>
                 </div>
-                <p className="text-xs text-slate-500">
-                  Ketuk ikon mata kuliah untuk membuka silabus dan berkas tugas
-                </p>
               </div>
 
               <div className="sscasn-card p-6 sm:p-8">
@@ -580,9 +568,6 @@ export default function HomePage() {
                     Jadwal Kuliah Seminggu
                   </h2>
                 </div>
-                <p className="text-xs text-slate-500">
-                  Ketuk lingkaran hari pada alur linimasa untuk melihat jadwal
-                </p>
               </div>
 
               <div className="sscasn-card overflow-hidden">
@@ -787,10 +772,7 @@ export default function HomePage() {
                       )}
                     </div>
 
-                    <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                      <span>Klik nama mata kuliah untuk membuka materi & tugas</span>
-                      <span>WIB (UTC+7)</span>
-                    </div>
+                    
                   </div>
                 </div>
               </div>
@@ -863,9 +845,7 @@ export default function HomePage() {
             <section id="mahasiswa-kelas" className="scroll-mt-24">
               <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#1D70B8]">
-                    Direktori Angkatan • {students.length} Mahasiswa
-                  </p>
+          
                   <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0F2942] tracking-tight mt-0.5">
                     Daftar Mahasiswa Resmi HK A 2025
                   </h2>
