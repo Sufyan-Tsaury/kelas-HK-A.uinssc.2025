@@ -4,7 +4,7 @@ const supabaseUrl =
   process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://mndlahushhtjnrmwlckn.supabase.co';
 const supabaseAnonKey =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1uZGxhaHVzaGh0am5ybXdsY2tuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MzY3NjgsImV4cCI6MjExMjAxMjc2OH0.oxHU6e9t0ZL1IGH8cZg8t8CIjhyBKJsouytOsO-3zmY';
+  'sb_publishable_hiuo0LvWlM3RSHqPN2r3mg_YToGsf5S';
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
