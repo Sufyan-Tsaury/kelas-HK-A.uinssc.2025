@@ -654,15 +654,36 @@ class Store {
     this.notify();
   }
 
-  public deleteStudent(nim: string) {
-    this.state.students = this.state.students.filter((s) => s.nim.trim() !== nim.trim());
+  public async deleteStudent(nim: string) {
+    const cleanNim = nim.trim();
+    this.state.students = this.state.students.filter((s) => s.nim.trim() !== cleanNim);
+
+    const affectedCourses: Course[] = [];
     this.state.courses.forEach((c) => {
-      c.pjNims = c.pjNims.filter((pNim) => pNim.trim() !== nim.trim());
+      const beforeLen = c.pjNims.length;
+      c.pjNims = c.pjNims.filter((pNim) => pNim.trim() !== cleanNim);
+      if (c.pjNims.length !== beforeLen) {
+        affectedCourses.push(c);
+      }
     });
     this.save();
 
     if (isSupabaseConfigured()) {
-      supabase.from('students').delete().eq('nim', nim.trim()).then();
+      const { error } = await supabase
+        .from('students')
+        .delete()
+        .eq('nim', cleanNim);
+
+      if (error) {
+        console.error('Gagal menghapus mahasiswa di Supabase:', error.message, error.details);
+      }
+
+      for (const course of affectedCourses) {
+        await supabase
+          .from('courses')
+          .update({ pj_nims: normalizeNimArray(course.pjNims) })
+          .eq('id', course.id);
+      }
     }
   }
 
