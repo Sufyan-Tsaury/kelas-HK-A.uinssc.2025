@@ -135,10 +135,10 @@ export default function PjDashboard() {
       setRecords(appStore.getRecords());
       setMaterials(appStore.getMaterials());
 
-      const cleanUserNim = (currentAuth?.nim || '').trim();
+      const cleanUserNim = String(currentAuth?.nim || '').trim();
       const myCourses = (allCourses || []).filter((c) =>
         currentAuth?.role === 'ADMIN' ||
-        (Array.isArray(c?.pjNims) && c.pjNims.some((pNim) => (pNim || '').trim() === cleanUserNim))
+        (Array.isArray(c?.pjNims) && c.pjNims.some((pNim) => String(pNim || '').trim() === cleanUserNim))
       );
 
       if (myCourses.length > 0 && currentAuth?.role === 'MAHASISWA') {
@@ -188,23 +188,23 @@ export default function PjDashboard() {
     );
   }
 
-  const userNim = auth.nim || '';
+  const userNim = String(auth.nim || '').trim();
   const isAdmin = auth.role === 'ADMIN';
 
   const enrolledCourseStudents = useMemo(() => {
     if (!activeCourse) return students;
     if (activeCourse.enrolledStudentNims && activeCourse.enrolledStudentNims.length > 0) {
-      const cleanSet = new Set(activeCourse.enrolledStudentNims.map((n) => n.trim()));
-      return students.filter((s) => cleanSet.has(s.nim.trim()));
+      const cleanSet = new Set(activeCourse.enrolledStudentNims.map((n) => String(n).trim()));
+      return students.filter((s) => cleanSet.has(String(s.nim).trim()));
     }
     return students;
   }, [activeCourse, students]);
 
   const myAssignedCourses = useMemo(() => {
-    const cleanUserNim = (auth?.nim || '').trim();
+    const cleanUserNim = String(auth?.nim || '').trim();
     return courses.filter((c) =>
       isAdmin ||
-      (Array.isArray(c?.pjNims) && c.pjNims.some((pNim) => (pNim || '').trim() === cleanUserNim))
+      (Array.isArray(c?.pjNims) && c.pjNims.some((pNim) => String(pNim || '').trim() === cleanUserNim))
     );
   }, [courses, auth, isAdmin]);
 
@@ -273,8 +273,12 @@ export default function PjDashboard() {
     isAdmin ||
     Boolean(
       activeCourse &&
-      Array.isArray(activeCourse.pjNims) &&
-      activeCourse.pjNims.some((pNim) => (pNim || '').trim() === userNim)
+      (
+        (Array.isArray(activeCourse.pjNims) &&
+          activeCourse.pjNims.some((pNim) => String(pNim || '').trim() === userNim)) ||
+        (Array.isArray(auth.assignedCourseIds) &&
+          auth.assignedCourseIds.includes(activeCourse.id))
+      )
     );
 
   const isCourseDayToday = activeCourse
@@ -338,7 +342,11 @@ export default function PjDashboard() {
     newStatus: AttendanceStatus,
     notes?: string
   ) => {
-    if (!isUserAssignedToActiveCourse || !activeCourse) return;
+    if (!activeCourse) return;
+    if (!isUserAssignedToActiveCourse) {
+      showToast(`Akses ditolak: NIM (${userNim}) belum terdaftar sebagai PJ di MK ini.`);
+      return;
+    }
 
     let targetSession: AttendanceSession | null = currentSession;
     if (!targetSession) {
@@ -349,7 +357,7 @@ export default function PjDashboard() {
     appStore.setAttendanceRecord(
       targetSession.id,
       activeCourse.id,
-      studentNim,
+      String(studentNim).trim(),
       newStatus,
       'PJ',
       notes
@@ -358,7 +366,11 @@ export default function PjDashboard() {
   };
 
   const handleMarkAllHadir = () => {
-    if (!isUserAssignedToActiveCourse || !activeCourse) return;
+    if (!activeCourse) return;
+    if (!isUserAssignedToActiveCourse) {
+      showToast(`Akses ditolak: NIM (${userNim}) belum terdaftar sebagai PJ di MK ini.`);
+      return;
+    }
     let targetSession: AttendanceSession | null = currentSession;
     if (!targetSession) {
       targetSession = handleStartTodaySessionReturn();
@@ -433,7 +445,7 @@ export default function PjDashboard() {
         (s?.name || '').toLowerCase().includes(searchStudent.toLowerCase()) ||
         (s?.nim || '').includes(searchStudent)
     )
-    .sort((a, b) => (a?.nim || '').trim().localeCompare((b?.nim || '').trim(), undefined, { numeric: true }));
+    .sort((a, b) => String(a?.nim || '').trim().localeCompare(String(b?.nim || '').trim(), undefined, { numeric: true }));
 
   let hadirCount = 0;
   let izinCount = 0;
@@ -442,8 +454,8 @@ export default function PjDashboard() {
   let dispensasiCount = 0;
 
   (enrolledCourseStudents || []).forEach((st) => {
-    const cleanStNim = (st?.nim || '').trim();
-    const rec = (currentRecords || []).find((r) => (r?.studentNim || '').trim() === cleanStNim);
+    const cleanStNim = String(st?.nim || '').trim();
+    const rec = (currentRecords || []).find((r) => String(r?.studentNim || '').trim() === cleanStNim);
     const status = rec ? rec.status : 'ALPA';
     if (status === 'HADIR') hadirCount++;
     else if (status === 'IZIN') izinCount++;
@@ -515,7 +527,7 @@ export default function PjDashboard() {
               {courses.map((c) => {
                 const isAssigned =
                   isAdmin ||
-                  (Array.isArray(c?.pjNims) && c.pjNims.some((pNim) => (pNim || '').trim() === userNim));
+                  (Array.isArray(c?.pjNims) && c.pjNims.some((pNim) => String(pNim || '').trim() === userNim));
                 const isTodayMK = (c?.day || '').toLowerCase().trim().includes(todayDayName.toLowerCase().trim());
                 const isSelected = c.id === activeCourseId;
                 const isPjToday = isAssigned && isTodayMK;
@@ -1076,7 +1088,7 @@ export default function PjDashboard() {
                       <div className="block md:hidden divide-y divide-slate-100">
                         {filteredStudents.map((st, idx) => {
                           const rec = currentRecords.find(
-                            (r) => r.studentNim.trim() === st.nim.trim()
+                            (r) => String(r.studentNim).trim() === String(st.nim).trim()
                           );
                           const currentStatus: AttendanceStatus = rec ? rec.status : 'ALPA';
 
@@ -1174,7 +1186,7 @@ export default function PjDashboard() {
                           <tbody className="divide-y divide-slate-100">
                             {filteredStudents.map((st, idx) => {
                               const rec = currentRecords.find(
-                                (r) => r.studentNim.trim() === st.nim.trim()
+                                (r) => String(r.studentNim).trim() === String(st.nim).trim()
                               );
                               const currentStatus: AttendanceStatus = rec ? rec.status : 'ALPA';
 
