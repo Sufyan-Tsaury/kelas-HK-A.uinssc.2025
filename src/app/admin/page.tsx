@@ -1122,27 +1122,32 @@ export default function AdminDashboard() {
 
                     {/* RIGHT COLUMN: ATTENDANCE REVISION WORKSPACE */}
                     <div className="lg:col-span-7 space-y-5">
-                      {/* Active Date Header Card */}
+                      {/* Active Date Header Card (Tataletak Bersih & Sejajar) */}
                       <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs space-y-4">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
                           <div>
-                            <div className="flex items-center space-x-2">
-                              <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#1D70B8] text-white">
-                                {selDateFormatted}
-                              </span>
-                              <span className="text-xs font-semibold text-slate-500">
+                            <div className="flex items-center gap-2 text-[11px] font-bold text-[#1D70B8]">
+                              <span>Jadwal & Presensi</span>
+                              <span className="text-slate-300">•</span>
+                              <span className="text-slate-500 font-semibold">
                                 {dateSessions.length} Sesi Terbuka
                               </span>
                             </div>
-                            <h3 className="text-base sm:text-lg font-extrabold text-[#0F2942] mt-2">
-                              Jadwal & Presensi Hari {selDayName}
+                            <h3 className="text-base sm:text-lg font-extrabold text-[#0F2942] mt-0.5 whitespace-nowrap">
+                              {selDateFormatted}
                             </h3>
                           </div>
 
-                          {/* Quick Date Picker */}
-                          <div className="flex items-center space-x-2">
-                            <span className="text-xs text-slate-500 font-semibold">Ubah Tanggal:</span>
+                          {/* Quick Date Picker Rata Kanan */}
+                          <div className="flex items-center gap-2 shrink-0">
+                            <label
+                              htmlFor="rev-date-input"
+                              className="text-xs text-slate-500 font-semibold whitespace-nowrap"
+                            >
+                              Ubah Tanggal:
+                            </label>
                             <input
+                              id="rev-date-input"
                               type="date"
                               value={selectedRevDate}
                               onChange={(e) => {
@@ -1151,22 +1156,22 @@ export default function AdminDashboard() {
                                   setSelectedRevCourseId('');
                                 }
                               }}
-                              className="bg-[#F4F7FA] border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F2942] focus:outline-none focus:border-[#1D70B8]"
+                              className="bg-[#F4F7FA] border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-[#0F2942] focus:outline-none focus:border-[#1D70B8] focus:bg-white transition-colors"
                             />
                           </div>
                         </div>
 
                         {/* Course Selector for Selected Day */}
                         {relevantCourses.length === 0 ? (
-                          <div className="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200 text-center text-xs text-slate-500">
-                            Tidak ada jadwal kuliah reguler pada hari {selDayName}. Anda dapat memilih mata kuliah lain di bawah jika ada kelas pengganti.
+                          <div className="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
+                            Tidak ada jadwal kuliah reguler pada hari <strong className="text-[#0F2942]">{selDayName}</strong>. Anda dapat menggunakan mata kuliah yang ditampilkan di bawah jika mengadakan kelas pengganti.
                           </div>
                         ) : (
-                          <div>
-                            <span className="text-xs font-bold text-slate-700 block mb-2">
+                          <div className="space-y-2.5">
+                            <span className="text-xs font-bold text-slate-700 block">
                               Pilih Mata Kuliah Hari {selDayName}:
                             </span>
-                            <div className="flex flex-wrap gap-2">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                               {relevantCourses.map((c) => {
                                 const isCur = c.id === activeRevCourse?.id;
                                 const hasSess = dateSessions.some((s) => s.courseId === c.id);
@@ -1174,20 +1179,27 @@ export default function AdminDashboard() {
                                 return (
                                   <button
                                     key={c.id}
+                                    type="button"
                                     onClick={() => setSelectedRevCourseId(c.id)}
-                                    className={`px-3.5 py-2 rounded-full text-xs font-bold transition-all flex items-center space-x-2 ${
+                                    className={`px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-between gap-2 text-left ${
                                       isCur
                                         ? 'bg-[#0B3B66] text-white shadow-xs'
-                                        : 'bg-[#F4F7FA] hover:bg-[#EBF5FF] text-slate-700 hover:text-[#1D70B8] border border-slate-200'
+                                        : 'bg-[#F4F7FA] hover:bg-[#EBF5FF] text-slate-700 hover:text-[#1D70B8] border border-slate-200/80'
                                     }`}
                                   >
-                                    <span>{c.name}</span>
+                                    <span className="truncate">{c.name}</span>
                                     {hasSess ? (
-                                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500 text-white font-extrabold">
+                                      <span className="px-2 py-0.5 rounded-md text-[10px] bg-emerald-500 text-white font-extrabold shrink-0">
                                         Sesi Ada
                                       </span>
                                     ) : (
-                                      <span className={`px-2 py-0.5 rounded-full text-[10px] ${isCur ? 'bg-white/15 text-slate-200' : 'bg-white text-slate-500 border border-slate-200'}`}>
+                                      <span
+                                        className={`px-2 py-0.5 rounded-md text-[10px] shrink-0 ${
+                                          isCur
+                                            ? 'bg-white/15 text-slate-200'
+                                            : 'bg-white text-slate-500 border border-slate-200'
+                                        }`}
+                                      >
                                         Kosong
                                       </span>
                                     )}
@@ -1397,25 +1409,27 @@ export default function AdminDashboard() {
                             </div>
                           ) : (
                             /* CASE 2: NO SESSION YET FOR THIS COURSE ON SELECTED DATE */
-                            <div className="py-12 px-6 rounded-2xl border-2 border-dashed border-slate-200 text-center space-y-4 bg-[#F8FAFC]">
-                              <div className="w-12 h-12 rounded-2xl bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] flex items-center justify-center mx-auto">
-                                <CalendarDays className="w-6 h-6" />
+                            <div className="py-10 px-6 rounded-2xl border-2 border-dashed border-slate-200 text-center space-y-3.5 bg-[#F8FAFC]">
+                              <div className="w-11 h-11 rounded-2xl bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] flex items-center justify-center mx-auto">
+                                <CalendarDays className="w-5 h-5" />
                               </div>
-                              <div>
-                                <h4 className="text-base font-extrabold text-[#0F2942]">
+                              <div className="space-y-1">
+                                <h4 className="text-sm sm:text-base font-extrabold text-[#0F2942]">
                                   Belum Ada Sesi Presensi Tercatat
                                 </h4>
-                                <p className="text-xs text-slate-500 max-w-md mx-auto mt-1">
+                                <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
                                   Mata kuliah <strong className="text-[#0F2942]">{activeRevCourse.name}</strong> belum memiliki berita acara atau lembar presensi pada tanggal <strong className="text-[#0F2942]">{selDateFormatted}</strong>.
                                 </p>
                               </div>
-                              <button
-                                onClick={handleCreateSessionForDate}
-                                className="btn-sscasn-primary px-5 py-2.5 text-xs font-bold rounded-full inline-flex items-center space-x-2"
-                              >
-                                <Plus className="w-4 h-4" />
-                                <span>Buka / Buat Sesi Presensi untuk Tanggal Ini</span>
-                              </button>
+                              <div className="pt-1">
+                                <button
+                                  onClick={handleCreateSessionForDate}
+                                  className="btn-sscasn-primary px-5 py-2.5 text-xs font-bold rounded-full inline-flex items-center space-x-2"
+                                >
+                                  <Plus className="w-4 h-4" />
+                                  <span>Buka / Buat Sesi Presensi untuk Tanggal Ini</span>
+                                </button>
+                              </div>
                             </div>
                           )}
                         </div>
