@@ -7,7 +7,6 @@ import {
   Users,
   UserPlus,
   Upload,
-  Sparkles,
   Trash2,
   Edit2,
   Download,
@@ -697,13 +696,13 @@ export default function AdminDashboard() {
             </div>
 
             <div className="flex items-center space-x-2.5">
-              <span className="hidden sm:inline-flex text-[11px] font-bold px-3 py-1 rounded-full bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
+              <span className="hidden sm:inline-flex text-[11px] font-bold px-3 py-1 rounded-lg bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
                 Semester {activeSemester} ({activeSemester % 2 === 1 ? 'Ganjil' : 'Genap'})
               </span>
               <Link
                 href="/"
                 target="_blank"
-                className="px-3.5 py-1.5 rounded-full border border-slate-200 hover:border-[#1D70B8] text-slate-700 hover:text-[#1D70B8] text-xs font-bold hover:bg-[#EBF5FF]/50 flex items-center space-x-1.5 transition-all"
+                className="px-3.5 py-1.5 rounded-lg border border-slate-200 hover:border-[#1D70B8] text-slate-700 hover:text-[#1D70B8] text-xs font-bold hover:bg-[#EBF5FF]/50 flex items-center space-x-1.5 transition-all"
               >
                 <span>Lihat Web</span>
                 <ExternalLink className="w-3 h-3 text-slate-400" />
@@ -729,7 +728,7 @@ export default function AdminDashboard() {
                   </div>
                   <button
                     onClick={() => setShowAddCourseModal(true)}
-                    className="btn-sscasn-primary px-4 py-2 text-xs font-bold rounded-full flex items-center space-x-2 active:scale-95 w-fit"
+                    className="btn-sscasn-primary px-4 py-2.5 text-xs font-bold rounded-xl flex items-center space-x-2 active:scale-95 w-fit"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Tambah Mata Kuliah</span>
@@ -999,7 +998,7 @@ export default function AdminDashboard() {
                     </div>
                   )}
 
-                  {/* Header Bersih & Rapi */}
+                  {/* Header Bersih & Rapi (Poin 2: Tanpa Icon AI & Bentuk Tombol Kotak Tumpul) */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                       <h1 className="text-2xl font-extrabold text-[#0F2942] tracking-tight">
@@ -1010,13 +1009,13 @@ export default function AdminDashboard() {
                       </p>
                     </div>
 
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center">
                       <button
+                        type="button"
                         onClick={handleJumpToday}
-                        className="btn-sscasn-secondary px-4 py-2 text-xs font-bold rounded-full flex items-center space-x-1.5 active:scale-95"
+                        className="px-4 py-2 bg-white hover:bg-[#EBF5FF] text-[#1D70B8] border border-slate-200 hover:border-[#1D70B8] text-xs font-bold rounded-xl transition-colors active:scale-95"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-[#1D70B8]" />
-                        <span>Lompat ke Hari Ini</span>
+                        Lompat ke Hari Ini
                       </button>
                     </div>
                   </div>
@@ -1122,7 +1121,7 @@ export default function AdminDashboard() {
 
                     {/* RIGHT COLUMN: ATTENDANCE REVISION WORKSPACE */}
                     <div className="lg:col-span-7 space-y-5">
-                      {/* Active Date Header Card (Tataletak Bersih & Sejajar) */}
+                      {/* Active Date Header Card */}
                       <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs space-y-4">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
                           <div>
@@ -1161,7 +1160,7 @@ export default function AdminDashboard() {
                           </div>
                         </div>
 
-                        {/* Course Selector for Selected Day */}
+                        {/* Course Selector for Selected Day (Poin 1: Kotak Selaras Tanpa Blok Berwarna) */}
                         {relevantCourses.length === 0 ? (
                           <div className="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
                             Tidak ada jadwal kuliah reguler pada hari <strong className="text-[#0F2942]">{selDayName}</strong>. Anda dapat menggunakan mata kuliah yang ditampilkan di bawah jika mengadakan kelas pengganti.
@@ -1171,7 +1170,7 @@ export default function AdminDashboard() {
                             <span className="text-xs font-bold text-slate-700 block">
                               Pilih Mata Kuliah Hari {selDayName}:
                             </span>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                               {relevantCourses.map((c) => {
                                 const isCur = c.id === activeRevCourse?.id;
                                 const hasSess = dateSessions.some((s) => s.courseId === c.id);
@@ -1181,28 +1180,22 @@ export default function AdminDashboard() {
                                     key={c.id}
                                     type="button"
                                     onClick={() => setSelectedRevCourseId(c.id)}
-                                    className={`px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-between gap-2 text-left ${
+                                    className={`px-3.5 py-2.5 rounded-xl text-xs transition-all flex items-center justify-between gap-2 text-left bg-white ${
                                       isCur
-                                        ? 'bg-[#0B3B66] text-white shadow-xs'
-                                        : 'bg-[#F4F7FA] hover:bg-[#EBF5FF] text-slate-700 hover:text-[#1D70B8] border border-slate-200/80'
+                                        ? 'border-2 border-[#1D70B8] text-[#1D70B8] font-extrabold shadow-2xs'
+                                        : 'border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-[#0F2942] font-bold'
                                     }`}
                                   >
                                     <span className="truncate">{c.name}</span>
-                                    {hasSess ? (
-                                      <span className="px-2 py-0.5 rounded-md text-[10px] bg-emerald-500 text-white font-extrabold shrink-0">
-                                        Sesi Ada
-                                      </span>
-                                    ) : (
-                                      <span
-                                        className={`px-2 py-0.5 rounded-md text-[10px] shrink-0 ${
-                                          isCur
-                                            ? 'bg-white/15 text-slate-200'
-                                            : 'bg-white text-slate-500 border border-slate-200'
-                                        }`}
-                                      >
-                                        Kosong
-                                      </span>
-                                    )}
+                                    <span
+                                      className={`px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 border ${
+                                        hasSess
+                                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                          : 'bg-[#F4F7FA] text-slate-500 border-slate-200'
+                                      }`}
+                                    >
+                                      {hasSess ? 'Sesi Ada' : 'Kosong'}
+                                    </span>
                                   </button>
                                 );
                               })}
@@ -1233,17 +1226,19 @@ export default function AdminDashboard() {
                               </p>
                             </div>
 
-                            {/* Export / Print Actions if session exists */}
+                            {/* Export / Print Actions if session exists (Tombol Kotak Tumpul Selaras) */}
                             {activeRevSession && (
-                              <div className="flex flex-wrap items-center gap-2">
+                              <div className="flex flex-wrap items-center gap-2 shrink-0">
                                 <button
+                                  type="button"
                                   onClick={() => setShowRevPrintModal(true)}
-                                  className="px-3.5 py-1.5 bg-[#0B3B66] hover:bg-[#092d4f] text-white text-xs font-bold rounded-full transition-all flex items-center space-x-1.5 shadow-2xs"
+                                  className="px-3.5 py-2 bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold rounded-xl transition-all flex items-center space-x-1.5 shadow-2xs active:scale-95"
                                 >
-                                  <Printer className="w-3.5 h-3.5 text-sky-300" />
+                                  <Printer className="w-3.5 h-3.5" />
                                   <span>Cetak PDF</span>
                                 </button>
                                 <button
+                                  type="button"
                                   onClick={() =>
                                     exportSingleSessionCsv(
                                       activeRevCourse,
@@ -1252,7 +1247,7 @@ export default function AdminDashboard() {
                                       activeRevRecords
                                     )
                                   }
-                                  className="btn-sscasn-secondary px-3.5 py-1.5 text-xs font-bold rounded-full flex items-center space-x-1.5"
+                                  className="px-3.5 py-2 bg-white hover:bg-[#F4F7FA] text-slate-700 border border-slate-200 hover:border-slate-300 text-xs font-bold rounded-xl flex items-center space-x-1.5 transition-colors"
                                 >
                                   <Download className="w-3.5 h-3.5 text-emerald-600" />
                                   <span>Unduh CSV</span>
@@ -1264,24 +1259,22 @@ export default function AdminDashboard() {
                           {/* CASE 1: SESSION EXISTS */}
                           {activeRevSession ? (
                             <div className="space-y-4">
-                              {/* Session Metadata Banner */}
-                              <div className="p-4 rounded-xl bg-[#EBF5FF]/70 border border-[#D0E4F7] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                              {/* Session Metadata Banner (Poin 4: Kapsul Biru Pertemuan Ke-1 Dihapus) */}
+                              <div className="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                                 <div>
-                                  <div className="flex items-center space-x-2 font-bold text-[#0F2942]">
-                                    <span className="px-2.5 py-0.5 rounded-full bg-[#1D70B8] text-white text-[11px]">
-                                      Pertemuan Ke-{activeRevSession.meetingNumber}
-                                    </span>
-                                    <span>{activeRevSession.topic}</span>
+                                  <div className="font-extrabold text-[#0F2942] text-xs sm:text-sm">
+                                    {activeRevSession.topic}
                                   </div>
-                                  <p className="text-slate-600 text-[11px] mt-1 font-medium">
+                                  <p className="text-slate-500 text-[11px] mt-1 font-medium">
                                     Waktu: {activeRevSession.startTime} - {activeRevSession.endTime} WIB • Dosen Hadir: {activeRevSession.dosenPresent ? 'Ya' : 'Tidak'}
                                   </p>
                                 </div>
 
-                                <div className="flex items-center space-x-2">
+                                <div className="flex items-center shrink-0">
                                   <button
+                                    type="button"
                                     onClick={handleDeleteRevSession}
-                                    className="px-3 py-1.5 text-[#E11D48] bg-white hover:bg-rose-50 border border-rose-200 rounded-full text-xs font-bold transition-colors flex items-center space-x-1"
+                                    className="px-3.5 py-2 text-[#E11D48] bg-white hover:bg-rose-50 border border-rose-200 rounded-xl text-xs font-bold transition-colors flex items-center space-x-1.5"
                                     title="Hapus sesi ini"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
@@ -1290,30 +1283,31 @@ export default function AdminDashboard() {
                                 </div>
                               </div>
 
-                              {/* Status Summary Counters & Bulk Mark Hadir */}
-                              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F4F7FA] border border-slate-200">
+                              {/* Status Summary Counters & Bulk Mark Hadir (Tombol Kotak Tumpul Selaras) */}
+                              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F4F7FA] border border-slate-200/80">
                                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
                                   <span className="font-bold text-slate-600 mr-1 text-[11px]">Rekap:</span>
-                                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-[11px]">
+                                  <span className="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 font-bold text-[11px]">
                                     Hadir: {hadirCount}
                                   </span>
-                                  <span className="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 font-bold text-[11px]">
+                                  <span className="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 font-bold text-[11px]">
                                     Izin: {izinCount}
                                   </span>
-                                  <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[11px]">
+                                  <span className="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-[11px]">
                                     Sakit: {sakitCount}
                                   </span>
-                                  <span className="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-900 font-bold text-[11px]">
+                                  <span className="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-900 font-bold text-[11px]">
                                     Dispen: {dispensasiCount}
                                   </span>
-                                  <span className="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 font-bold text-[11px]">
+                                  <span className="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 font-bold text-[11px]">
                                     Alfa: {alpaCount}
                                   </span>
                                 </div>
 
                                 <button
+                                  type="button"
                                   onClick={handleMarkAllHadir}
-                                  className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full text-xs font-bold transition-all shadow-2xs flex items-center space-x-1.5 self-start sm:self-auto"
+                                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-2xs flex items-center space-x-1.5 shrink-0 self-start md:self-auto active:scale-95"
                                 >
                                   <Check className="w-3.5 h-3.5" />
                                   <span>Tandai Semua Hadir</span>
@@ -1328,7 +1322,7 @@ export default function AdminDashboard() {
                                   placeholder="Cari nama atau NIM mahasiswa yang ingin direvisi..."
                                   value={searchRevStudent}
                                   onChange={(e) => setSearchRevStudent(e.target.value)}
-                                  className="w-full pl-9 pr-4 py-2 rounded-full bg-[#F4F7FA] border border-slate-200 text-xs focus:bg-white focus:border-[#1D70B8] focus:outline-none"
+                                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#F4F7FA] border border-slate-200 text-xs focus:bg-white focus:border-[#1D70B8] focus:outline-none"
                                 />
                               </div>
 
@@ -1408,28 +1402,27 @@ export default function AdminDashboard() {
                               </div>
                             </div>
                           ) : (
-                            /* CASE 2: NO SESSION YET FOR THIS COURSE ON SELECTED DATE */
-                            <div className="py-10 px-6 rounded-2xl border-2 border-dashed border-slate-200 text-center space-y-3.5 bg-[#F8FAFC]">
-                              <div className="w-11 h-11 rounded-2xl bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] flex items-center justify-center mx-auto">
+                            /* CASE 2: NO SESSION YET FOR THIS COURSE ON SELECTED DATE (Poin 3: Tataletak & Tombol Kotak Tumpul Selaras) */
+                            <div className="p-6 sm:p-8 rounded-xl border border-dashed border-slate-300 bg-[#F8FAFC] flex flex-col items-center text-center gap-4">
+                              <div className="w-11 h-11 rounded-xl bg-white text-[#1D70B8] border border-slate-200 flex items-center justify-center shadow-2xs">
                                 <CalendarDays className="w-5 h-5" />
                               </div>
-                              <div className="space-y-1">
+                              <div className="space-y-1 max-w-md">
                                 <h4 className="text-sm sm:text-base font-extrabold text-[#0F2942]">
                                   Belum Ada Sesi Presensi Tercatat
                                 </h4>
-                                <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+                                <p className="text-xs text-slate-500 leading-relaxed">
                                   Mata kuliah <strong className="text-[#0F2942]">{activeRevCourse.name}</strong> belum memiliki berita acara atau lembar presensi pada tanggal <strong className="text-[#0F2942]">{selDateFormatted}</strong>.
                                 </p>
                               </div>
-                              <div className="pt-1">
-                                <button
-                                  onClick={handleCreateSessionForDate}
-                                  className="btn-sscasn-primary px-5 py-2.5 text-xs font-bold rounded-full inline-flex items-center space-x-2"
-                                >
-                                  <Plus className="w-4 h-4" />
-                                  <span>Buka / Buat Sesi Presensi untuk Tanggal Ini</span>
-                                </button>
-                              </div>
+                              <button
+                                type="button"
+                                onClick={handleCreateSessionForDate}
+                                className="px-5 py-2.5 bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold rounded-xl inline-flex items-center justify-center gap-2 shadow-2xs transition-colors active:scale-95"
+                              >
+                                <Plus className="w-4 h-4 shrink-0" />
+                                <span>Buat Sesi Presensi untuk Tanggal Ini</span>
+                              </button>
                             </div>
                           )}
                         </div>
@@ -1457,7 +1450,7 @@ export default function AdminDashboard() {
                   <div className="flex flex-wrap items-center gap-2.5">
                     <button
                       onClick={() => setShowUploadModal(true)}
-                      className="btn-sscasn-secondary px-4 py-2.5 text-xs font-bold rounded-full flex items-center space-x-1.5 active:scale-95"
+                      className="btn-sscasn-secondary px-4 py-2.5 text-xs font-bold rounded-xl flex items-center space-x-1.5 active:scale-95"
                     >
                       <Upload className="w-4 h-4 text-[#1D70B8]" />
                       <span>Unggah PDF / CSV</span>
@@ -1465,7 +1458,7 @@ export default function AdminDashboard() {
 
                     <button
                       onClick={() => setShowAddStudentModal(true)}
-                      className="btn-sscasn-primary px-4 py-2.5 text-xs font-bold rounded-full flex items-center space-x-1.5 active:scale-95"
+                      className="btn-sscasn-primary px-4 py-2.5 text-xs font-bold rounded-xl flex items-center space-x-1.5 active:scale-95"
                     >
                       <Plus className="w-4 h-4" />
                       <span>Tambah Mahasiswa</span>
@@ -1483,7 +1476,7 @@ export default function AdminDashboard() {
                         placeholder="Cari nama atau NIM mahasiswa..."
                         value={searchStudent}
                         onChange={(e) => setSearchStudent(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 text-xs rounded-full bg-[#F4F7FA] border border-slate-200 focus:bg-white focus:outline-none focus:border-[#1D70B8]"
+                        className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-[#F4F7FA] border border-slate-200 focus:bg-white focus:outline-none focus:border-[#1D70B8]"
                       />
                     </div>
                     <span className="text-xs text-slate-500 font-medium">
@@ -1524,11 +1517,11 @@ export default function AdminDashboard() {
                               </td>
                               <td className="py-3 px-3 text-center">
                                 {st.isPinSet ? (
-                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800">
                                     PIN Aktif
                                   </span>
                                 ) : (
-                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">
+                                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-500">
                                     Belum Dibuat
                                   </span>
                                 )}
@@ -1541,7 +1534,7 @@ export default function AdminDashboard() {
                                     {pjForCourses.map((c) => (
                                       <span
                                         key={c.id}
-                                        className="px-2.5 py-0.5 bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] rounded-full text-[10px] font-bold"
+                                        className="px-2.5 py-0.5 bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] rounded-md text-[10px] font-bold"
                                       >
                                         {c.name}
                                       </span>
@@ -1594,7 +1587,7 @@ export default function AdminDashboard() {
                   </div>
                   <button
                     onClick={() => setShowAnnModal(true)}
-                    className="btn-sscasn-primary px-4 py-2.5 text-xs font-bold rounded-full flex items-center space-x-1.5 active:scale-95 w-fit"
+                    className="btn-sscasn-primary px-4 py-2.5 text-xs font-bold rounded-xl flex items-center space-x-1.5 active:scale-95 w-fit"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Buat Pengumuman Baru</span>
@@ -1609,7 +1602,7 @@ export default function AdminDashboard() {
                     >
                       <div>
                         <div className="flex items-center justify-between text-xs mb-2.5">
-                          <span className="font-bold px-2.5 py-0.5 rounded-full text-[10px] bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
+                          <span className="font-bold px-2.5 py-0.5 rounded-md text-[10px] bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
                             {ann.category}
                           </span>
                           <span className="text-slate-400 font-mono text-[11px]">{ann.date}</span>
@@ -1652,7 +1645,7 @@ export default function AdminDashboard() {
                       <h3 className="text-base font-extrabold text-[#0F2942]">Pengaturan Semester Akademik</h3>
                       <p className="text-xs text-slate-500 mt-0.5">
                         Semester aktif saat ini:{' '}
-                        <span className="font-bold text-[#1D70B8] bg-[#EBF5FF] border border-[#D0E4F7] px-2.5 py-0.5 rounded-full">
+                        <span className="font-bold text-[#1D70B8] bg-[#EBF5FF] border border-[#D0E4F7] px-2.5 py-0.5 rounded-md">
                           Semester {activeSemester}
                         </span>
                       </p>
@@ -1688,7 +1681,7 @@ export default function AdminDashboard() {
                           setSemesterNotice(`Semester berhasil diubah menjadi Semester ${activeSemester}!`);
                           setTimeout(() => setSemesterNotice(null), 3500);
                         }}
-                        className="btn-sscasn-primary px-5 py-2.5 font-bold rounded-full"
+                        className="btn-sscasn-primary px-5 py-2.5 font-bold rounded-xl"
                       >
                         Simpan Semester Aktif
                       </button>
@@ -1734,7 +1727,7 @@ export default function AdminDashboard() {
                           setPinNotice('Password Admin Master berhasil diperbarui!');
                           setNewMasterPin('');
                         }}
-                        className="px-5 py-2.5 bg-[#0B3B66] hover:bg-[#092d4f] text-white font-bold rounded-full transition-colors"
+                        className="px-5 py-2.5 bg-[#0B3B66] hover:bg-[#092d4f] text-white font-bold rounded-xl transition-colors"
                       >
                         Simpan Password Baru
                       </button>
@@ -1761,7 +1754,7 @@ export default function AdminDashboard() {
                           a.download = `Backup_HK_A_2025_${new Date().toISOString().split('T')[0]}.json`;
                           a.click();
                         }}
-                        className="w-full py-2.5 btn-sscasn-secondary font-bold rounded-full flex items-center justify-center space-x-2"
+                        className="w-full py-2.5 btn-sscasn-secondary font-bold rounded-xl flex items-center justify-center space-x-2"
                       >
                         <Download className="w-4 h-4 text-[#1D70B8]" />
                         <span>Unduh File Cadangan Basis Data (JSON)</span>
@@ -1774,7 +1767,7 @@ export default function AdminDashboard() {
                             alert('Basis data berhasil direset ke data default.');
                           }
                         }}
-                        className="w-full py-2.5 border border-rose-200 bg-[#FFF1F2] text-[#E11D48] hover:bg-rose-100 font-bold rounded-full transition-colors"
+                        className="w-full py-2.5 border border-rose-200 bg-[#FFF1F2] text-[#E11D48] hover:bg-rose-100 font-bold rounded-xl transition-colors"
                       >
                         Reset Basis Data ke Kondisi Awal
                       </button>
@@ -1791,7 +1784,7 @@ export default function AdminDashboard() {
                   {/* Header */}
                   <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between">
                     <div>
-                      <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full text-sky-100 font-bold">
+                      <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-md text-sky-100 font-bold">
                         {activePjCourse.code}
                       </span>
                       <h3 className="text-base font-extrabold mt-1.5">
@@ -1818,7 +1811,7 @@ export default function AdminDashboard() {
                         placeholder="Cari mahasiswa untuk ditugaskan..."
                         value={pjModalSearch}
                         onChange={(e) => setPjModalSearch(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 text-xs rounded-full border border-slate-200 focus:outline-none focus:border-[#1D70B8] bg-white"
+                        className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-[#1D70B8] bg-white"
                       />
                     </div>
                   </div>
@@ -1857,7 +1850,7 @@ export default function AdminDashboard() {
                               </div>
                             </div>
                             {isChecked && (
-                              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#1D70B8] text-white">
+                              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-[#1D70B8] text-white">
                                 Ditugaskan PJ
                               </span>
                             )}
@@ -1870,7 +1863,7 @@ export default function AdminDashboard() {
                   <div className="p-4 bg-[#F4F7FA] border-t border-slate-200 flex justify-end">
                     <button
                       onClick={() => setSelectedCourseForPj(null)}
-                      className="btn-sscasn-primary px-6 py-2 rounded-full text-xs font-bold"
+                      className="btn-sscasn-primary px-6 py-2 rounded-xl text-xs font-bold"
                     >
                       Selesai
                     </button>
@@ -1917,7 +1910,7 @@ export default function AdminDashboard() {
                         type="file"
                         accept=".pdf,.csv,.txt"
                         onChange={handleFileUpload}
-                        className="block mx-auto text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#1D70B8] file:text-white hover:file:bg-[#155a96]"
+                        className="block mx-auto text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#1D70B8] file:text-white hover:file:bg-[#155a96]"
                       />
                     </div>
 
@@ -1958,13 +1951,13 @@ export default function AdminDashboard() {
                         <div className="flex items-center space-x-2 pt-2">
                           <button
                             onClick={() => handleApplyImport(false)}
-                            className="w-1/2 py-2.5 btn-sscasn-primary rounded-full font-bold"
+                            className="w-1/2 py-2.5 btn-sscasn-primary rounded-xl font-bold"
                           >
                             Gabungkan (Merge)
                           </button>
                           <button
                             onClick={() => handleApplyImport(true)}
-                            className="w-1/2 py-2.5 bg-[#0B3B66] hover:bg-[#092d4f] text-white rounded-full font-bold"
+                            className="w-1/2 py-2.5 bg-[#0B3B66] hover:bg-[#092d4f] text-white rounded-xl font-bold"
                           >
                             Gantikan Semua (Replace)
                           </button>
@@ -2026,13 +2019,13 @@ export default function AdminDashboard() {
                       <button
                         type="button"
                         onClick={() => setShowAddStudentModal(false)}
-                        className="w-1/3 py-2 btn-sscasn-secondary rounded-full font-bold"
+                        className="w-1/3 py-2 btn-sscasn-secondary rounded-xl font-bold"
                       >
                         Batal
                       </button>
                       <button
                         type="submit"
-                        className="w-2/3 py-2 btn-sscasn-primary font-bold rounded-full"
+                        className="w-2/3 py-2 btn-sscasn-primary font-bold rounded-xl"
                       >
                         Simpan Mahasiswa
                       </button>
@@ -2094,13 +2087,13 @@ export default function AdminDashboard() {
                       <button
                         type="button"
                         onClick={() => setShowAnnModal(false)}
-                        className="w-1/3 py-2 btn-sscasn-secondary rounded-full font-bold"
+                        className="w-1/3 py-2 btn-sscasn-secondary rounded-xl font-bold"
                       >
                         Batal
                       </button>
                       <button
                         type="submit"
-                        className="w-2/3 py-2 btn-sscasn-primary font-bold rounded-full"
+                        className="w-2/3 py-2 btn-sscasn-primary font-bold rounded-xl"
                       >
                         Publikasikan
                       </button>
@@ -2117,7 +2110,7 @@ export default function AdminDashboard() {
                   {/* Header */}
                   <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between">
                     <div>
-                      <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full text-sky-100 font-bold">
+                      <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-md text-sky-100 font-bold">
                         {editingCourse.code}
                       </span>
                       <h3 className="text-base font-extrabold mt-1.5">
@@ -2282,13 +2275,13 @@ export default function AdminDashboard() {
                       <button
                         type="button"
                         onClick={() => setEditingCourse(null)}
-                        className="w-1/3 py-2.5 btn-sscasn-secondary rounded-full font-bold"
+                        className="w-1/3 py-2.5 btn-sscasn-secondary rounded-xl font-bold"
                       >
                         Batal
                       </button>
                       <button
                         type="submit"
-                        className="w-2/3 py-2.5 btn-sscasn-primary font-bold rounded-full flex items-center justify-center space-x-1.5"
+                        className="w-2/3 py-2.5 btn-sscasn-primary font-bold rounded-xl flex items-center justify-center space-x-1.5"
                       >
                         <Save className="w-4 h-4" />
                         <span>Simpan Perubahan</span>
@@ -2306,7 +2299,7 @@ export default function AdminDashboard() {
                   {/* Header */}
                   <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between">
                     <div>
-                      <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full text-sky-100 uppercase font-bold">
+                      <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-md text-sky-100 uppercase font-bold">
                         Mata Kuliah Baru
                       </span>
                       <h3 className="text-base font-extrabold mt-1.5">
@@ -2464,13 +2457,13 @@ export default function AdminDashboard() {
                       <button
                         type="button"
                         onClick={() => setShowAddCourseModal(false)}
-                        className="w-1/3 py-2.5 btn-sscasn-secondary rounded-full font-bold"
+                        className="w-1/3 py-2.5 btn-sscasn-secondary rounded-xl font-bold"
                       >
                         Batal
                       </button>
                       <button
                         type="submit"
-                        className="w-2/3 py-2.5 btn-sscasn-primary font-bold rounded-full flex items-center justify-center space-x-1.5"
+                        className="w-2/3 py-2.5 btn-sscasn-primary font-bold rounded-xl flex items-center justify-center space-x-1.5"
                       >
                         <Plus className="w-4 h-4" />
                         <span>Tambah Mata Kuliah</span>
@@ -2488,7 +2481,7 @@ export default function AdminDashboard() {
                   {/* Header */}
                   <div className="sscasn-hero-bg p-5 text-white flex items-start justify-between">
                     <div>
-                      <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full text-sky-100 font-bold">
+                      <span className="text-xs font-mono bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-md text-sky-100 font-bold">
                         {enrollCourse.code} • {enrollCourse.sks} SKS
                       </span>
                       <h3 className="text-base font-extrabold mt-1.5 leading-snug">
@@ -2520,7 +2513,7 @@ export default function AdminDashboard() {
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="flex items-center space-x-2">
                           <span className="font-bold text-[#0F2942] text-xs">Peserta Terpilih:</span>
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#EBF5FF] text-[#1D70B8] font-mono font-bold text-xs border border-[#D0E4F7]">
+                          <span className="px-2.5 py-0.5 rounded-md bg-[#EBF5FF] text-[#1D70B8] font-mono font-bold text-xs border border-[#D0E4F7]">
                             {selectedStudentNims.length} / {students.length} Mahasiswa
                           </span>
                         </div>
@@ -2529,14 +2522,14 @@ export default function AdminDashboard() {
                           <button
                             type="button"
                             onClick={handleSelectAllEnrollStudents}
-                            className="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 font-bold rounded-full border border-slate-200 text-[11px] transition-colors"
+                            className="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 font-bold rounded-lg border border-slate-200 text-[11px] transition-colors"
                           >
                             Pilih Semua ({students.length})
                           </button>
                           <button
                             type="button"
                             onClick={handleDeselectAllEnrollStudents}
-                            className="px-2.5 py-1 bg-white hover:bg-rose-50 text-[#E11D48] font-bold rounded-full border border-slate-200 text-[11px] transition-colors"
+                            className="px-2.5 py-1 bg-white hover:bg-rose-50 text-[#E11D48] font-bold rounded-lg border border-slate-200 text-[11px] transition-colors"
                           >
                             Batalkan Semua
                           </button>
@@ -2551,7 +2544,7 @@ export default function AdminDashboard() {
                           placeholder="Cari nama atau NIM mahasiswa..."
                           value={searchEnrollQuery}
                           onChange={(e) => setSearchEnrollQuery(e.target.value)}
-                          className="w-full pl-9 pr-3 py-1.5 text-xs bg-white rounded-full border border-slate-200 focus:outline-none focus:border-[#1D70B8]"
+                          className="w-full pl-9 pr-3 py-1.5 text-xs bg-white rounded-xl border border-slate-200 focus:outline-none focus:border-[#1D70B8]"
                         />
                       </div>
                     </div>
@@ -2593,11 +2586,11 @@ export default function AdminDashboard() {
 
                               <div>
                                 {isSelected ? (
-                                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">
+                                  <span className="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-[10px]">
                                     Mengambil MK
                                   </span>
                                 ) : (
-                                  <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 font-semibold text-[10px]">
+                                  <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-500 font-semibold text-[10px]">
                                     Tidak Mengambil
                                   </span>
                                 )}
@@ -2617,14 +2610,14 @@ export default function AdminDashboard() {
                       <button
                         type="button"
                         onClick={() => setEnrollCourse(null)}
-                        className="px-4 py-2 btn-sscasn-secondary rounded-full font-bold text-xs"
+                        className="px-4 py-2 btn-sscasn-secondary rounded-xl font-bold text-xs"
                       >
                         Batal
                       </button>
                       <button
                         type="button"
                         onClick={handleSaveEnrollment}
-                        className="px-4 py-2 btn-sscasn-primary font-bold rounded-full text-xs flex items-center space-x-1.5 active:scale-95"
+                        className="px-4 py-2 btn-sscasn-primary font-bold rounded-xl text-xs flex items-center space-x-1.5 active:scale-95"
                       >
                         <Save className="w-3.5 h-3.5" />
                         <span>Simpan Peserta ({selectedStudentNims.length})</span>
