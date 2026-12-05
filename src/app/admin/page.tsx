@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
   Users,
-  BookOpen,
   UserPlus,
   Upload,
   Sparkles,
@@ -17,16 +16,12 @@ import {
   AlertCircle,
   Search,
   Plus,
-  Bell,
-  Database,
   CalendarDays,
   ChevronLeft,
   ChevronRight,
   Printer,
-  ArrowRight,
   Save,
   Check,
-  ArrowLeft,
   ExternalLink,
   Menu,
   X,
@@ -500,13 +495,11 @@ export default function AdminDashboard() {
         {/* MOBILE TOPBAR (Visible only on mobile/tablet) */}
         <div className="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#0B3B66] border border-[#1D70B8]/50 p-1 shadow-2xs flex items-center justify-center flex-shrink-0">
-              <img
-                src="/logo.png"
-                alt="Logo HK A 2025"
-                className="w-full h-full object-contain rounded-lg"
-              />
-            </div>
+            <img
+              src="/logo.png"
+              alt="Logo HK A 2025"
+              className="w-8 h-8 object-contain flex-shrink-0"
+            />
             <div>
               <h1 className="text-xs font-extrabold text-[#0F2942] leading-none">HK A 2025 Admin</h1>
               <span className="text-[10px] text-slate-500 font-medium">UIN Siber Syekh Nurjati Cirebon</span>
@@ -515,14 +508,14 @@ export default function AdminDashboard() {
           <div className="flex items-center space-x-2">
             <Link
               href="/"
-              className="px-2.5 py-1.5 text-[11px] font-bold text-[#1D70B8] bg-[#EBF5FF] border border-[#D0E4F7] rounded-xl hover:bg-sky-100"
+              className="px-2.5 py-1.5 text-[11px] font-bold text-[#1D70B8] hover:underline"
             >
               Lihat Web
             </Link>
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
-              className="p-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
+              className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors"
               aria-label="Toggle Menu"
             >
               {mobileSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -530,48 +523,50 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        {/* SIDEBAR KIRI (Desktop Fixed/Sticky, Mobile Drawer) */}
+        {/* SIDEBAR KIRI (Minimalis & Bersih Tanpa Kotak, Nomor, Kapsul, dan Ikon) */}
         {mobileSidebarOpen && (
           <div
-            className="fixed inset-0 bg-[#0F2942]/50 z-40 md:hidden backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-[#0F2942]/40 z-40 md:hidden backdrop-blur-xs transition-opacity"
             onClick={() => setMobileSidebarOpen(false)}
           />
         )}
 
         <aside
-          className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200/90 flex flex-col justify-between transition-transform duration-200 ease-in-out md:translate-x-0 md:static md:h-screen md:sticky md:top-0 shrink-0 select-none shadow-[2px_0_12px_rgba(15,41,66,0.03)] print:hidden ${
+          className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200/80 flex flex-col justify-between transition-transform duration-200 ease-in-out md:translate-x-0 md:static md:h-screen md:sticky md:top-0 shrink-0 select-none print:hidden ${
             mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
           <div>
-            {/* Sidebar Header Brand */}
-            <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+            {/* 1. Header Brand Tanpa Kotak Pembungkus */}
+            <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-[#0B3B66] border border-[#1D70B8]/50 p-1 shadow-xs flex items-center justify-center flex-shrink-0">
-                  <img
-                    src="/logo.png"
-                    alt="Logo HK A 2025"
-                    className="w-full h-full object-contain rounded-lg"
-                  />
-                </div>
+                <img
+                  src="/logo.png"
+                  alt="Logo HK A 2025"
+                  className="w-9 h-9 object-contain flex-shrink-0"
+                />
                 <div>
-                  <h2 className="text-sm font-extrabold text-[#0F2942] tracking-tight leading-none">HK A 2025</h2>
-                  <p className="text-[11px] text-slate-500 mt-1 font-medium">UIN Siber Syekh Nurjati Cirebon</p>
+                  <h2 className="text-sm font-extrabold text-[#0F2942] tracking-tight leading-none">
+                    HK A 2025
+                  </h2>
+                  <p className="text-[11px] text-slate-500 mt-1 font-medium leading-tight">
+                    UIN Siber Syekh Nurjati Cirebon
+                  </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileSidebarOpen(false)}
-                className="md:hidden p-1 rounded-lg text-slate-400 hover:text-slate-700"
+                className="md:hidden text-xs font-bold text-slate-400 hover:text-slate-700 px-1.5 py-1"
               >
-                <X className="w-4 h-4" />
+                Tutup
               </button>
             </div>
 
-            {/* Sidebar Navigation */}
-            <div className="p-3.5 space-y-5">
+            {/* 2, 3, 4. Navigasi Hanya Teks (Tanpa Nomor, Tanpa Kapsul, Tanpa Ikon) */}
+            <div className="px-6 py-6 space-y-7">
               <div>
-                <div className="px-3 pb-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                <div className="pb-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
                   Manajemen Kelas
                 </div>
                 <nav className="space-y-1">
@@ -581,23 +576,13 @@ export default function AdminDashboard() {
                       setActiveTab('PJ');
                       setMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                    className={`w-full text-left py-2 pl-3 border-l-2 text-xs transition-colors ${
                       activeTab === 'PJ'
-                        ? 'bg-[#EBF5FF] text-[#1D70B8] shadow-2xs border border-[#D0E4F7]'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2942] font-semibold'
+                        ? 'border-[#1D70B8] text-[#1D70B8] font-extrabold'
+                        : 'border-transparent text-slate-600 hover:text-[#0F2942] hover:border-slate-300 font-semibold'
                     }`}
                   >
-                    <span className="flex items-center space-x-2.5">
-                      <BookOpen className={`w-4 h-4 ${activeTab === 'PJ' ? 'text-[#1D70B8]' : 'text-slate-400'}`} />
-                      <span>Mata Kuliah & PJ</span>
-                    </span>
-                    <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        activeTab === 'PJ' ? 'bg-[#1D70B8] text-white' : 'bg-slate-100 text-slate-600'
-                      }`}
-                    >
-                      {courses.length}
-                    </span>
+                    Mata Kuliah & PJ
                   </button>
 
                   <button
@@ -606,16 +591,13 @@ export default function AdminDashboard() {
                       setActiveTab('REVISI_ABSENSI');
                       setMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                    className={`w-full text-left py-2 pl-3 border-l-2 text-xs transition-colors ${
                       activeTab === 'REVISI_ABSENSI'
-                        ? 'bg-[#EBF5FF] text-[#1D70B8] shadow-2xs border border-[#D0E4F7]'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2942] font-semibold'
+                        ? 'border-[#1D70B8] text-[#1D70B8] font-extrabold'
+                        : 'border-transparent text-slate-600 hover:text-[#0F2942] hover:border-slate-300 font-semibold'
                     }`}
                   >
-                    <span className="flex items-center space-x-2.5">
-                      <CalendarDays className={`w-4 h-4 ${activeTab === 'REVISI_ABSENSI' ? 'text-[#1D70B8]' : 'text-slate-400'}`} />
-                      <span>Kalender Presensi</span>
-                    </span>
+                    Kalender Presensi
                   </button>
 
                   <button
@@ -624,29 +606,19 @@ export default function AdminDashboard() {
                       setActiveTab('STUDENTS');
                       setMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                    className={`w-full text-left py-2 pl-3 border-l-2 text-xs transition-colors ${
                       activeTab === 'STUDENTS'
-                        ? 'bg-[#EBF5FF] text-[#1D70B8] shadow-2xs border border-[#D0E4F7]'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2942] font-semibold'
+                        ? 'border-[#1D70B8] text-[#1D70B8] font-extrabold'
+                        : 'border-transparent text-slate-600 hover:text-[#0F2942] hover:border-slate-300 font-semibold'
                     }`}
                   >
-                    <span className="flex items-center space-x-2.5">
-                      <Users className={`w-4 h-4 ${activeTab === 'STUDENTS' ? 'text-[#1D70B8]' : 'text-slate-400'}`} />
-                      <span>Whitelist Mahasiswa</span>
-                    </span>
-                    <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        activeTab === 'STUDENTS' ? 'bg-[#1D70B8] text-white' : 'bg-slate-100 text-slate-600'
-                      }`}
-                    >
-                      {students.length}
-                    </span>
+                    Whitelist Mahasiswa
                   </button>
                 </nav>
               </div>
 
               <div>
-                <div className="px-3 pb-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                <div className="pb-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
                   Komunikasi & Sistem
                 </div>
                 <nav className="space-y-1">
@@ -656,23 +628,13 @@ export default function AdminDashboard() {
                       setActiveTab('ANNOUNCEMENTS');
                       setMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                    className={`w-full text-left py-2 pl-3 border-l-2 text-xs transition-colors ${
                       activeTab === 'ANNOUNCEMENTS'
-                        ? 'bg-[#EBF5FF] text-[#1D70B8] shadow-2xs border border-[#D0E4F7]'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2942] font-semibold'
+                        ? 'border-[#1D70B8] text-[#1D70B8] font-extrabold'
+                        : 'border-transparent text-slate-600 hover:text-[#0F2942] hover:border-slate-300 font-semibold'
                     }`}
                   >
-                    <span className="flex items-center space-x-2.5">
-                      <Bell className={`w-4 h-4 ${activeTab === 'ANNOUNCEMENTS' ? 'text-[#1D70B8]' : 'text-slate-400'}`} />
-                      <span>Papan Pengumuman</span>
-                    </span>
-                    <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        activeTab === 'ANNOUNCEMENTS' ? 'bg-[#1D70B8] text-white' : 'bg-slate-100 text-slate-600'
-                      }`}
-                    >
-                      {announcements.length}
-                    </span>
+                    Papan Pengumuman
                   </button>
 
                   <button
@@ -681,59 +643,38 @@ export default function AdminDashboard() {
                       setActiveTab('SETTINGS');
                       setMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                    className={`w-full text-left py-2 pl-3 border-l-2 text-xs transition-colors ${
                       activeTab === 'SETTINGS'
-                        ? 'bg-[#EBF5FF] text-[#1D70B8] shadow-2xs border border-[#D0E4F7]'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2942] font-semibold'
+                        ? 'border-[#1D70B8] text-[#1D70B8] font-extrabold'
+                        : 'border-transparent text-slate-600 hover:text-[#0F2942] hover:border-slate-300 font-semibold'
                     }`}
                   >
-                    <span className="flex items-center space-x-2.5">
-                      <Database className={`w-4 h-4 ${activeTab === 'SETTINGS' ? 'text-[#1D70B8]' : 'text-slate-400'}`} />
-                      <span>Pengaturan & Backup</span>
-                    </span>
+                    Pengaturan & Backup
                   </button>
                 </nav>
               </div>
 
-              {/* Quick Mode PJ button in sidebar */}
-              <div className="pt-2">
+              {/* Tautan Mode PJ Tanpa Kapsul & Tanpa Ikon */}
+              <div className="pt-4 border-t border-slate-100">
                 <Link
                   href="/pj"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F4F7FA] hover:bg-[#EBF5FF] text-[#1D70B8] border border-slate-200/80 hover:border-[#D0E4F7] text-xs font-bold transition-all flex items-center justify-between group"
+                  className="block py-1.5 pl-3 text-xs font-bold text-[#1D70B8] hover:text-[#0B3B66] transition-colors"
                 >
-                  <span className="flex items-center space-x-2">
-                    <Sparkles className="w-3.5 h-3.5 text-[#1D70B8]" />
-                    <span>Mode PJ Presensi</span>
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1D70B8] group-hover:translate-x-0.5 transition-all" />
+                  Mode PJ Presensi
                 </Link>
               </div>
             </div>
           </div>
 
-          {/* Sidebar Footer */}
-          <div className="p-3.5 border-t border-slate-100">
-            <div className="p-2.5 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 flex items-center justify-between">
-              <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#EBF5FF] text-[#1D70B8] font-extrabold text-xs flex items-center justify-center border border-[#D0E4F7]">
-                  AD
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-[#0F2942] truncate">Administrator</div>
-                  <div className="text-[10px] font-semibold text-emerald-600 flex items-center space-x-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                    <span>Superadmin</span>
-                  </div>
-                </div>
-              </div>
-              <Link
-                href="/"
-                className="text-slate-400 hover:text-[#1D70B8] p-1.5 rounded-lg hover:bg-white transition-colors"
-                title="Keluar ke Beranda"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </Link>
-            </div>
+          {/* 5. Footer Hanya Teks Administrator Tanpa Kotak & Tanpa Superadmin */}
+          <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+            <span className="text-xs font-bold text-[#0F2942]">Administrator</span>
+            <Link
+              href="/"
+              className="text-xs font-semibold text-slate-400 hover:text-[#1D70B8] transition-colors"
+            >
+              Keluar
+            </Link>
           </div>
         </aside>
 
