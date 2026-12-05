@@ -775,11 +775,11 @@ export default function AdminDashboard() {
 
             {/* TAB 1: PENUGASAN PJ & KELOLA MATA KULIAH */}
             {activeTab === 'PJ' && (
-              <div className="space-y-6">
+              <div className="space-y-5">
                 {/* Header Bersih & Rapi */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h1 className="text-2xl font-extrabold text-[#0F2942] tracking-tight">
+                    <h1 className="text-xl sm:text-2xl font-extrabold text-[#0F2942] tracking-tight">
                       Mata Kuliah & Penugasan PJ
                     </h1>
                     <p className="text-xs text-slate-500 mt-0.5 font-medium">
@@ -788,151 +788,114 @@ export default function AdminDashboard() {
                   </div>
                   <button
                     onClick={() => setShowAddCourseModal(true)}
-                    className="btn-sscasn-primary px-4 py-2.5 text-xs font-bold rounded-full flex items-center space-x-2 active:scale-95 w-fit"
+                    className="btn-sscasn-primary px-4 py-2 text-xs font-bold rounded-full flex items-center space-x-2 active:scale-95 w-fit"
                   >
-                    <Plus className="w-4 h-4" />
+                    <Plus className="w-3.5 h-3.5" />
                     <span>Tambah Mata Kuliah</span>
                   </button>
                 </div>
 
-                {/* 3 Metric Cards Ringkas & Elegan */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
-                    <div>
-                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total MK</span>
-                      <div className="text-2xl font-extrabold text-[#0F2942] mt-0.5">{courses.length} MK</div>
-                    </div>
-                    <div className="w-10 h-10 rounded-xl bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] flex items-center justify-center">
-                      <BookOpen className="w-5 h-5" />
-                    </div>
-                  </div>
-
-                  <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
-                    <div>
-                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total SKS</span>
-                      <div className="text-2xl font-extrabold text-[#0F2942] mt-0.5">
-                        {courses.reduce((acc, c) => acc + (c.sks || 0), 0)} SKS
-                      </div>
-                    </div>
-                    <div className="w-10 h-10 rounded-xl bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] flex items-center justify-center">
-                      <Sparkles className="w-5 h-5" />
+                {/* 3 Metric Cards Ringkas Tanpa Icon SVG & Font Proporsional */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  <div className="bg-white px-4 py-3.5 rounded-2xl border border-slate-200/80 shadow-2xs">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                      Total MK
+                    </span>
+                    <div className="text-lg font-extrabold text-[#0F2942] mt-0.5 leading-tight">
+                      {courses.length} MK
                     </div>
                   </div>
 
-                  <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
-                    <div>
-                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Mahasiswa Terdaftar</span>
-                      <div className="text-2xl font-extrabold text-[#0F2942] mt-0.5">{students.length} Mahasiswa</div>
+                  <div className="bg-white px-4 py-3.5 rounded-2xl border border-slate-200/80 shadow-2xs">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                      Total SKS
+                    </span>
+                    <div className="text-lg font-extrabold text-[#0F2942] mt-0.5 leading-tight">
+                      {courses.reduce((acc, c) => acc + (c.sks || 0), 0)} SKS
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center">
-                      <Users className="w-5 h-5" />
+                  </div>
+
+                  <div className="bg-white px-4 py-3.5 rounded-2xl border border-slate-200/80 shadow-2xs">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                      Mahasiswa Terdaftar
+                    </span>
+                    <div className="text-lg font-extrabold text-[#0F2942] mt-0.5 leading-tight">
+                      {students.length} Mahasiswa
                     </div>
                   </div>
                 </div>
 
-                {/* Compact Cards Grid (Seukuran Kartu Ringkas 11 MK: Icon Kiri + Info Tengah + Tombol Edit Kanan) */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {/* Simple Course Cards Grid (Hanya Nama Mata Kuliah & 4 Tombol Aksi) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {courses.map((crs) => {
                     const iconSrc = getCourseIconSrc(crs.name);
-                    const pjCount = crs.pjNims.length;
-                    const enrolledCount =
-                      crs.enrolledStudentNims && crs.enrolledStudentNims.length > 0
-                        ? crs.enrolledStudentNims.length
-                        : students.length;
 
                     return (
                       <div
                         key={crs.id}
-                        className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-[#1D70B8]/60 hover:shadow-sm transition-all flex items-center justify-between gap-3 group"
+                        className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-[#1D70B8]/60 hover:shadow-sm transition-all flex flex-col justify-between gap-3 group"
                       >
-                        {/* Kiri: Icon 3D Mata Kuliah */}
-                        <Link
-                          href={`/mata-kuliah/${crs.id}`}
-                          title={`Buka halaman ${crs.name}`}
-                          className="w-14 h-14 rounded-2xl bg-[#F4F7FA] border border-slate-200/70 p-2 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
-                        >
-                          <img
-                            src={iconSrc}
-                            alt={crs.name}
-                            loading="lazy"
-                            className="w-full h-full object-contain drop-shadow-2xs"
-                          />
-                        </Link>
-
-                        {/* Tengah: Kode, Judul MK, Jadwal Ringkas & Status PJ */}
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-[#1D70B8]">
-                            <span>{crs.code}</span>
-                            <span className="text-slate-300">•</span>
-                            <span className="font-sans text-slate-500 font-semibold">
-                              {crs.day}, {crs.time.replace(' WIB', '')}
-                            </span>
-                          </div>
+                        {/* Atas: Ikon + Nama Mata Kuliah */}
+                        <div className="flex items-center gap-3">
+                          <Link
+                            href={`/mata-kuliah/${crs.id}`}
+                            title={`Buka halaman ${crs.name}`}
+                            className="w-10 h-10 rounded-xl bg-[#F4F7FA] border border-slate-200/70 p-1.5 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
+                          >
+                            <img
+                              src={iconSrc}
+                              alt={crs.name}
+                              loading="lazy"
+                              className="w-full h-full object-contain"
+                            />
+                          </Link>
 
                           <Link
                             href={`/mata-kuliah/${crs.id}`}
-                            className="block font-extrabold text-sm text-[#0F2942] group-hover:text-[#1D70B8] transition-colors truncate mt-0.5"
+                            className="font-extrabold text-[13px] leading-snug text-[#0F2942] group-hover:text-[#1D70B8] transition-colors line-clamp-2 flex-1"
                             title={crs.name}
                           >
                             {crs.name}
                           </Link>
-
-                          <div className="flex items-center gap-2 mt-1.5 text-[10px]">
-                            <span
-                              className={`px-2 py-0.5 rounded-full font-bold ${
-                                pjCount > 0
-                                  ? 'bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]'
-                                  : 'bg-amber-50 text-amber-700 border border-amber-200'
-                              }`}
-                            >
-                              {pjCount > 0 ? `${pjCount} PJ` : 'Belum ada PJ'}
-                            </span>
-                            <span className="text-slate-400 font-semibold">
-                              {crs.sks} SKS • {enrolledCount} Mhs
-                            </span>
-                          </div>
                         </div>
 
-                        {/* Kanan: Tombol Edit & Aksi Cepat */}
-                        <div className="flex flex-col items-end gap-1.5 shrink-0">
+                        {/* Bawah: 4 Tombol Aksi (Edit, Atur PJ, Atur Mahasiswa, Hapus) */}
+                        <div className="pt-2.5 border-t border-slate-100 grid grid-cols-4 gap-1.5">
                           <button
                             type="button"
                             onClick={() => handleOpenEditCourse(crs)}
-                            title="Edit Info & Jadwal MK"
-                            className="px-3 py-1.5 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white text-[11px] font-bold flex items-center gap-1 shadow-2xs transition-colors active:scale-95"
+                            className="py-1.5 px-2 rounded-lg bg-[#1D70B8] hover:bg-[#155996] text-white text-[11px] font-bold flex items-center justify-center gap-1 transition-colors active:scale-95"
                           >
-                            <Edit2 className="w-3 h-3" />
+                            <Edit2 className="w-3 h-3 shrink-0" />
                             <span>Edit</span>
                           </button>
 
-                          <div className="flex items-center gap-1">
-                            <button
-                              type="button"
-                              onClick={() => setSelectedCourseForPj(crs)}
-                              title="Atur Penanggung Jawab (PJ)"
-                              className="p-1.5 rounded-lg bg-[#F4F7FA] hover:bg-[#EBF5FF] text-slate-600 hover:text-[#1D70B8] border border-slate-200/80 transition-colors"
-                            >
-                              <UserPlus className="w-3.5 h-3.5" />
-                            </button>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedCourseForPj(crs)}
+                            className="py-1.5 px-2 rounded-lg bg-[#F4F7FA] hover:bg-[#EBF5FF] text-slate-700 hover:text-[#1D70B8] border border-slate-200/80 text-[11px] font-bold flex items-center justify-center gap-1 transition-colors"
+                          >
+                            <UserPlus className="w-3 h-3 shrink-0" />
+                            <span>PJ</span>
+                          </button>
 
-                            <button
-                              type="button"
-                              onClick={() => handleOpenEnrollModal(crs)}
-                              title={`Atur Mahasiswa Peserta (${enrolledCount})`}
-                              className="p-1.5 rounded-lg bg-[#F4F7FA] hover:bg-[#EBF5FF] text-slate-600 hover:text-[#1D70B8] border border-slate-200/80 transition-colors"
-                            >
-                              <Users className="w-3.5 h-3.5" />
-                            </button>
+                          <button
+                            type="button"
+                            onClick={() => handleOpenEnrollModal(crs)}
+                            className="py-1.5 px-2 rounded-lg bg-[#F4F7FA] hover:bg-[#EBF5FF] text-slate-700 hover:text-[#1D70B8] border border-slate-200/80 text-[11px] font-bold flex items-center justify-center gap-1 transition-colors"
+                          >
+                            <Users className="w-3 h-3 shrink-0" />
+                            <span>Mhs</span>
+                          </button>
 
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteCourse(crs)}
-                              title="Hapus Mata Kuliah"
-                              className="p-1.5 rounded-lg bg-[#F4F7FA] hover:bg-rose-50 text-slate-400 hover:text-[#E11D48] border border-slate-200/80 transition-colors"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteCourse(crs)}
+                            className="py-1.5 px-2 rounded-lg bg-[#F4F7FA] hover:bg-rose-50 text-slate-600 hover:text-[#E11D48] border border-slate-200/80 text-[11px] font-bold flex items-center justify-center gap-1 transition-colors"
+                          >
+                            <Trash2 className="w-3 h-3 shrink-0" />
+                            <span>Hapus</span>
+                          </button>
                         </div>
                       </div>
                     );
