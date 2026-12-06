@@ -1801,18 +1801,10 @@ export default function AdminDashboard() {
                   {/* Kartu 1: Pengaturan Semester Akademik */}
                   <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs flex flex-col justify-between gap-5">
                     <div className="space-y-4">
-                      <div className="pb-3.5 border-b border-slate-100 flex items-start justify-between gap-3">
-                        <div>
-                          <h3 className="text-base font-extrabold text-[#0F2942]">
-                            Pengaturan Semester Akademik
-                          </h3>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            Atur semester berjalan untuk beranda & jadwal kuliah.
-                          </p>
-                        </div>
-                        <span className="shrink-0 text-[11px] font-bold text-[#1D70B8] bg-[#EBF5FF] border border-[#D0E4F7] px-2.5 py-1 rounded-lg">
-                          Semester {activeSemester}
-                        </span>
+                      <div className="pb-3.5 border-b border-slate-100">
+                        <h3 className="text-base font-extrabold text-[#0F2942]">
+                          Pengaturan Semester Akademik
+                        </h3>
                       </div>
 
                       {semesterNotice && (
@@ -1838,7 +1830,9 @@ export default function AdminDashboard() {
                             </option>
                           ))}
                         </select>
-                        
+                        <p className="text-[11px] text-slate-400 leading-relaxed pt-0.5">
+                          Mengubah semester di sini otomatis memperbarui statistik beranda dan header website.
+                        </p>
                       </div>
                     </div>
 
@@ -1921,7 +1915,7 @@ export default function AdminDashboard() {
                     </div>
                   </div>
 
-                  {/* Kartu 3: Pencadangan & Pemulihan Data (Full Width Sejajar 2 Kolom) */}
+                  {/* Kartu 3: Pencadangan & Pemulihan Data */}
                   <div className="md:col-span-2 bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                     <div className="space-y-1 max-w-xl">
                       <h3 className="text-base font-extrabold text-[#0F2942]">
