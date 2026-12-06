@@ -85,6 +85,24 @@ CREATE TABLE IF NOT EXISTS announcements (
   pinned BOOLEAN DEFAULT FALSE
 );
 
+-- 7. Tabel Pustaka Kelas (Library Items)
+CREATE TABLE IF NOT EXISTS library_items (
+  id VARCHAR(60) PRIMARY KEY,
+  course_id VARCHAR(50),
+  course_name VARCHAR(150),
+  semester INT DEFAULT 3,
+  title VARCHAR(200) NOT NULL,
+  category VARCHAR(30) DEFAULT 'MAKALAH',
+  authors VARCHAR(200),
+  file_url TEXT NOT NULL,
+  file_type VARCHAR(20) DEFAULT 'LINK',
+  file_size VARCHAR(30),
+  description TEXT,
+  uploaded_by_nim VARCHAR(20),
+  uploaded_by_name VARCHAR(100),
+  uploaded_at DATE DEFAULT CURRENT_DATE
+);
+
 -- Aktifkan Row Level Security (RLS)
 ALTER TABLE students ENABLE ROW LEVEL SECURITY;
 ALTER TABLE courses ENABLE ROW LEVEL SECURITY;
@@ -92,15 +110,35 @@ ALTER TABLE attendance_sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE attendance_records ENABLE ROW LEVEL SECURITY;
 ALTER TABLE course_materials ENABLE ROW LEVEL SECURITY;
 ALTER TABLE announcements ENABLE ROW LEVEL SECURITY;
+ALTER TABLE library_items ENABLE ROW LEVEL SECURITY;
+
+-- Izin PostgreSQL untuk role anon & authenticated (WAJIB agar REST API tidak 401 / 42501)
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO anon, authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO anon, authenticated;
 
 -- Kebijakan Akses Publik (Read & Insert/Update untuk Client Portal HK A)
-CREATE POLICY "Public read all students" ON students FOR SELECT USING (true);
-CREATE POLICY "Public update students" ON students FOR ALL USING (true);
+DROP POLICY IF EXISTS "Public read all students" ON students;
+DROP POLICY IF EXISTS "Public update students" ON students;
+CREATE POLICY "Public access students" ON students FOR ALL USING (true) WITH CHECK (true);
 
-CREATE POLICY "Public read all courses" ON courses FOR SELECT USING (true);
-CREATE POLICY "Public update courses" ON courses FOR ALL USING (true);
+DROP POLICY IF EXISTS "Public read all courses" ON courses;
+DROP POLICY IF EXISTS "Public update courses" ON courses;
+CREATE POLICY "Public access courses" ON courses FOR ALL USING (true) WITH CHECK (true);
 
-CREATE POLICY "Public read all sessions" ON attendance_sessions FOR ALL USING (true);
-CREATE POLICY "Public read all records" ON attendance_records FOR ALL USING (true);
-CREATE POLICY "Public read all materials" ON course_materials FOR ALL USING (true);
-CREATE POLICY "Public read all announcements" ON announcements FOR ALL USING (true);
+DROP POLICY IF EXISTS "Public read all sessions" ON attendance_sessions;
+CREATE POLICY "Public access sessions" ON attendance_sessions FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Public read all records" ON attendance_records;
+CREATE POLICY "Public access records" ON attendance_records FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Public read all materials" ON course_materials;
+CREATE POLICY "Public access materials" ON course_materials FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Public read all announcements" ON announcements;
+CREATE POLICY "Public access announcements" ON announcements FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Public access library_items" ON library_items;
+CREATE POLICY "Public access library_items" ON library_items FOR ALL USING (true) WITH CHECK (true);

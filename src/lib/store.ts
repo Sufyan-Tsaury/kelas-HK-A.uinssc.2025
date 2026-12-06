@@ -137,6 +137,7 @@ class Store {
   private state: AppState;
   private listeners: Set<() => void> = new Set();
   private isSyncingWithSupabase = false;
+  private lastSyncAt = 0;
 
   constructor() {
     this.state = getInitialState();
@@ -150,15 +151,19 @@ class Store {
   private initRealtimeSync() {
     if (typeof window === 'undefined') return;
 
-    // Sync when tab gets focus
+    // Sync when tab gets focus (with 30s cooldown to avoid rapid alt-tab spikes)
     window.addEventListener('focus', () => {
-      this.syncFromSupabase();
+      if (Date.now() - this.lastSyncAt >= 30000) {
+        this.syncFromSupabase();
+      }
     });
 
-    // Periodic heartbeat sync every 30 seconds to conserve Supabase free-tier egress quota
+    // Periodic heartbeat sync every 5 minutes, only when tab is visible, to conserve Supabase free-tier egress quota
     setInterval(() => {
-      this.syncFromSupabase();
-    }, 30000);
+      if (document.visibilityState === 'visible') {
+        this.syncFromSupabase();
+      }
+    }, 300000);
 
     // Supabase Realtime Channel
     if (isSupabaseConfigured()) {
@@ -256,11 +261,14 @@ class Store {
   public async syncFromSupabase() {
     if (!isSupabaseConfigured() || this.isSyncingWithSupabase) return;
     this.isSyncingWithSupabase = true;
+    this.lastSyncAt = Date.now();
 
     try {
       // 1. Fetch Students (Auto-seed ke Supabase jika tabel baru masih 0 baris)
       const { data: remoteStudents, error: errStudents } = await supabase.from('students').select('*');
-      if (!errStudents && remoteStudents) {
+      if (errStudents) {
+        console.error('[Supabase] Gagal membaca tabel students:', errStudents.message, errStudents);
+      } else if (remoteStudents) {
         if (remoteStudents.length > 0) {
           this.state.students = sortStudentsByNim(remoteStudents.map((s: any) => ({
             nim: String(s.nim || '').trim(),
@@ -289,7 +297,9 @@ class Store {
 
       // 2. Fetch Courses (Auto-seed ke Supabase jika tabel baru masih 0 baris)
       const { data: remoteCourses, error: errCourses } = await supabase.from('courses').select('*');
-      if (!errCourses && remoteCourses) {
+      if (errCourses) {
+        console.error('[Supabase] Gagal membaca tabel courses:', errCourses.message, errCourses);
+      } else if (remoteCourses) {
         if (remoteCourses.length > 0) {
           this.state.courses = remoteCourses.map((c: any) => {
             const { cleanDescription, enrolledStudentNims: decodedEnrolled, meetingUrl: decodedMeet } = decodeCourseDescription(c.description);
@@ -344,8 +354,10 @@ class Store {
       }
 
       // 3. Fetch Sessions
-      const { data: remoteSessions } = await supabase.from('attendance_sessions').select('*');
-      if (remoteSessions && remoteSessions.length > 0) {
+      const { data: remoteSessions, error: errSessions } = await supabase.from('attendance_sessions').select('*');
+      if (errSessions) {
+        console.error('[Supabase] Gagal membaca tabel attendance_sessions:', errSessions.message, errSessions);
+      } else if (remoteSessions && remoteSessions.length > 0) {
         this.state.sessions = remoteSessions.map((s: any) => ({
           id: s.id,
           courseId: s.course_id,
@@ -363,8 +375,10 @@ class Store {
       }
 
       // 4. Fetch Attendance Records
-      const { data: remoteRecords } = await supabase.from('attendance_records').select('*');
-      if (remoteRecords && remoteRecords.length > 0) {
+      const { data: remoteRecords, error: errRecords } = await supabase.from('attendance_records').select('*');
+      if (errRecords) {
+        console.error('[Supabase] Gagal membaca tabel attendance_records:', errRecords.message, errRecords);
+      } else if (remoteRecords && remoteRecords.length > 0) {
         const remoteMapped: AttendanceRecord[] = remoteRecords.map((r: any) => {
           const isDispensasi =
             r.status === 'DISPENSASI' ||
@@ -406,8 +420,10 @@ class Store {
       }
 
       // 5. Fetch Announcements & System Metadata
-      const { data: remoteAnn } = await supabase.from('announcements').select('*');
-      if (remoteAnn && remoteAnn.length > 0) {
+      const { data: remoteAnn, error: errAnn } = await supabase.from('announcements').select('*');
+      if (errAnn) {
+        console.error('[Supabase] Gagal membaca tabel announcements:', errAnn.message, errAnn);
+      } else if (remoteAnn && remoteAnn.length > 0) {
         const semMeta = remoteAnn.find((a: any) => a.id === 'SYS_ACTIVE_SEMESTER' || a.category === 'SISTEM_SEMESTER');
         if (semMeta) {
           this.state.activeSemester = Number(semMeta.content) || 3;
@@ -437,8 +453,10 @@ class Store {
       }
 
       // 6. Fetch Materials
-      const { data: remoteMat } = await supabase.from('course_materials').select('*');
-      if (remoteMat) {
+      const { data: remoteMat, error: errMat } = await supabase.from('course_materials').select('*');
+      if (errMat) {
+        console.error('[Supabase] Gagal membaca tabel course_materials:', errMat.message, errMat);
+      } else if (remoteMat) {
         this.state.materials = remoteMat.map((m: any) => ({
           id: m.id,
           courseId: m.course_id,
@@ -454,7 +472,9 @@ class Store {
       // 7. Fetch Library Items & Auto-Sync Local Uploads to Cloud
       try {
         const { data: remoteLib, error: libErr } = await supabase.from('library_items').select('*');
-        if (!libErr && remoteLib) {
+        if (libErr) {
+          console.error('[Supabase] Gagal membaca tabel library_items:', libErr.message, libErr);
+        } else if (remoteLib) {
           const remoteItems = remoteLib.map((l: any) => ({
             id: l.id,
             courseId: l.course_id,

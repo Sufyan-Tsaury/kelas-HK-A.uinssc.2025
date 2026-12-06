@@ -1,6 +1,6 @@
 // Script to seed HK A 2025 data to Supabase
-const url = 'https://xjpkfdalokarxmbousvj.supabase.co/rest/v1';
-const key = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhqcGtmZGFsb2thcnhtYm91c3ZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5OTM3MjksImV4cCI6MjEwMzU2OTcyOX0.ukLS09nUcqYzn9soXrNwngYRfK7hFPnzlH0wkOR69l8';
+const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://mndlahushhtjnrmwlckn.supabase.co') + '/rest/v1';
+const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1uZGxhaHVzaGh0am5ybXdsY2tuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MzY3NjgsImV4cCI6MjExMjAxMjc2OH0.oxHU6e9t0ZL1IGH8cZg8t8CIjhyBKJsouytOsO-3zmY';
 
 const headers = {
   'Content-Type': 'application/json',
