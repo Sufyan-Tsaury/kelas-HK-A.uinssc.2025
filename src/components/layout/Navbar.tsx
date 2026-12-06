@@ -50,14 +50,9 @@ export default function Navbar() {
 
   const navRef = useRef<HTMLElement | null>(null);
   const lastPhaseRef = useRef<NavVisualPhase>('TOP_TRANSPARENT');
-  const lastSectionRef = useRef<string>('beranda');
 
-  // Active nav section state (Scroll-Spy)
+  // Active nav section state (Hanya berubah saat diklik atau saat pindah halaman)
   const [activeSection, setActiveSection] = useState<string>('beranda');
-
-  // Lock Scroll-Spy sementara saat user mengklik menu
-  const isClickScrollingRef = useRef(false);
-  const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Settings & Nickname State
   const [showSettingsModal, setShowSettingsModal] = useState(false);
@@ -75,21 +70,26 @@ export default function Navbar() {
     setMounted(true);
   }, []);
 
-  // Scroll-Spy & 3-Phase Navbar Transition (Dioptimasi dengan rAF + State Guard)
+  // Sinkronkan activeSection hanya saat rute halaman berubah (bukan saat scroll)
+  useEffect(() => {
+    if (pathname !== '/') {
+      setActiveSection('');
+    } else if (!activeSection) {
+      setActiveSection('beranda');
+    }
+  }, [pathname]);
+
+  // Transisi latar belakang Top Navbar saja (Tanpa memicu update bottom bar saat scroll)
   useEffect(() => {
     let ticking = false;
 
-    const evaluateScroll = () => {
+    const evaluateNavbarPhase = () => {
       ticking = false;
 
       if (pathname !== '/') {
         if (lastPhaseRef.current !== 'SOLID_WHITE') {
           lastPhaseRef.current = 'SOLID_WHITE';
           setNavPhase('SOLID_WHITE');
-        }
-        if (lastSectionRef.current !== '') {
-          lastSectionRef.current = '';
-          setActiveSection('');
         }
         return;
       }
@@ -114,47 +114,21 @@ export default function Navbar() {
         lastPhaseRef.current = nextPhase;
         setNavPhase(nextPhase);
       }
-
-      if (isClickScrollingRef.current) return;
-
-      let nextSection = 'beranda';
-      if (scrollY >= 180) {
-        const isAtBottom =
-          window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
-        if (isAtBottom) {
-          nextSection = NAV_SECTIONS[NAV_SECTIONS.length - 1].id;
-        } else {
-          const triggerLine = navHeight + 88;
-          for (const sec of NAV_SECTIONS) {
-            if (sec.id === 'beranda') continue;
-            const el = document.getElementById(sec.id);
-            if (el && el.getBoundingClientRect().top <= triggerLine) {
-              nextSection = sec.id;
-            }
-          }
-        }
-      }
-
-      if (nextSection !== lastSectionRef.current) {
-        lastSectionRef.current = nextSection;
-        setActiveSection(nextSection);
-      }
     };
 
     const onScroll = () => {
       if (!ticking) {
-        window.requestAnimationFrame(evaluateScroll);
+        window.requestAnimationFrame(evaluateNavbarPhase);
         ticking = true;
       }
     };
 
-    evaluateScroll();
+    evaluateNavbarPhase();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
-      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
     };
   }, [pathname]);
 
@@ -193,18 +167,12 @@ export default function Navbar() {
 
   const scrollToSection = (sectionId: string) => {
     setIsMobileMenuOpen(false);
+    setActiveSection(sectionId);
+
     if (pathname !== '/') {
       router.push(sectionId === 'beranda' ? '/' : `/#${sectionId}`);
       return;
     }
-
-    isClickScrollingRef.current = true;
-    lastSectionRef.current = sectionId;
-    setActiveSection(sectionId);
-    if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
-    scrollTimeoutRef.current = setTimeout(() => {
-      isClickScrollingRef.current = false;
-    }, 900);
 
     if (sectionId === 'beranda') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -563,11 +531,11 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* DOCKED CURVED BOTTOM NAVIGATION BAR (NEMPEL PENUH DI BAWAH) */}
+        {/* DOCKED CURVED BOTTOM NAVIGATION BAR (DIAM SAAT SCROLL, PINDAH HANYA SAAT DIKLIK) */}
         {mounted && !pathname?.startsWith('/login') && createPortal(
           <nav
             aria-label="Navigasi Bawah Mobile"
-            className="md:hidden fixed bottom-0 inset-x-0 z-40 w-full no-print bg-white/95 backdrop-blur-md border-t border-slate-200/90 rounded-t-[24px] rounded-b-none shadow-[0_-6px_24px_rgba(15,41,66,0.08)] pb-[env(safe-area-inset-bottom)]"
+            className="md:hidden fixed bottom-0 inset-x-0 z-40 w-full no-print transform-gpu bg-white/95 backdrop-blur-md border-t border-slate-200/90 rounded-t-[24px] rounded-b-none shadow-[0_-6px_24px_rgba(15,41,66,0.08)] pb-[env(safe-area-inset-bottom)]"
           >
             <div className="relative w-full max-w-lg mx-auto h-[66px]">
               {/* Indikator Lingkaran Biru Aktif */}
@@ -632,7 +600,10 @@ export default function Navbar() {
               onClick={() => setIsMobileMenuOpen(false)}
             />
 
-            <div className="relative z-10 w-72 sm:w-80 max-w-[84vw] h-full bg-[#F4F7FA] shadow-2xl rounded-l-[24px] p-5 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200 border-l border-slate-200">
+            <div
+              data-lenis-prevent
+              className="relative z-10 w-72 sm:w-80 max-w-[84vw] h-full bg-[#F4F7FA] shadow-2xl rounded-l-[24px] p-5 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200 border-l border-slate-200"
+            >
               <div>
                 <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
                   <div className="flex items-center space-x-2.5">
@@ -809,7 +780,7 @@ export default function Navbar() {
           maxWidthClass="max-w-md"
         >
           {auth && (
-            <div className="overflow-y-auto flex-1 rounded-[20px]">
+            <div data-lenis-prevent className="overflow-y-auto flex-1 rounded-[20px]">
               <div className="p-4 sm:p-5 sscasn-hero-bg text-white flex items-center justify-between">
                 <div className="flex items-center space-x-2.5">
                   <div className="w-9 h-9 rounded-full bg-white text-[#1D70B8] flex items-center justify-center">
