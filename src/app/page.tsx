@@ -6,7 +6,6 @@ import {
   BookOpen,
   Calendar,
   CalendarDays,
-  CheckCircle2,
   Video,
   X,
   MapPin,
@@ -572,7 +571,7 @@ export default function HomePage() {
                       <span>Kosong / Libur</span>
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                       <span>Hari Ini</span>
                     </span>
                   </div>
@@ -589,7 +588,7 @@ export default function HomePage() {
                           </h3>
                           {selectedTimelineDay.toLowerCase() === todayName.toLowerCase() && (
                             <span className="text-[11px] font-bold text-emerald-600">
-                              • Hari Ini
+                              - Hari Ini
                             </span>
                           )}
                         </div>
@@ -761,7 +760,7 @@ export default function HomePage() {
             </div>
 
             <div className="sscasn-card overflow-hidden">
-              <div className="max-h-[420px] overflow-y-auto">
+              <div data-lenis-prevent className="max-h-[420px] overflow-y-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead className="sticky top-0 z-10 bg-[#F8FAFC] border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px] tracking-[0.08em]">
                     <tr>
