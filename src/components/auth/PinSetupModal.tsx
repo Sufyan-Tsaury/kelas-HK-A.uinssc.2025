@@ -1,14 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Lock, Check, Eye, EyeOff, ShieldAlert, Sparkles } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { Lock, Eye, EyeOff, AlertCircle, Check } from 'lucide-react';
 
 interface PinSetupModalProps {
   nim: string;
   studentName: string;
-  onSuccess: (pin: string) => void;
-  onCancel?: () => void;
+  onSuccess: (newPin: string) => void;
+  onCancel: () => void;
 }
 
 export default function PinSetupModal({
@@ -17,136 +16,136 @@ export default function PinSetupModal({
   onSuccess,
   onCancel,
 }: PinSetupModalProps) {
-  const [pin, setPin] = useState('');
+  const [newPin, setNewPin] = useState('');
   const [confirmPin, setConfirmPin] = useState('');
-  const [showPin, setShowPin] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [showNewPin, setShowNewPin] = useState(false);
+  const [showConfirmPin, setShowConfirmPin] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSavePin = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setError(null);
+    setErrorMsg(null);
 
-    if (!/^\d{6}$/.test(pin)) {
-      setError('PIN harus terdiri dari tepat 6 digit angka.');
+    if (newPin.length !== 6) {
+      setErrorMsg('PIN keamanan harus terdiri dari tepat 6 digit angka.');
       return;
     }
 
-    if (pin !== confirmPin) {
-      setError('Konfirmasi PIN tidak cocok dengan PIN yang dibuat.');
+    if (newPin !== confirmPin) {
+      setErrorMsg('Konfirmasi PIN tidak cocok. Pastikan kedua kolom berisi 6 digit yang sama.');
       return;
     }
 
-    setLoading(true);
-    setTimeout(() => {
-      try {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#9d5f2f', '#d97706', '#10b981'],
-        });
-      } catch {}
-      setLoading(false);
-      onSuccess(pin);
-    }, 400);
+    onSuccess(newPin);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white rounded-2xl shadow-2xl border border-stone-200 max-w-md w-full overflow-hidden">
-        {/* Header */}
-        <div className="bg-gradient-to-r from-[#9d5f2f] to-[#753e1f] p-6 text-white text-center relative">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center mb-3 shadow-inner border border-white/20">
-            <Lock className="w-7 h-7 text-amber-300" />
+    <div className="fixed inset-0 z-50 bg-[#0F2942]/55 backdrop-blur-xs flex items-center justify-center p-4">
+      <div
+        data-lenis-prevent
+        className="bg-white rounded-[24px] max-w-md w-full overflow-hidden shadow-[0_20px_50px_rgba(15,41,66,0.22)] border border-slate-200/80 animate-in fade-in zoom-in-95 duration-150"
+      >
+        {/* Header Biru Selaras Tema Utama */}
+        <div className="sscasn-hero-bg px-6 py-7 text-white text-center relative overflow-hidden">
+          <div className="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center mx-auto mb-3 shadow-2xs">
+            <Lock className="w-5 h-5 text-sky-100" />
           </div>
-          <h3 className="text-lg font-bold">Aktivasi PIN Keamanan</h3>
-          <p className="text-xs text-amber-100/90 mt-1">
-            Selamat datang, <span className="font-semibold text-white">{studentName}</span>
+          <h3 className="font-display text-lg font-extrabold tracking-tight text-white">
+            Aktivasi PIN Keamanan
+          </h3>
+          <p className="text-xs text-sky-100/90 mt-1">
+            Selamat datang, <strong className="text-white font-bold">{studentName}</strong>
           </p>
-          <p className="text-[11px] text-amber-200/80 font-mono">NIM: {nim}</p>
+          <span className="inline-block mt-2 px-3 py-0.5 rounded-full bg-white/10 border border-white/20 font-mono text-[11px] font-bold text-sky-100">
+            NIM: {nim}
+          </span>
         </div>
 
-        {/* Body */}
-        <form onSubmit={handleSavePin} className="p-6 space-y-4">
-          <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 flex items-start space-x-2.5">
-            <Sparkles className="w-4 h-4 text-[#9d5f2f] flex-shrink-0 mt-0.5" />
-            <p>
-              Ini adalah login perdana Anda. Buat <strong>6-digit PIN</strong> yang mudah diingat.
-              PIN ini akan digunakan setiap kali Anda login dan melakukan presensi kelas.
-            </p>
-          </div>
-
-          {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-center space-x-2">
-              <ShieldAlert className="w-4 h-4 flex-shrink-0" />
-              <span>{error}</span>
+        {/* Form Pembuatan PIN */}
+        <form onSubmit={handleSubmit} className="p-6 sm:p-7 space-y-4 bg-white">
+          {errorMsg && (
+            <div className="p-3.5 rounded-2xl bg-[#FFF1F2] border border-rose-200 text-[#E11D48] text-xs font-medium flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 text-[#E11D48] shrink-0 mt-0.5" />
+              <span className="leading-relaxed">{errorMsg}</span>
             </div>
           )}
 
-          {/* Form Inputs */}
           <div>
-            <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+            <label className="block text-xs font-bold text-[#0F2942] mb-1.5">
               Buat 6-Digit PIN Baru
             </label>
             <div className="relative">
               <input
-                type={showPin ? 'text' : 'password'}
+                type={showNewPin ? 'text' : 'password'}
                 inputMode="numeric"
-                pattern="[0-9]*"
                 maxLength={6}
-                value={pin}
-                onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
                 placeholder="Contoh: 123456"
-                className="w-full px-4 py-2.5 text-center text-lg tracking-[0.4em] font-mono rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#9d5f2f] focus:border-transparent bg-stone-50/50"
+                value={newPin}
+                onChange={(e) => {
+                  setNewPin(e.target.value.replace(/\D/g, '').slice(0, 6));
+                  if (errorMsg) setErrorMsg(null);
+                }}
+                className="w-full px-4 py-2.5 pr-11 text-sm font-mono font-bold tracking-[0.25em] text-center rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1D70B8]/25 focus:border-[#1D70B8] bg-[#F4F7FA] focus:bg-white text-[#0F2942] placeholder:tracking-normal placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 transition-colors"
                 autoFocus
                 required
               />
               <button
                 type="button"
-                onClick={() => setShowPin(!showPin)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 p-1"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => setShowNewPin(!showNewPin)}
+                aria-label={showNewPin ? 'Sembunyikan PIN' : 'Tampilkan PIN'}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1D70B8] p-1.5 rounded-full transition-colors"
               >
-                {showPin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                {showNewPin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+            <label className="block text-xs font-bold text-[#0F2942] mb-1.5">
               Konfirmasi 6-Digit PIN
             </label>
-            <input
-              type={showPin ? 'text' : 'password'}
-              inputMode="numeric"
-              pattern="[0-9]*"
-              maxLength={6}
-              value={confirmPin}
-              onChange={(e) => setConfirmPin(e.target.value.replace(/\D/g, ''))}
-              placeholder="Ulangi PIN di atas"
-              className="w-full px-4 py-2.5 text-center text-lg tracking-[0.4em] font-mono rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#9d5f2f] focus:border-transparent bg-stone-50/50"
-              required
-            />
-          </div>
-
-          {/* Action Buttons */}
-          <div className="pt-2 flex items-center space-x-3">
-            {onCancel && (
+            <div className="relative">
+              <input
+                type={showConfirmPin ? 'text' : 'password'}
+                inputMode="numeric"
+                maxLength={6}
+                placeholder="Ulangi PIN di atas"
+                value={confirmPin}
+                onChange={(e) => {
+                  setConfirmPin(e.target.value.replace(/\D/g, '').slice(0, 6));
+                  if (errorMsg) setErrorMsg(null);
+                }}
+                className="w-full px-4 py-2.5 pr-11 text-sm font-mono font-bold tracking-[0.25em] text-center rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1D70B8]/25 focus:border-[#1D70B8] bg-[#F4F7FA] focus:bg-white text-[#0F2942] placeholder:tracking-normal placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 transition-colors"
+                required
+              />
               <button
                 type="button"
-                onClick={onCancel}
-                className="w-1/3 py-2.5 border border-stone-300 text-stone-700 hover:bg-stone-100 rounded-xl text-xs font-semibold transition-colors"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => setShowConfirmPin(!showConfirmPin)}
+                aria-label={showConfirmPin ? 'Sembunyikan Konfirmasi PIN' : 'Tampilkan Konfirmasi PIN'}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1D70B8] p-1.5 rounded-full transition-colors"
               >
-                Batal
+                {showConfirmPin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
-            )}
+            </div>
+          </div>
+
+          <div className="pt-2 flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onCancel}
+              className="w-1/3 py-2.5 rounded-full bg-white hover:bg-[#F4F7FA] text-slate-700 border border-slate-200 text-xs font-bold transition-colors"
+            >
+              Batal
+            </button>
             <button
               type="submit"
-              disabled={loading || pin.length !== 6 || confirmPin.length !== 6}
-              className="flex-1 py-2.5 bg-[#9d5f2f] hover:bg-[#864d23] disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-md shadow-[#9d5f2f]/20 transition-all flex items-center justify-center space-x-1.5"
+              disabled={newPin.length !== 6 || confirmPin.length !== 6}
+              className="btn-sscasn-primary w-2/3 py-2.5 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 disabled:opacity-50 disabled:pointer-events-none"
             >
               <Check className="w-4 h-4" />
-              <span>{loading ? 'Menyimpan...' : 'Simpan & Aktifkan PIN'}</span>
+              <span>Simpan & Aktifkan PIN</span>
             </button>
           </div>
         </form>
