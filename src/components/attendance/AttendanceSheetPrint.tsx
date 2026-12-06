@@ -103,6 +103,7 @@ export default function AttendanceSheetPrint({
   return createPortal(
     <div
       id="printable-attendance-sheet-wrapper"
+      data-lenis-prevent
       className="fixed inset-0 z-50 bg-[#0F2942]/60 backdrop-blur-xs overflow-y-auto p-4 sm:p-6 flex justify-center items-start print:static print:p-0 print:m-0 print:bg-white print:overflow-visible print:w-full print:h-auto print:block"
     >
       {/* Strict inline print stylesheet to guarantee desktop portrait orientation */}
