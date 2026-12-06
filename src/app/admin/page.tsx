@@ -1789,7 +1789,7 @@ export default function AdminDashboard() {
             {activeTab === 'SETTINGS' && (
               <div className="space-y-6">
                 <div>
-                  <h1 className="text-2xl font-extrabold text-[#0F2942] tracking-tight">
+                  <h1 className="text-xl sm:text-2xl font-extrabold text-[#0F2942] tracking-tight">
                     Pengaturan & Pencadangan Data
                   </h1>
                   <p className="text-xs text-slate-500 mt-0.5 font-medium">
@@ -1797,32 +1797,40 @@ export default function AdminDashboard() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Semester Setting */}
-                  <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs space-y-4">
-                    <div>
-                      <h3 className="text-base font-extrabold text-[#0F2942]">Pengaturan Semester Akademik</h3>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Semester aktif saat ini:{' '}
-                        <span className="font-bold text-[#1D70B8] bg-[#EBF5FF] border border-[#D0E4F7] px-2.5 py-0.5 rounded-md">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                  {/* Kartu 1: Pengaturan Semester Akademik */}
+                  <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs flex flex-col justify-between gap-5">
+                    <div className="space-y-4">
+                      <div className="pb-3.5 border-b border-slate-100 flex items-start justify-between gap-3">
+                        <div>
+                          <h3 className="text-base font-extrabold text-[#0F2942]">
+                            Pengaturan Semester Akademik
+                          </h3>
+                          <p className="text-xs text-slate-500 mt-0.5">
+                            Atur semester berjalan untuk beranda & jadwal kuliah.
+                          </p>
+                        </div>
+                        <span className="shrink-0 text-[11px] font-bold text-[#1D70B8] bg-[#EBF5FF] border border-[#D0E4F7] px-2.5 py-1 rounded-lg">
                           Semester {activeSemester}
                         </span>
-                      </p>
-                    </div>
-
-                    {semesterNotice && (
-                      <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-semibold">
-                        {semesterNotice}
                       </div>
-                    )}
 
-                    <div className="space-y-3 text-xs">
-                      <div>
-                        <label className="block font-bold text-slate-700 mb-1">Pilih Semester Berjalan</label>
+                      {semesterNotice && (
+                        <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-semibold flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <span>{semesterNotice}</span>
+                        </div>
+                      )}
+
+                      <div className="space-y-1.5 text-xs">
+                        <label htmlFor="select-active-semester" className="block font-bold text-[#0F2942]">
+                          Pilih Semester Berjalan
+                        </label>
                         <select
+                          id="select-active-semester"
                           value={activeSemester}
                           onChange={(e) => setActiveSemester(Number(e.target.value))}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] text-[#0F2942] font-semibold bg-white"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1D70B8] focus:outline-none text-[#0F2942] font-semibold bg-white"
                         >
                           {[1, 2, 3, 4, 5, 6, 7, 8].map((sem) => (
                             <option key={sem} value={sem}>
@@ -1830,53 +1838,71 @@ export default function AdminDashboard() {
                             </option>
                           ))}
                         </select>
-                        <p className="text-[11px] text-slate-400 mt-1">
-                          Mengubah semester di sini akan otomatis memperbarui statistik beranda dan header website untuk semester depan.
-                        </p>
+                        
                       </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-slate-100 flex justify-end">
                       <button
+                        type="button"
                         onClick={async () => {
                           await appStore.setActiveSemester(activeSemester);
                           setSemesterNotice(`Semester berhasil diubah menjadi Semester ${activeSemester}!`);
                           setTimeout(() => setSemesterNotice(null), 3500);
                         }}
-                        className="btn-sscasn-primary px-5 py-2.5 font-bold rounded-xl"
+                        className="w-full sm:w-auto btn-sscasn-primary px-5 py-2.5 text-xs font-bold rounded-xl inline-flex items-center justify-center gap-2 active:scale-95"
                       >
-                        Simpan Semester Aktif
+                        <Save className="w-3.5 h-3.5" />
+                        <span>Simpan Semester Aktif</span>
                       </button>
                     </div>
                   </div>
 
-                  {/* Change Admin PIN */}
-                  <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs space-y-4">
-                    <div>
-                      <h3 className="text-base font-extrabold text-[#0F2942]">Ganti Password Master Admin</h3>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Password saat ini:{' '}
-                        <code className="bg-[#F4F7FA] border border-slate-200 px-2 py-0.5 rounded font-mono text-[#0F2942]">
+                  {/* Kartu 2: Ganti Password Master Admin */}
+                  <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs flex flex-col justify-between gap-5">
+                    <div className="space-y-4">
+                      <div className="pb-3.5 border-b border-slate-100 flex items-start justify-between gap-3">
+                        <div>
+                          <h3 className="text-base font-extrabold text-[#0F2942]">
+                            Ganti Password Master Admin
+                          </h3>
+                          <p className="text-xs text-slate-500 mt-0.5">
+                            Perbarui kode akses masuk ke halaman Portal Admin.
+                          </p>
+                        </div>
+                        <code className="shrink-0 bg-[#F4F7FA] border border-slate-200 px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold text-[#0F2942]">
                           {adminPin}
                         </code>
-                      </p>
-                    </div>
-
-                    {pinNotice && (
-                      <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-semibold">
-                        {pinNotice}
                       </div>
-                    )}
 
-                    <div className="space-y-3 text-xs">
-                      <div>
-                        <label className="block font-bold text-slate-700 mb-1">Password Admin Baru</label>
+                      {pinNotice && (
+                        <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-semibold flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <span>{pinNotice}</span>
+                        </div>
+                      )}
+
+                      <div className="space-y-1.5 text-xs">
+                        <label htmlFor="new-master-pin-input" className="block font-bold text-[#0F2942]">
+                          Password Admin Baru
+                        </label>
                         <input
+                          id="new-master-pin-input"
                           type="text"
-                          placeholder="Masukkan password baru..."
+                          placeholder="Masukkan password baru (min. 4 karakter)..."
                           value={newMasterPin}
                           onChange={(e) => setNewMasterPin(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#1D70B8] font-mono"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1D70B8] focus:outline-none font-mono text-[#0F2942]"
                         />
+                        <p className="text-[11px] text-slate-400 leading-relaxed pt-0.5">
+                          Gunakan kombinasi huruf dan angka yang mudah diingat namun aman.
+                        </p>
                       </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-slate-100 flex justify-end">
                       <button
+                        type="button"
                         onClick={() => {
                           if (newMasterPin.trim().length < 4) {
                             alert('Password admin minimal 4 karakter.');
@@ -1885,25 +1911,30 @@ export default function AdminDashboard() {
                           appStore.setAdminPin(newMasterPin.trim());
                           setPinNotice('Password Admin Master berhasil diperbarui!');
                           setNewMasterPin('');
+                          setTimeout(() => setPinNotice(null), 3500);
                         }}
-                        className="px-5 py-2.5 bg-[#0B3B66] hover:bg-[#092d4f] text-white font-bold rounded-xl transition-colors"
+                        className="w-full sm:w-auto btn-sscasn-primary px-5 py-2.5 text-xs font-bold rounded-xl inline-flex items-center justify-center gap-2 active:scale-95"
                       >
-                        Simpan Password Baru
+                        <Save className="w-3.5 h-3.5" />
+                        <span>Simpan Password Baru</span>
                       </button>
                     </div>
                   </div>
 
-                  {/* Database Backup & Restore */}
-                  <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs space-y-4">
-                    <div>
-                      <h3 className="text-base font-extrabold text-[#0F2942]">Pencadangan & Pemulihan Data</h3>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Simpan seluruh basis data (mahasiswa, PJ, presensi, materi) sebagai file JSON.
+                  {/* Kartu 3: Pencadangan & Pemulihan Data (Full Width Sejajar 2 Kolom) */}
+                  <div className="md:col-span-2 bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div className="space-y-1 max-w-xl">
+                      <h3 className="text-base font-extrabold text-[#0F2942]">
+                        Pencadangan & Pemulihan Data
+                      </h3>
+                      <p className="text-xs text-slate-500 leading-relaxed">
+                        Unduh salinan seluruh basis data (daftar mahasiswa, penugasan PJ, rekap presensi, dan materi) ke format JSON, atau kembalikan data ke pengaturan bawaan awal.
                       </p>
                     </div>
 
-                    <div className="space-y-3 text-xs">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0 text-xs">
                       <button
+                        type="button"
                         onClick={() => {
                           const data = appStore.exportJson();
                           const blob = new Blob([data], { type: 'application/json' });
@@ -1913,22 +1944,24 @@ export default function AdminDashboard() {
                           a.download = `Backup_HK_A_2025_${new Date().toISOString().split('T')[0]}.json`;
                           a.click();
                         }}
-                        className="w-full py-2.5 btn-sscasn-secondary font-bold rounded-xl flex items-center justify-center space-x-2"
+                        className="px-4 py-2.5 rounded-xl bg-[#EBF5FF] hover:bg-[#D8ECFF] text-[#1D70B8] border border-[#C2E0FA] font-bold inline-flex items-center justify-center gap-2 transition-colors active:scale-95"
                       >
-                        <Download className="w-4 h-4 text-[#1D70B8]" />
-                        <span>Unduh File Cadangan Basis Data (JSON)</span>
+                        <Download className="w-4 h-4 shrink-0" />
+                        <span>Unduh Cadangan (JSON)</span>
                       </button>
 
                       <button
+                        type="button"
                         onClick={() => {
                           if (confirm('PERINGATAN: Reset ke data bawaan awal 30 mahasiswa HK A 2025? Perubahan manual akan dikembalikan ke kondisi awal.')) {
                             appStore.resetToDefault();
                             alert('Basis data berhasil direset ke data default.');
                           }
                         }}
-                        className="w-full py-2.5 border border-rose-200 bg-[#FFF1F2] text-[#E11D48] hover:bg-rose-100 font-bold rounded-xl transition-colors"
+                        className="px-4 py-2.5 rounded-xl bg-[#FFF1F2] hover:bg-rose-100 text-[#E11D48] border border-rose-200 font-bold inline-flex items-center justify-center gap-2 transition-colors active:scale-95"
                       >
-                        Reset Basis Data ke Kondisi Awal
+                        <RotateCcw className="w-4 h-4 shrink-0" />
+                        <span>Reset Data Awal</span>
                       </button>
                     </div>
                   </div>
