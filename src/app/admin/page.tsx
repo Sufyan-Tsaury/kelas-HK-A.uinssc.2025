@@ -1490,7 +1490,7 @@ export default function AdminDashboard() {
 
                               {/* Student Attendance List Table with Horizontal & Vertical Scroll */}
                               <div className="border border-slate-200 rounded-2xl overflow-hidden">
-                                <div className="max-h-96 overflow-x-auto overflow-y-auto">
+                                <div data-lenis-prevent className="max-h-96 overflow-x-auto overflow-y-auto">
                                   <table className="w-full min-w-[680px] text-left text-xs">
                                     <thead className="bg-[#F4F7FA] text-slate-600 font-bold uppercase tracking-wider text-[10px] sticky top-0 z-10 border-b border-slate-200">
                                       <tr>
@@ -1645,7 +1645,7 @@ export default function AdminDashboard() {
                     </span>
                   </div>
 
-                  <div className="overflow-x-auto">
+                  <div data-lenis-prevent className="overflow-x-auto">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
                         <tr className="bg-[#F4F7FA] border-b border-slate-200 text-slate-600 font-bold uppercase text-[11px]">
@@ -2000,7 +2000,7 @@ export default function AdminDashboard() {
                     </div>
                   </div>
 
-                  <div className="p-4 overflow-y-auto flex-1 space-y-1.5">
+                  <div data-lenis-prevent className="p-4 overflow-y-auto flex-1 space-y-1.5">
                     {students
                       .filter(
                         (s) =>
@@ -2077,7 +2077,7 @@ export default function AdminDashboard() {
                     </button>
                   </div>
 
-                  <div className="p-6 overflow-y-auto space-y-4 flex-1 text-xs">
+                  <div data-lenis-prevent className="p-6 overflow-y-auto space-y-4 flex-1 text-xs">
                     <div className="border-2 border-dashed border-slate-300 hover:border-[#1D70B8] rounded-2xl p-6 text-center transition-colors bg-[#F8FAFC]">
                       <Upload className="w-8 h-8 text-[#1D70B8] mx-auto mb-2" />
                       <p className="font-bold text-[#0F2942]">
@@ -2118,7 +2118,7 @@ export default function AdminDashboard() {
                           </span>
                         </div>
 
-                        <div className="max-h-48 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100">
+                        <div data-lenis-prevent className="max-h-48 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100">
                           {parsedPreview.map((st, i) => (
                             <div key={i} className="p-2.5 flex items-center justify-between text-xs">
                               <span className="font-mono text-[#1D70B8] font-bold">{st.nim}</span>
@@ -2307,7 +2307,7 @@ export default function AdminDashboard() {
                     </button>
                   </div>
 
-                  <form onSubmit={handleSaveCourse} className="p-6 overflow-y-auto space-y-3.5 flex-1 text-xs">
+                  <form data-lenis-prevent onSubmit={handleSaveCourse} className="p-6 overflow-y-auto space-y-3.5 flex-1 text-xs">
                     {courseEditNotice && (
                       <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 flex items-center space-x-2 font-semibold">
                         <Check className="w-4 h-4 text-emerald-600" />
@@ -2494,7 +2494,7 @@ export default function AdminDashboard() {
                     </button>
                   </div>
 
-                  <form onSubmit={handleCreateCourse} className="p-6 overflow-y-auto space-y-3.5 flex-1 text-xs">
+                  <form data-lenis-prevent onSubmit={handleCreateCourse} className="p-6 overflow-y-auto space-y-3.5 flex-1 text-xs">
                     <div className="grid grid-cols-3 gap-3">
                       <div className="col-span-1">
                         <label className="block font-bold text-slate-700 mb-1">Kode MK</label>
@@ -2674,7 +2674,7 @@ export default function AdminDashboard() {
                     </button>
                   </div>
 
-                  <div className="p-5 overflow-y-auto flex-1 text-xs space-y-4">
+                  <div data-lenis-prevent className="p-5 overflow-y-auto flex-1 text-xs space-y-4">
                     {enrollNotice && (
                       <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 flex items-center space-x-2 font-semibold">
                         <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
@@ -2721,7 +2721,7 @@ export default function AdminDashboard() {
                       </div>
                     </div>
 
-                    <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
+                    <div data-lenis-prevent className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
                       {students
                         .filter((s) =>
                           s.name.toLowerCase().includes(searchEnrollQuery.toLowerCase()) ||
