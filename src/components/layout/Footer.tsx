@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { PhoneCall, MapPin, ShieldCheck, KeyRound, Users, BookOpen, ArrowUpRight } from 'lucide-react';
+import { MapPin, ShieldCheck, KeyRound, Users, BookOpen } from 'lucide-react';
 
 export default function Footer() {
   const pathname = usePathname();
@@ -41,17 +41,6 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
-            <a
-              href="https://wa.me/6283183894058"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#0F2942] hover:text-[#1D70B8] transition-colors"
-            >
-              <PhoneCall className="w-3.5 h-3.5 text-[#1D70B8]" />
-              <span>Helpdesk: +62 831-8389-4058</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
-            </a>
-
             <span className="inline-flex items-center gap-1.5 text-slate-500 font-medium">
               <MapPin className="w-3.5 h-3.5 text-[#1D70B8]" />
               <span>Cirebon, Jawa Barat</span>
