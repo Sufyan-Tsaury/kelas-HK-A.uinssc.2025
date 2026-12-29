@@ -326,13 +326,6 @@ export default function PortalPage() {
                         <MapPin className="w-3.5 h-3.5 text-[#9A5B13]" />
                         <span>{c.room}</span>
                       </span>
-                      <Link
-                        href={`/mata-kuliah/${c.id}`}
-                        className="px-4.5 py-2 rounded-full bg-[#9A5B13] hover:bg-[#7A460C] text-white font-bold text-xs flex items-center gap-1.5 shadow-[0_2px_6px_rgba(154,91,19,0.25)] transition-all hover:-translate-y-0.5"
-                      >
-                        <BookOpen className="w-3.5 h-3.5" />
-                        <span>Ruang Materi</span>
-                      </Link>
                     </div>
                   </div>
                 ))}
