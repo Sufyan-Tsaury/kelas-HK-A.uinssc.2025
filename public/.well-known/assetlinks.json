@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.kelas_hk_a_uinssc_2025.twa",
+      "sha256_cert_fingerprints": [
+        "0F:31:CE:B5:33:C5:CE:45:07:CB:C5:BA:C8:44:F2:E9:CA:16:FD:CB:A7:4B:2B:68:C2:CB:87:42:A7:08:35:C1"
+      ]
+    }
+  }
+]
