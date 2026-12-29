@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   BookOpen,
   Calendar,
-  Clock,
   MapPin,
   FileText,
   CheckCircle2,
@@ -16,35 +15,13 @@ import {
   Download,
   Lock,
   User,
-  Video,
   ExternalLink,
   Users,
 } from 'lucide-react';
 import { appStore } from '@/lib/store';
-import { Course, Student, CourseMaterial, AuthSession } from '@/lib/types';
-import { detectMeetingPlatform } from '@/lib/meetUtils';
-
-function getCourseIconSrc(courseName: string): string {
-  const normalized = (courseName || '')
-    .toLowerCase()
-    .replace(/[’']/g, '')
-    .trim();
-
-  if (normalized.includes('praktik ibadah')) return '/icons/Praktik Ibadah.webp';
-  if (normalized.includes('ilmu tafsir')) return '/icons/Ilmu Tafsir.webp';
-  if (normalized.includes('bisnis islam')) return '/icons/Hukum Bisnis Islam.webp';
-  if (normalized.includes('qowaid')) return '/icons/Qowaid Fiqhiyyah.webp';
-  if (normalized.includes('perkawinan')) return '/icons/Hukum Perkawinan Islam.webp';
-  if (normalized.includes('perdata islam')) return '/icons/Hukum Perdata islam Indonesia.webp';
-  if (normalized.includes('kewarisan')) return '/icons/Hukum Kewarisan.webp';
-  if (normalized.includes('perdata internasional')) return '/icons/Hukum Perdata Internasional.webp';
-  if (normalized.includes('tarikh')) return '/icons/Tarikh Tasyri.webp';
-  if (normalized.includes('agraria')) return '/icons/Hukum Agraria.webp';
-  if (normalized.includes('hadits') || normalized.includes('hadis')) {
-    return '/icons/Hadis Hukum Keluarga.webp';
-  }
-  return '/logo.png';
-}
+import { Course, Student, CourseMaterial, AuthSession, PresentationGroup } from '@/lib/types';
+import { resolveCourseIcon } from '@/lib/courseIcons';
+import PresentationGroupsSection from '@/components/course/PresentationGroupsSection';
 
 export default function CourseDetailPage() {
   const params = useParams();
@@ -54,6 +31,7 @@ export default function CourseDetailPage() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [students, setStudents] = useState<Student[]>([]);
   const [materials, setMaterials] = useState<CourseMaterial[]>([]);
+  const [presentationGroups, setPresentationGroups] = useState<PresentationGroup[]>([]);
   const [auth, setAuth] = useState<AuthSession | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -65,6 +43,7 @@ export default function CourseDetailPage() {
       setCourses(appStore.getCourses());
       setStudents(appStore.getStudents());
       setMaterials(appStore.getMaterials());
+      setPresentationGroups(appStore.getPresentationGroups(courseId));
       setAuth(appStore.getAuth());
       setIsLoaded(true);
     };
@@ -72,7 +51,7 @@ export default function CourseDetailPage() {
     updateData();
     const unsub = appStore.subscribe(updateData);
     return () => unsub();
-  }, []);
+  }, [courseId]);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -166,7 +145,7 @@ export default function CourseDetailPage() {
   }
 
   const courseMaterials = materials.filter((m) => m.courseId === course.id);
-  const iconSrc = getCourseIconSrc(course.name);
+  const iconSrc = resolveCourseIcon(course);
 
   return (
     <div className="min-h-screen bg-[#FAF7F3] pb-28 md:pb-16">
@@ -187,7 +166,8 @@ export default function CourseDetailPage() {
               <img
                 src={iconSrc}
                 alt={course.name}
-                className="w-full h-full object-contain drop-shadow-md"
+                draggable={false}
+                className="w-full h-full object-contain drop-shadow-md pointer-events-none select-none"
               />
             </div>
 
@@ -259,48 +239,14 @@ export default function CourseDetailPage() {
           </p>
         </section>
 
-        {/* Ruang Kuliah Online / Link Meeting */}
-        <section className="sscasn-card p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-2xl bg-amber-50 text-[#9A5B13] flex items-center justify-center shrink-0">
-              <Video className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="font-display font-bold text-[#2C1A0E] text-base">
-                Kuliah Online & Tatap Muka Virtual
-              </h2>
-              <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                Akses ruang kuliah daring terintegrasi atau tautan pertemuan dari dosen pengampu.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            {course.meetingUrl && course.meetingUrl.trim() && (
-              <a
-                href={course.meetingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-full border border-slate-200 hover:border-[#9A5B13] text-[#2C1A0E] hover:text-[#9A5B13] font-bold text-xs flex items-center gap-1.5 transition-colors"
-              >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>{detectMeetingPlatform(course.meetingUrl).actionText}</span>
-              </a>
-            )}
-
-            <Link
-              href={
-                auth
-                  ? `/kuliah-online/${course.id}`
-                  : `/login?redirect=/kuliah-online/${course.id}`
-              }
-              className="px-5 py-2.5 rounded-full bg-[#9A5B13] hover:bg-[#7A460C] text-white font-bold text-xs flex items-center gap-1.5 shadow-[0_2px_6px_rgba(154, 91, 19,0.25)] transition-all hover:-translate-y-0.5"
-            >
-              <Video className="w-3.5 h-3.5" />
-              <span>Masuk Ruang Kuliah</span>
-            </Link>
-          </div>
-        </section>
+        {/* Kelompok Presentasi & Jadwal Pengingat Otomatis */}
+        <PresentationGroupsSection
+          course={course}
+          students={students}
+          groups={presentationGroups}
+          auth={auth}
+          onNotify={showToast}
+        />
 
         {/* Repositori Berkas Materi & Tugas */}
         <section className="sscasn-card p-6 sm:p-7">

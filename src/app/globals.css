@@ -30,18 +30,33 @@ body {
   -webkit-touch-callout: none;
 }
 
+/* Mencegah drag gambar dan popup Visual Search bawaan browser pada logo & ikon UI */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+a img,
+button img,
+header img,
+#hero-section img,
+.sscasn-hero-bg img,
+.themis-3d-scope img {
+  pointer-events: none;
+}
+
 :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2.5px solid #9A5B13 !important;
   outline-offset: 2px !important;
 }
 
-/* Native <dialog> modal scroll containment & backdrop */
-dialog:modal {
+/* Native <dialog> modal scroll containment & backdrop (zero specificity so Tailwind utilities win) */
+:where(dialog:modal) {
   overscroll-behavior: contain;
   margin: auto;
   border: none;
   padding: 0;
-  background: transparent;
+  background-color: #ffffff;
   max-width: calc(100vw - 1.5rem);
   max-height: calc(100dvh - 1.5rem);
 }

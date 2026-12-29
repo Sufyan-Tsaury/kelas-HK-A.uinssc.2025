@@ -42,7 +42,6 @@ import {
 import { AttendanceBadge } from '@/components/common/Badge';
 import AttendanceSheetPrint from '@/components/attendance/AttendanceSheetPrint';
 import { exportSingleSessionCsv, exportMatrixAttendanceCsv } from '@/lib/exportUtils';
-import { getLecturerInviteMessage, getStudentInviteMessage, detectMeetingPlatform } from '@/lib/meetUtils';
 import confetti from 'canvas-confetti';
 
 const INDONESIAN_DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -113,8 +112,6 @@ export default function PjDashboard() {
   const [matDesc, setMatDesc] = useState('');
 
   const [searchStudent, setSearchStudent] = useState('');
-  const [inputMeetingUrl, setInputMeetingUrl] = useState('');
-  const [copiedInviteType, setCopiedInviteType] = useState<'mhs' | 'dosen' | null>(null);
 
   const today = useMemo(() => new Date(), []);
   const todayDayName = useMemo(() => INDONESIAN_DAYS[today.getDay()], [today]);
@@ -208,31 +205,6 @@ export default function PjDashboard() {
       (Array.isArray(c?.pjNims) && c.pjNims.some((pNim) => String(pNim || '').trim() === cleanUserNim))
     );
   }, [courses, auth, isAdmin]);
-
-  useEffect(() => {
-    if (activeCourse) {
-      setInputMeetingUrl(activeCourse.meetingUrl || '');
-    }
-  }, [activeCourse?.id, activeCourse?.meetingUrl]);
-
-  const handleSaveMeetingUrl = () => {
-    if (!activeCourse) return;
-    appStore.setCourseMeetingUrl(activeCourse.id, inputMeetingUrl);
-    setCourses(appStore.getCourses());
-    showToast(
-      inputMeetingUrl.trim()
-        ? 'Tautan kuliah online berhasil disimpan!'
-        : 'Tautan kuliah online dikosongkan.'
-    );
-  };
-
-  const handleClearMeetingUrl = () => {
-    if (!activeCourse) return;
-    setInputMeetingUrl('');
-    appStore.setCourseMeetingUrl(activeCourse.id, '');
-    setCourses(appStore.getCourses());
-    showToast('Tautan kuliah online dikosongkan.');
-  };
 
   const handleOpenEnrollModal = () => {
     if (!activeCourse) return;
@@ -672,27 +644,12 @@ export default function PjDashboard() {
               {/* Top Toolbar Actions */}
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto mt-2 lg:mt-0">
                 <Link
-                  href={`/kuliah-online/${activeCourse.id}`}
+                  href={`/mata-kuliah/${activeCourse.id}`}
                   className="btn-sscasn-primary px-3.5 py-2 rounded-full text-xs font-bold flex items-center justify-center space-x-1.5 text-center"
                 >
-                  <Video className="w-4 h-4 shrink-0" />
-                  <span>Kuliah Online</span>
+                  <BookOpen className="w-4 h-4 shrink-0" />
+                  <span>Kelompok &amp; Materi</span>
                 </Link>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (typeof window !== 'undefined') {
-                      const msg = getLecturerInviteMessage(activeCourse, window.location.origin);
-                      navigator.clipboard.writeText(msg);
-                      showToast('Tautan undangan Dosen Pengampu berhasil disalin untuk WhatsApp!');
-                    }
-                  }}
-                  className="btn-sscasn-secondary px-3.5 py-2 rounded-full text-xs font-bold flex items-center justify-center space-x-1.5 text-center"
-                >
-                  <Share2 className="w-4 h-4 text-[#9A5B13] shrink-0" />
-                  <span>Tautan Dosen (WA)</span>
-                </button>
 
                 <button
                   type="button"
@@ -745,120 +702,6 @@ export default function PjDashboard() {
                   </button>
                 )}
               </div>
-            </div>
-
-            {/* KELOLA LINK KULIAH ONLINE */}
-            <div className="sscasn-card p-5 sm:p-6 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-100">
-                <div className="flex items-center space-x-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-[#FDF3E6] text-[#9A5B13] border border-[#EAD6BE] flex items-center justify-center">
-                    <Video className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-extrabold text-[#2C1A0E] flex flex-wrap items-center gap-2">
-                      <span>Tautan Kuliah Online Resmi (Google Meet / Zoom)</span>
-                      {activeCourse.meetingUrl && activeCourse.meetingUrl.trim() ? (
-                        <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                          {detectMeetingPlatform(activeCourse.meetingUrl).label} Aktif
-                        </span>
-                      ) : (
-                        <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200">
-                          Belum Disematkan
-                        </span>
-                      )}
-                    </h3>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                <div className="relative flex-1">
-                  <input
-                    type="url"
-                    value={inputMeetingUrl}
-                    onChange={(e) => setInputMeetingUrl(e.target.value)}
-                    placeholder="Tempel link Google Meet (https://meet.google.com/...) atau Zoom..."
-                    className="w-full px-3.5 py-2.5 text-xs font-sans tabular-nums rounded-xl border border-slate-300 bg-[#F9F5F0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#9A5B13] text-[#2C1A0E]"
-                  />
-                </div>
-                <button
-                  type="button"
-                  onClick={handleSaveMeetingUrl}
-                  className="btn-sscasn-primary px-4 py-2.5 rounded-full text-xs font-bold flex items-center justify-center space-x-1.5 flex-shrink-0"
-                >
-                  <Check className="w-3.5 h-3.5" />
-                  <span>Simpan Link</span>
-                </button>
-
-                {activeCourse.meetingUrl && (
-                  <>
-                    <a
-                      href={activeCourse.meetingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all flex items-center justify-center space-x-1.5 flex-shrink-0"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>Uji Buka Meet</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={handleClearMeetingUrl}
-                      className="px-3.5 py-2.5 rounded-full bg-[#FFF1F2] hover:bg-rose-100 text-[#E11D48] border border-rose-200 text-xs font-bold transition-colors flex items-center justify-center space-x-1 flex-shrink-0"
-                      title="Hapus tautan kuliah online"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      <span>Kosongkan</span>
-                    </button>
-                  </>
-                )}
-              </div>
-
-              {activeCourse.meetingUrl && activeCourse.meetingUrl.trim() && (
-                <div className="pt-2 flex flex-wrap items-center gap-2 text-xs">
-                  <span className="text-[11px] font-bold text-slate-500 mr-1">Bagikan ke WhatsApp:</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (typeof window !== 'undefined') {
-                        const msg = getStudentInviteMessage(activeCourse, window.location.origin);
-                        navigator.clipboard.writeText(msg);
-                        setCopiedInviteType('mhs');
-                        setTimeout(() => setCopiedInviteType(null), 3000);
-                        showToast('Pesan pengumuman grup mahasiswa berhasil disalin!');
-                      }
-                    }}
-                    className="btn-sscasn-secondary px-3 py-1.5 rounded-full text-xs font-bold flex items-center space-x-1.5"
-                  >
-                    {copiedInviteType === 'mhs' ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span className="text-emerald-700 font-bold">Pesan Tersalin!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5 text-[#9A5B13]" />
-                        <span>Salin Pengumuman Mahasiswa</span>
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (typeof window !== 'undefined') {
-                        const msg = getStudentInviteMessage(activeCourse, window.location.origin);
-                        const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
-                        window.open(waUrl, '_blank');
-                      }
-                    }}
-                    className="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center space-x-1.5 transition-colors"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Buka WhatsApp Grup</span>
-                  </button>
-                </div>
-              )}
             </div>
 
             {/* PILL TAB SWITCHER ALA SSCASN */}

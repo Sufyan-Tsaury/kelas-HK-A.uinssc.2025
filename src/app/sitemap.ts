@@ -22,10 +22,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: baseUrl + '/kuliah-online',
+      url: baseUrl + '/struktur-kelas',
       lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.8,
+      changeFrequency: 'weekly',
+      priority: 0.85,
     },
     {
       url: baseUrl + '/mahasiswa',

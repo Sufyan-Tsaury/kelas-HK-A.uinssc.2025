@@ -8,6 +8,8 @@ import {
   AuthSession,
   AttendanceStatus,
   LibraryItem,
+  ClassOfficer,
+  PresentationGroup,
 } from './types';
 import {
   INITIAL_STUDENTS,
@@ -34,6 +36,8 @@ interface AppState {
   activeSemester?: number;
   libraryItems: LibraryItem[];
   classDriveUrl?: string;
+  classOfficers: ClassOfficer[];
+  presentationGroups: PresentationGroup[];
 }
 
 // Helper to sort students ascending by NIM (e.g. 03, 04, 05, etc.)
@@ -79,11 +83,17 @@ export function normalizeNimArray(raw: unknown): string[] {
   );
 }
 
-// Helpers to encode/decode enrolled students and meeting link into course description for cloud persistence
-export function encodeCourseDescription(cleanDesc?: string, enrolledNims?: string[], meetingUrl?: string): string {
+// Helpers to encode/decode enrolled students, meeting link, and custom icon into course description for cloud persistence
+export function encodeCourseDescription(
+  cleanDesc?: string,
+  enrolledNims?: string[],
+  meetingUrl?: string,
+  iconUrl?: string
+): string {
   let base = (cleanDesc || '')
     .replace(/<!--ENROLLED:[\s\S]*?-->/g, '')
     .replace(/<!--MEET:[\s\S]*?-->/g, '')
+    .replace(/<!--ICON:[\s\S]*?-->/g, '')
     .trim();
   if (Array.isArray(enrolledNims) && enrolledNims.length > 0) {
     base += `\n<!--ENROLLED:${enrolledNims.map((n) => n.trim()).join(',')}-->`;
@@ -91,20 +101,33 @@ export function encodeCourseDescription(cleanDesc?: string, enrolledNims?: strin
   if (meetingUrl && meetingUrl.trim()) {
     base += `\n<!--MEET:${meetingUrl.trim()}-->`;
   }
+  if (iconUrl && iconUrl.trim()) {
+    base += `\n<!--ICON:${iconUrl.trim()}-->`;
+  }
   return base;
 }
 
-export function decodeCourseDescription(rawDesc?: string): { 
-  cleanDescription: string; 
+export function decodeCourseDescription(rawDesc?: string): {
+  cleanDescription: string;
   enrolledStudentNims?: string[];
   meetingUrl?: string;
+  iconUrl?: string;
 } {
-  if (!rawDesc) return { cleanDescription: '', enrolledStudentNims: undefined, meetingUrl: undefined };
+  if (!rawDesc) {
+    return {
+      cleanDescription: '',
+      enrolledStudentNims: undefined,
+      meetingUrl: undefined,
+      iconUrl: undefined,
+    };
+  }
   const matchEnrolled = rawDesc.match(/<!--ENROLLED:(.*?)-->/);
   const matchMeet = rawDesc.match(/<!--MEET:(.*?)-->/);
+  const matchIcon = rawDesc.match(/<!--ICON:([\s\S]*?)-->/);
   const cleanDescription = rawDesc
     .replace(/<!--ENROLLED:[\s\S]*?-->/g, '')
     .replace(/<!--MEET:[\s\S]*?-->/g, '')
+    .replace(/<!--ICON:[\s\S]*?-->/g, '')
     .trim();
   let enrolledStudentNims: string[] | undefined;
   if (matchEnrolled && matchEnrolled[1]) {
@@ -114,7 +137,8 @@ export function decodeCourseDescription(rawDesc?: string): {
     }
   }
   const meetingUrl = matchMeet && matchMeet[1] ? matchMeet[1].trim() : undefined;
-  return { cleanDescription, enrolledStudentNims, meetingUrl };
+  const iconUrl = matchIcon && matchIcon[1] ? matchIcon[1].trim() : undefined;
+  return { cleanDescription, enrolledStudentNims, meetingUrl, iconUrl };
 }
 
 
@@ -130,6 +154,8 @@ function getInitialState(): AppState {
     activeSemester: 3,
     libraryItems: INITIAL_LIBRARY_ITEMS,
     classDriveUrl: 'https://drive.google.com/drive/folders/1Ps47X2kULhZtao3iyxKSqpHVGRn7fTT2',
+    classOfficers: [],
+    presentationGroups: [],
   };
 }
 
@@ -219,6 +245,8 @@ class Store {
             parsed.classDriveUrl && !parsed.classDriveUrl.includes('1w7R9K63YJpP_CLASS_HK_A_2025')
               ? parsed.classDriveUrl
               : 'https://drive.google.com/drive/folders/1Ps47X2kULhZtao3iyxKSqpHVGRn7fTT2',
+          classOfficers: Array.isArray(parsed.classOfficers) ? parsed.classOfficers : [],
+          presentationGroups: Array.isArray(parsed.presentationGroups) ? parsed.presentationGroups : [],
         };
       } else {
         this.save();
@@ -302,7 +330,12 @@ class Store {
       } else if (remoteCourses) {
         if (remoteCourses.length > 0) {
           this.state.courses = remoteCourses.map((c: any) => {
-            const { cleanDescription, enrolledStudentNims: decodedEnrolled, meetingUrl: decodedMeet } = decodeCourseDescription(c.description);
+            const {
+              cleanDescription,
+              enrolledStudentNims: decodedEnrolled,
+              meetingUrl: decodedMeet,
+              iconUrl: decodedIcon,
+            } = decodeCourseDescription(c.description);
             const remoteEnrolled = normalizeNimArray(c.enrolled_student_nims);
             let enrolled = remoteEnrolled.length > 0 ? remoteEnrolled : decodedEnrolled;
 
@@ -314,6 +347,7 @@ class Store {
             const remotePjNims = normalizeNimArray(c.pj_nims);
             const pjNims = remotePjNims.length > 0 ? remotePjNims : normalizeNimArray(existing?.pjNims);
             const meetingUrl = decodedMeet || existing?.meetingUrl || undefined;
+            const iconUrl = decodedIcon || existing?.iconUrl || undefined;
 
             return {
               id: c.id,
@@ -331,6 +365,7 @@ class Store {
               rpsLink: c.rps_link || undefined,
               enrolledStudentNims: enrolled,
               meetingUrl: meetingUrl,
+              iconUrl: iconUrl,
             };
           });
         } else if (this.state.courses.length > 0) {
@@ -345,7 +380,7 @@ class Store {
             time: c.time,
             room: c.room,
             pj_nims: normalizeNimArray(c.pjNims),
-            description: encodeCourseDescription(c.description, c.enrolledStudentNims, c.meetingUrl),
+            description: encodeCourseDescription(c.description, c.enrolledStudentNims, c.meetingUrl, c.iconUrl),
             drive_link: c.driveLink || null,
             rps_link: c.rpsLink || null,
           }));
@@ -439,8 +474,54 @@ class Store {
           this.state.adminPin = adminPinMeta.content.trim();
         }
 
+        const structureMeta = remoteAnn.find(
+          (a: any) => a.id === 'SYS_CLASS_STRUCTURE' || a.category === 'SISTEM_STRUKTUR_KELAS'
+        );
+        if (structureMeta && structureMeta.content) {
+          try {
+            const parsedOfficers = JSON.parse(structureMeta.content);
+            if (Array.isArray(parsedOfficers)) {
+              this.state.classOfficers = parsedOfficers;
+            }
+          } catch {
+            // ignore malformed JSON
+          }
+        }
+
+        const groupsMeta = remoteAnn.find(
+          (a: any) => a.id === 'SYS_PRESENTATION_GROUPS' || a.category === 'SISTEM_KELOMPOK_PRESENTASI'
+        );
+        if (groupsMeta && groupsMeta.content) {
+          try {
+            const parsedGroups = JSON.parse(groupsMeta.content);
+            if (Array.isArray(parsedGroups)) {
+              this.state.presentationGroups = parsedGroups;
+            }
+          } catch {
+            // ignore malformed JSON
+          }
+        }
+
         this.state.announcements = remoteAnn
-          .filter((a: any) => !['SYS_ACTIVE_SEMESTER', 'SYS_CLASS_DRIVE_URL', 'SYS_ADMIN_PIN'].includes(a.id) && !['SISTEM_SEMESTER', 'SISTEM_DRIVE_URL', 'SISTEM_ADMIN_PIN'].includes(a.category))
+          .filter(
+            (a: any) =>
+              ![
+                'SYS_ACTIVE_SEMESTER',
+                'SYS_CLASS_DRIVE_URL',
+                'SYS_ADMIN_PIN',
+                'SYS_CLASS_STRUCTURE',
+                'SYS_PRESENTATION_GROUPS',
+                'SYS_PUSH_SUBSCRIPTIONS',
+              ].includes(a.id) &&
+              ![
+                'SISTEM_SEMESTER',
+                'SISTEM_DRIVE_URL',
+                'SISTEM_ADMIN_PIN',
+                'SISTEM_STRUKTUR_KELAS',
+                'SISTEM_KELOMPOK_PRESENTASI',
+                'SISTEM_PUSH_SUBSCRIPTIONS',
+              ].includes(a.category)
+          )
           .map((a: any) => ({
             id: a.id,
             title: a.title,
@@ -772,7 +853,7 @@ class Store {
         time: cleanCourse.time,
         room: cleanCourse.room,
         pj_nims: cleanCourse.pjNims,
-        description: encodeCourseDescription(cleanCourse.description, cleanCourse.enrolledStudentNims, cleanCourse.meetingUrl),
+        description: encodeCourseDescription(cleanCourse.description, cleanCourse.enrolledStudentNims, cleanCourse.meetingUrl, cleanCourse.iconUrl),
         drive_link: cleanCourse.driveLink || '',
         rps_link: cleanCourse.rpsLink || null,
       };
@@ -814,7 +895,7 @@ class Store {
 
       if (isSupabaseConfigured()) {
         const c = this.state.courses[idx];
-        const encodedDesc = encodeCourseDescription(c.description, c.enrolledStudentNims, c.meetingUrl);
+        const encodedDesc = encodeCourseDescription(c.description, c.enrolledStudentNims, c.meetingUrl, c.iconUrl);
         const updatePayload: any = {
           code: c.code,
           name: c.name,
@@ -862,7 +943,8 @@ class Store {
           const encodedDesc = encodeCourseDescription(
             this.state.courses[idx].description,
             cleanNims,
-            this.state.courses[idx].meetingUrl
+            this.state.courses[idx].meetingUrl,
+            this.state.courses[idx].iconUrl
           );
           supabase.from('courses').update({
             description: encodedDesc,
@@ -1358,6 +1440,145 @@ class Store {
         console.error('Failed to sync admin pin to Supabase:', e);
       }
     }
+  }
+
+  // --- Struktur Pengurus Kelas ---
+  public getClassOfficers(): ClassOfficer[] {
+    return [...(this.state.classOfficers || [])].sort(
+      (a, b) => (a.order ?? 0) - (b.order ?? 0)
+    );
+  }
+
+  private async syncClassOfficersToSupabase() {
+    if (!isSupabaseConfigured()) return;
+    try {
+      await supabase.from('announcements').upsert({
+        id: 'SYS_CLASS_STRUCTURE',
+        title: 'Sistem Struktur Pengurus Kelas',
+        content: JSON.stringify(this.state.classOfficers || []),
+        category: 'SISTEM_STRUKTUR_KELAS',
+        author: 'Sistem',
+        date: new Date().toISOString().split('T')[0],
+        pinned: false,
+      });
+    } catch (e) {
+      console.error('Gagal sinkron struktur kelas ke Supabase:', e);
+    }
+  }
+
+  public addClassOfficer(officer: Omit<ClassOfficer, 'id'>): ClassOfficer {
+    const newOfficer: ClassOfficer = {
+      ...officer,
+      id: `off-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    };
+    if (!Array.isArray(this.state.classOfficers)) {
+      this.state.classOfficers = [];
+    }
+    this.state.classOfficers.push(newOfficer);
+    this.save();
+    this.syncClassOfficersToSupabase();
+    return newOfficer;
+  }
+
+  public updateClassOfficer(id: string, updates: Partial<ClassOfficer>) {
+    if (!Array.isArray(this.state.classOfficers)) return;
+    const idx = this.state.classOfficers.findIndex((o) => o.id === id);
+    if (idx >= 0) {
+      this.state.classOfficers[idx] = { ...this.state.classOfficers[idx], ...updates };
+      this.save();
+      this.syncClassOfficersToSupabase();
+    }
+  }
+
+  public deleteClassOfficer(id: string) {
+    if (!Array.isArray(this.state.classOfficers)) return;
+    this.state.classOfficers = this.state.classOfficers.filter((o) => o.id !== id);
+    this.save();
+    this.syncClassOfficersToSupabase();
+  }
+
+  // --- Kelompok Presentasi per Mata Kuliah ---
+  public getPresentationGroups(courseId?: string): PresentationGroup[] {
+    const all = Array.isArray(this.state.presentationGroups)
+      ? [...this.state.presentationGroups]
+      : [];
+    const filtered = courseId ? all.filter((g) => g.courseId === courseId) : all;
+    return filtered.sort((a, b) => a.groupNumber - b.groupNumber);
+  }
+
+  private async syncPresentationGroupsToSupabase() {
+    if (!isSupabaseConfigured()) return;
+    try {
+      await supabase.from('announcements').upsert({
+        id: 'SYS_PRESENTATION_GROUPS',
+        title: 'Sistem Kelompok Presentasi',
+        content: JSON.stringify(this.state.presentationGroups || []),
+        category: 'SISTEM_KELOMPOK_PRESENTASI',
+        author: 'Sistem',
+        date: new Date().toISOString().split('T')[0],
+        pinned: false,
+      });
+    } catch (e) {
+      console.error('Gagal sinkron kelompok presentasi ke Supabase:', e);
+    }
+  }
+
+  public addPresentationGroup(group: Omit<PresentationGroup, 'id'>): PresentationGroup {
+    const newGroup: PresentationGroup = {
+      ...group,
+      memberNims: normalizeNimArray(group.memberNims),
+      id: `grp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    };
+    if (!Array.isArray(this.state.presentationGroups)) {
+      this.state.presentationGroups = [];
+    }
+    this.state.presentationGroups.push(newGroup);
+    this.save();
+    this.syncPresentationGroupsToSupabase();
+    return newGroup;
+  }
+
+  public updatePresentationGroup(id: string, updates: Partial<PresentationGroup>) {
+    if (!Array.isArray(this.state.presentationGroups)) return;
+    const idx = this.state.presentationGroups.findIndex((g) => g.id === id);
+    if (idx >= 0) {
+      const merged = { ...this.state.presentationGroups[idx], ...updates };
+      if (updates.memberNims !== undefined) {
+        merged.memberNims = normalizeNimArray(updates.memberNims);
+      }
+      this.state.presentationGroups[idx] = merged;
+      this.save();
+      this.syncPresentationGroupsToSupabase();
+    }
+  }
+
+  public deletePresentationGroup(id: string) {
+    if (!Array.isArray(this.state.presentationGroups)) return;
+    this.state.presentationGroups = this.state.presentationGroups.filter((g) => g.id !== id);
+    this.save();
+    this.syncPresentationGroupsToSupabase();
+  }
+
+  public autoScheduleCourseGroups(courseId: string, startDateYmd: string) {
+    if (!Array.isArray(this.state.presentationGroups) || !startDateYmd) return;
+    const parts = startDateYmd.split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return;
+    const baseUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+
+    const courseGroups = this.state.presentationGroups
+      .filter((g) => g.courseId === courseId)
+      .sort((a, b) => a.groupNumber - b.groupNumber);
+
+    courseGroups.forEach((grp, idx) => {
+      const target = new Date(baseUtc + idx * 7 * 24 * 60 * 60 * 1000);
+      const y = target.getUTCFullYear();
+      const m = String(target.getUTCMonth() + 1).padStart(2, '0');
+      const d = String(target.getUTCDate()).padStart(2, '0');
+      grp.presentationDate = `${y}-${m}-${d}`;
+    });
+
+    this.save();
+    this.syncPresentationGroupsToSupabase();
   }
 
   // --- Reset & Backup ---

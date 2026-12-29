@@ -6,35 +6,12 @@ import {
   BookOpen,
   Calendar,
   CalendarDays,
-  Video,
   MapPin,
   ChevronRight,
 } from 'lucide-react';
 import { appStore } from '@/lib/store';
 import { Course, Student, AuthSession } from '@/lib/types';
-import { detectMeetingPlatform } from '@/lib/meetUtils';
-
-function getCourseIconSrc(courseName: string): string {
-  const normalized = (courseName || '')
-    .toLowerCase()
-    .replace(/[’']/g, '')
-    .trim();
-
-  if (normalized.includes('praktik ibadah')) return '/icons/Praktik Ibadah.webp';
-  if (normalized.includes('ilmu tafsir')) return '/icons/Ilmu Tafsir.webp';
-  if (normalized.includes('bisnis islam')) return '/icons/Hukum Bisnis Islam.webp';
-  if (normalized.includes('qowaid')) return '/icons/Qowaid Fiqhiyyah.webp';
-  if (normalized.includes('perkawinan')) return '/icons/Hukum Perkawinan Islam.webp';
-  if (normalized.includes('perdata islam')) return '/icons/Hukum Perdata islam Indonesia.webp';
-  if (normalized.includes('kewarisan')) return '/icons/Hukum Kewarisan.webp';
-  if (normalized.includes('perdata internasional')) return '/icons/Hukum Perdata Internasional.webp';
-  if (normalized.includes('tarikh')) return '/icons/Tarikh Tasyri.webp';
-  if (normalized.includes('agraria')) return '/icons/Hukum Agraria.webp';
-  if (normalized.includes('hadits') || normalized.includes('hadis')) {
-    return '/icons/Hadis Hukum Keluarga.webp';
-  }
-  return '/logo.png';
-}
+import { resolveCourseIcon } from '@/lib/courseIcons';
 
 function AnimatedCounter({
   value,
@@ -234,7 +211,8 @@ export default function PortalPage() {
               <img
                 src="/logo.png"
                 alt="Logo Resmi Hukum Keluarga A 2025"
-                className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-[0_12px_26px_rgba(27,13,6,0.48)]"
+                draggable={false}
+                className="w-24 h-24 sm:w-28 sm:h-28 object-contain pointer-events-none select-none drop-shadow-[0_12px_26px_rgba(27,13,6,0.48)]"
               />
             </div>
 
@@ -344,30 +322,17 @@ export default function PortalPage() {
                     </div>
 
                     <div className="flex items-center gap-2.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#F0E6DA]">
+                      <span className="px-4 py-2 rounded-full bg-[#F5EFE7] text-stone-600 font-semibold text-xs flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 text-[#9A5B13]" />
+                        <span>{c.room}</span>
+                      </span>
                       <Link
                         href={`/mata-kuliah/${c.id}`}
-                        className="px-4 py-2 rounded-full border border-[#E5D5C3] hover:border-[#9A5B13] text-[#2C1A0E] hover:text-[#9A5B13] font-bold text-xs flex items-center gap-1.5 transition-all hover:-translate-y-0.5"
+                        className="px-4.5 py-2 rounded-full bg-[#9A5B13] hover:bg-[#7A460C] text-white font-bold text-xs flex items-center gap-1.5 shadow-[0_2px_6px_rgba(154,91,19,0.25)] transition-all hover:-translate-y-0.5"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
-                        <span>Materi</span>
+                        <span>Ruang Materi</span>
                       </Link>
-                      {c.meetingUrl && c.meetingUrl.trim() ? (
-                        <a
-                          href={c.meetingUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-4.5 py-2 rounded-full bg-[#9A5B13] hover:bg-[#7A460C] text-white font-bold text-xs flex items-center gap-1.5 shadow-[0_2px_6px_rgba(154,91,19,0.25)] transition-all hover:-translate-y-0.5"
-                          title={`Buka ${detectMeetingPlatform(c.meetingUrl).label}`}
-                        >
-                          <Video className="w-3.5 h-3.5" />
-                          <span>{detectMeetingPlatform(c.meetingUrl).actionText}</span>
-                        </a>
-                      ) : (
-                        <span className="px-4 py-2 rounded-full bg-[#F5EFE7] text-stone-500 font-semibold text-xs flex items-center gap-1.5">
-                          <MapPin className="w-3.5 h-3.5" />
-                          <span>Tatap Muka</span>
-                        </span>
-                      )}
                     </div>
                   </div>
                 ))}
@@ -388,7 +353,7 @@ export default function PortalPage() {
             <div className="sscasn-card p-6 sm:p-8">
               <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8">
                 {courses.map((c) => {
-                  const iconSrc = getCourseIconSrc(c.name);
+                  const iconSrc = resolveCourseIcon(c);
 
                   return (
                     <Link
@@ -401,7 +366,8 @@ export default function PortalPage() {
                           src={iconSrc}
                           alt={c.name}
                           loading="lazy"
-                          className="w-full h-full object-contain drop-shadow-[0_8px_14px_rgba(44,26,14,0.12)]"
+                          draggable={false}
+                          className="w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_8px_14px_rgba(44,26,14,0.12)]"
                         />
                       </div>
 

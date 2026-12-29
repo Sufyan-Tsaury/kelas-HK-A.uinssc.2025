@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 
 interface ModalDialogProps {
   open: boolean;
@@ -86,17 +87,18 @@ export default function ModalDialog({
     };
   }, [onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <dialog
       ref={dialogRef}
       {...({ closedby: 'any' } as Record<string, string>)}
       aria-labelledby={labelledBy}
       aria-label={!labelledBy ? ariaLabel : undefined}
-      className={`w-full ${maxWidthClass} rounded-[28px] bg-white shadow-2xl border border-[#E5D7BC] overflow-hidden flex flex-col max-h-[90dvh] animate-in fade-in zoom-in-95 duration-150`}
+      className={`m-auto w-[calc(100vw-1.5rem)] ${maxWidthClass} rounded-[28px] bg-white text-[#2C1A0E] shadow-2xl border border-[#E5D7BC] overflow-hidden flex flex-col max-h-[90dvh] animate-in fade-in zoom-in-95 duration-150`}
     >
       {children}
-    </dialog>
+    </dialog>,
+    document.body
   );
 }

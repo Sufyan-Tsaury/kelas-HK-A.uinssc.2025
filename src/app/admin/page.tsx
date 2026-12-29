@@ -41,32 +41,16 @@ import AttendanceSheetPrint from '@/components/attendance/AttendanceSheetPrint';
 import { exportSingleSessionCsv } from '@/lib/exportUtils';
 import confetti from 'canvas-confetti';
 
-function getCourseIconSrc(courseName: string): string {
-  const normalized = (courseName || '')
-    .toLowerCase()
-    .replace(/[’']/g, '')
-    .trim();
-
-  if (normalized.includes('praktik ibadah')) return '/icons/Praktik Ibadah.webp';
-  if (normalized.includes('ilmu tafsir')) return '/icons/Ilmu Tafsir.webp';
-  if (normalized.includes('bisnis islam')) return '/icons/Hukum Bisnis Islam.webp';
-  if (normalized.includes('qowaid')) return '/icons/Qowaid Fiqhiyyah.webp';
-  if (normalized.includes('perkawinan')) return '/icons/Hukum Perkawinan Islam.webp';
-  if (normalized.includes('perdata islam')) return '/icons/Hukum Perdata islam Indonesia.webp';
-  if (normalized.includes('kewarisan')) return '/icons/Hukum Kewarisan.webp';
-  if (normalized.includes('perdata internasional')) return '/icons/Hukum Perdata Internasional.webp';
-  if (normalized.includes('tarikh')) return '/icons/Tarikh Tasyri.webp';
-  if (normalized.includes('agraria')) return '/icons/Hukum Agraria.webp';
-  if (normalized.includes('hadits') || normalized.includes('hadis')) {
-    return '/icons/Hadis Hukum Keluarga.webp';
-  }
-  return '/logo.png';
-}
+import { resolveCourseIcon } from '@/lib/courseIcons';
+import CourseIconPicker from '@/components/admin/CourseIconPicker';
+import ClassStructureManager from '@/components/admin/ClassStructureManager';
 
 export default function AdminDashboard() {
   const router = useRouter();
   const [auth, setAuth] = useState<AuthSession | null>(null);
-  const [activeTab, setActiveTab] = useState<'PJ' | 'REVISI_ABSENSI' | 'STUDENTS' | 'ANNOUNCEMENTS' | 'SETTINGS'>('PJ');
+  const [activeTab, setActiveTab] = useState<
+    'PJ' | 'REVISI_ABSENSI' | 'STUDENTS' | 'STRUKTUR' | 'ANNOUNCEMENTS' | 'SETTINGS'
+  >('PJ');
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState<boolean>(false);
 
   const [courses, setCourses] = useState<Course[]>([]);
@@ -181,7 +165,7 @@ export default function AdminDashboard() {
   const [editCourseSks, setEditCourseSks] = useState<number>(2);
   const [editCourseSemester, setEditCourseSemester] = useState<number>(3);
   const [editCourseDrive, setEditCourseDrive] = useState('');
-  const [editCourseMeetingUrl, setEditCourseMeetingUrl] = useState('');
+  const [editCourseIconUrl, setEditCourseIconUrl] = useState('/logo.png');
   const [courseEditNotice, setCourseEditNotice] = useState<string | null>(null);
 
   // Add Course Modal State
@@ -195,7 +179,7 @@ export default function AdminDashboard() {
   const [newCourseSks, setNewCourseSks] = useState<number>(2);
   const [newCourseSemester, setNewCourseSemester] = useState<number>(4);
   const [newCourseDrive, setNewCourseDrive] = useState('');
-  const [newCourseMeetingUrl, setNewCourseMeetingUrl] = useState('');
+  const [newCourseIconUrl, setNewCourseIconUrl] = useState('/logo.png');
 
   const handleOpenEditCourse = (course: Course) => {
     setEditingCourse(course);
@@ -208,7 +192,7 @@ export default function AdminDashboard() {
     setEditCourseSks(course.sks !== undefined && course.sks !== null ? course.sks : 2);
     setEditCourseSemester(course.semester || 3);
     setEditCourseDrive(course.driveLink || '');
-    setEditCourseMeetingUrl(course.meetingUrl || '');
+    setEditCourseIconUrl(resolveCourseIcon(course));
     setCourseEditNotice(null);
   };
 
@@ -226,7 +210,7 @@ export default function AdminDashboard() {
       sks: Number(editCourseSks),
       semester: Number(editCourseSemester) || 3,
       driveLink: editCourseDrive.trim(),
-      meetingUrl: editCourseMeetingUrl.trim() || undefined,
+      iconUrl: editCourseIconUrl.trim() || '/logo.png',
     });
 
     setCourseEditNotice(`Data mata kuliah "${editCourseName}" berhasil disimpan!`);
@@ -267,7 +251,7 @@ export default function AdminDashboard() {
       pjNims: [],
       description: `Mata kuliah ${newCourseName.trim()} Semester ${newCourseSemester || 4}`,
       driveLink: newCourseDrive.trim() || '',
-      meetingUrl: newCourseMeetingUrl.trim() || undefined,
+      iconUrl: newCourseIconUrl.trim() || '/logo.png',
       enrolledStudentNims: students.map((s) => s.nim),
     };
 
@@ -278,7 +262,7 @@ export default function AdminDashboard() {
       setNewCourseName('');
       setNewCourseDosen('');
       setNewCourseDrive('');
-      setNewCourseMeetingUrl('');
+      setNewCourseIconUrl('/logo.png');
       try {
         confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
       } catch {}
@@ -626,6 +610,21 @@ export default function AdminDashboard() {
                   >
                     Whitelist Mahasiswa
                   </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab('STRUKTUR');
+                      setMobileSidebarOpen(false);
+                    }}
+                    className={`w-full text-left py-2 pl-3 border-l-2 text-xs transition-colors ${
+                      activeTab === 'STRUKTUR'
+                        ? 'border-[#9A5B13] text-[#9A5B13] font-extrabold'
+                        : 'border-transparent text-slate-600 hover:text-[#2C1A0E] hover:border-slate-300 font-semibold'
+                    }`}
+                  >
+                    Struktur Kelas
+                  </button>
                 </nav>
               </div>
 
@@ -780,7 +779,7 @@ export default function AdminDashboard() {
                 {/* Simple Course Cards Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {courses.map((crs) => {
-                    const iconSrc = getCourseIconSrc(crs.name);
+                    const iconSrc = resolveCourseIcon(crs);
 
                     return (
                       <div
@@ -1733,6 +1732,11 @@ export default function AdminDashboard() {
               </div>
             )}
 
+            {/* TAB STRUKTUR KELAS */}
+            {activeTab === 'STRUKTUR' && (
+              <ClassStructureManager students={students} />
+            )}
+
             {/* TAB 4: PENGUMUMAN KELAS */}
             {activeTab === 'ANNOUNCEMENTS' && (
               <div className="space-y-6">
@@ -2436,18 +2440,10 @@ export default function AdminDashboard() {
                       />
                     </div>
 
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1">
-                        Tautan Kuliah Online Resmi (Google Meet / Zoom)
-                      </label>
-                      <input
-                        type="url"
-                        placeholder="https://meet.google.com/... atau https://zoom.us/..."
-                        value={editCourseMeetingUrl}
-                        onChange={(e) => setEditCourseMeetingUrl(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#9A5B13] font-sans tabular-nums"
-                      />
-                    </div>
+                    <CourseIconPicker
+                      value={editCourseIconUrl}
+                      onChange={setEditCourseIconUrl}
+                    />
 
                     <div className="pt-3 flex items-center space-x-2 border-t border-slate-100">
                       <button
@@ -2616,18 +2612,10 @@ export default function AdminDashboard() {
                       />
                     </div>
 
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1">
-                        Tautan Kuliah Online Resmi (Google Meet / Zoom)
-                      </label>
-                      <input
-                        type="url"
-                        placeholder="https://meet.google.com/... atau https://zoom.us/..."
-                        value={newCourseMeetingUrl}
-                        onChange={(e) => setNewCourseMeetingUrl(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#9A5B13] font-sans tabular-nums"
-                      />
-                    </div>
+                    <CourseIconPicker
+                      value={newCourseIconUrl}
+                      onChange={setNewCourseIconUrl}
+                    />
 
                     <div className="pt-3 flex items-center space-x-2 border-t border-slate-100">
                       <button

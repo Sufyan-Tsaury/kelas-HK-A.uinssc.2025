@@ -7,6 +7,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { appStore } from '@/lib/store';
 import { AuthSession, Course, Student } from '@/lib/types';
 import ModalDialog from '@/components/common/ModalDialog';
+import NotificationCenter from '@/components/common/NotificationCenter';
 import {
   CalendarDays,
   LogIn,
@@ -26,6 +27,7 @@ import {
   BookOpen,
   GraduationCap,
   Compass,
+  Users,
 } from 'lucide-react';
 
 type NavItem =
@@ -34,10 +36,10 @@ type NavItem =
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'beranda', label: 'Beranda', kind: 'section' },
-  { id: 'jadwal', label: 'Jadwal Kuliah', kind: 'section' },
-  { id: 'matakuliah', label: 'Materi & Tugas', kind: 'section' },
-  { id: 'jadwal-seminggu', label: 'Jadwal Seminggu', kind: 'section' },
+  { id: 'jadwal', label: 'Jadwal', kind: 'section' },
+  { id: 'matakuliah', label: 'Materi', kind: 'section' },
   { id: 'pengumuman', label: 'Pengumuman', kind: 'route', href: '/pengumuman' },
+  { id: 'struktur', label: 'Struktur', kind: 'route', href: '/struktur-kelas' },
   { id: 'ruang-3d', label: 'Ruang 3D', kind: 'route', href: '/' },
 ];
 
@@ -483,6 +485,8 @@ export default function Navbar() {
                 </div>
               </div>
 
+              <NotificationCenter isHeroTheme={isHeroTheme} />
+
               {auth ? (
                 <div className="flex items-center space-x-2.5 whitespace-nowrap">
                   {auth.role === 'ADMIN' && (
@@ -557,7 +561,10 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Topbar Right */}
-            <div className="flex lg:hidden items-center space-x-2.5">
+            <div className="flex lg:hidden items-center space-x-2">
+              <div className="md:hidden">
+                <NotificationCenter isHeroTheme={isHeroTheme} />
+              </div>
               {auth && (
                 <button
                   type="button"
@@ -719,6 +726,8 @@ export default function Navbar() {
                         ? BookOpen
                         : item.id === 'pengumuman'
                         ? Bell
+                        : item.id === 'struktur'
+                        ? Users
                         : Compass;
 
                     const rowClass = `flex items-center justify-between px-4 py-2.5 rounded-2xl text-xs font-semibold transition-all text-left ${

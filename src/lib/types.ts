@@ -30,6 +30,28 @@ export interface Course {
   whatsappGroupLink?: string;
   enrolledStudentNims?: string[]; // List of student NIMs enrolled in this course (KRS)
   meetingUrl?: string; // Tautan Google Meet, Zoom, atau platform kuliah online resmi
+  iconUrl?: string; // Ikon mata kuliah pilihan Admin (preset path atau gambar upload)
+}
+
+export type OfficerTier = 'PIMPINAN' | 'INTI' | 'KOORDINATOR';
+
+export interface ClassOfficer {
+  id: string;
+  name: string;
+  role: string;
+  tier: OfficerTier;
+  photoUrl?: string;
+  order: number;
+}
+
+export interface PresentationGroup {
+  id: string;
+  courseId: string;
+  groupNumber: number;
+  topic?: string;
+  presentationDate: string; // YYYY-MM-DD (Hari H presentasi)
+  memberNims: string[];     // NIM mahasiswa dari Whitelist resmi
+  isDone?: boolean;
 }
 
 export type AttendanceStatus = 'HADIR' | 'IZIN' | 'SAKIT' | 'ALPA' | 'DISPENSASI';

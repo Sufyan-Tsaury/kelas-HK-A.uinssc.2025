@@ -76,33 +76,33 @@
     ]
   },
   {
-    "id": "jadwal",
-    "file": "jadwal.glb",
-    "name": "Jadwal Kuliah",
-    "nameEn": "Agenda & Kelompok Diskusi",
-    "category": "Ruang Akademik",
-    "blurb": "Pantau jadwal mata kuliah berjalan, urutan kelompok presentasi mingguan, dan pengumuman agenda kelas supaya selalu siap sebelum masuk ruang kuliah.",
-    "badge": "Semester Berjalan · HK A",
-    "ctaLabel": "Lihat Jadwal Kelas",
-    "url": "/portal#jadwal-seminggu",
+    "id": "struktur",
+    "file": "struktur.glb",
+    "name": "Struktur Kelas",
+    "nameEn": "Kepengurusan · HK A 2025",
+    "category": "Organisasi Kelas",
+    "blurb": "Kenali jajaran pengurus resmi Hukum Keluarga Kelas A Angkatan 2025 — mulai dari ketua kelas, wakil, sekretaris, bendahara, hingga koordinator divisi.",
+    "badge": "Pengurus HK A 2025 · Chapter of Us",
+    "ctaLabel": "Lihat Struktur Kelas",
+    "url": "/struktur-kelas",
     "details": [
       {
-        "label": "Jadwal Mingguan",
-        "value": "Daftar mata kuliah, jam masuk, ruang kelas, dan dosen pengampu"
+        "label": "Pimpinan Kelas",
+        "value": "Ketua Kelas (Kosma) & Wakil Ketua Kelas"
       },
       {
-        "label": "Kelompok Presentasi",
-        "value": "Urutan pemateri diskusi mingguan dan pembagian topik makalah"
+        "label": "Administrasi & Keuangan",
+        "value": "Sekretaris dan Bendahara Kelas"
       },
       {
-        "label": "Pengumuman Kelas",
-        "value": "Info perubahan jadwal, kuliah pengganti, dan tenggat tugas"
+        "label": "Divisi & Koordinator",
+        "value": "Koordinator akademik, dokumentasi, dan kegiatan kelas"
       }
     ]
   },
   {
     "id": "instagram",
-    "file": "gavel.glb",
+    "file": "instagram.glb",
     "name": "Instagram Kelas",
     "nameEn": "@chapterofushk_a",
     "category": "Jejak Sosial Resmi",

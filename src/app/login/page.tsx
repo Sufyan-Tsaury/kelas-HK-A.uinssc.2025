@@ -12,7 +12,6 @@ import {
   Clock,
   LogIn,
   ArrowLeft,
-  Sparkles,
 } from 'lucide-react';
 import { appStore } from '@/lib/store';
 import { Student } from '@/lib/types';
@@ -77,9 +76,6 @@ function LoginFormContent() {
   const redirectParam = searchParams.get('redirect');
   const redirectUrl =
     redirectParam && redirectParam.startsWith('/') ? redirectParam : '/portal';
-  const isFromKuliahOnline = Boolean(
-    redirectParam && redirectParam.includes('kuliah-online')
-  );
 
   // 1 Form Cerdas: NIM (Mahasiswa/PJ) atau Username (Admin) + Password/PIN
   const [identifier, setIdentifier] = useState('');
@@ -324,15 +320,6 @@ function LoginFormContent() {
 
         {/* Form Body Putih Bersih */}
         <div className="px-6 py-7 sm:px-8 sm:py-8 bg-white">
-          {isFromKuliahOnline && (
-            <div className="mb-4 p-3 rounded-xl bg-[#FDF3E6] border border-[#EAD6BE] text-xs text-[#2C1A0E] flex items-start gap-2.5">
-              <Sparkles className="w-4 h-4 text-[#9A5B13] shrink-0 mt-0.5" />
-              <span className="leading-relaxed">
-                <strong>Kuliah Online:</strong> Masuk menggunakan NIM dan PIN Anda untuk membuka ruang tatap muka virtual.
-              </span>
-            </div>
-          )}
-
           {isLocked ? (
             <div
               role="alert"

@@ -78,6 +78,7 @@
 .themis-3d-scope .themis-stage {
   position: relative;
   z-index: 3;
+  pointer-events: none;
 }
 
 .themis-3d-scope .hero {
@@ -499,6 +500,7 @@
 }
 
 .themis-3d-scope .collection-copy[data-item="instagram"] h2,
+.themis-3d-scope .collection-copy[data-item="struktur"] h2,
 .themis-3d-scope .collection-copy[data-item="jadwal"] h2 {
   font-size: clamp(32px, 3.6vw, 56px);
 }

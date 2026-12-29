@@ -49,8 +49,14 @@ export const metadata: Metadata = {
     'Fakultas Syariah UIN Cirebon',
     'Presensi Kelas HK A',
     'Portal HK A 2025',
-    'Kuliah Online HK A',
+    'Kelompok Presentasi HK A',
   ],
+  manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    title: 'HK A 2025',
+    statusBarStyle: 'black-translucent',
+  },
   authors: [{ name: 'Pengurus Kelas HK A 2025' }],
   creator: 'Kelas Hukum Keluarga A 2025',
   publisher: 'UIN Siber Syekh Nurjati Cirebon',
@@ -76,7 +82,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: '/logo.png',
-    apple: '/logo.png',
+    apple: '/apple-touch-icon.png',
   },
   verification: {
     google:

@@ -1,0 +1,27 @@
+{
+  "name": "Portal Kelas HK A 2025 • UIN SSC",
+  "short_name": "HK A 2025",
+  "description": "Portal Akademik, Presensi Digital, Kelompok Presentasi & Repositori Materi Kelas Hukum Keluarga A 2025 UIN Siber Syekh Nurjati Cirebon.",
+  "start_url": "/portal",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2B1609",
+  "theme_color": "#2B1609",
+  "lang": "id-ID",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
