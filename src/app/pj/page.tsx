@@ -79,8 +79,8 @@ export default function PjDashboard() {
   const [pjManualOverride, setPjManualOverride] = useState(false);
   const [activeTab, setActiveTab] = useState<'ABSENSI' | 'ARSIP' | 'MATERI'>('ABSENSI');
 
-  // Modals
-  const [showNewSessionModal, setShowNewSessionModal] = useState(false);
+  // Modals & Inline Panels
+  const [showManualSessionInline, setShowManualSessionInline] = useState(false);
   const [showPrintModal, setShowPrintModal] = useState(false);
   const [showAddMaterialModal, setShowAddMaterialModal] = useState(false);
   const [showEnrollModal, setShowEnrollModal] = useState(false);
@@ -102,8 +102,6 @@ export default function PjDashboard() {
   const [newStartTime, setNewStartTime] = useState<string>('08:00');
   const [newEndTime, setNewEndTime] = useState<string>('09:40');
   const [newTopic, setNewTopic] = useState<string>('');
-  const [newSelfCheckin, setNewSelfCheckin] = useState<boolean>(true);
-  const [newCheckinCode, setNewCheckinCode] = useState<string>('2501');
 
   // New material form
   const [matTitle, setMatTitle] = useState('');
@@ -368,6 +366,21 @@ export default function PjDashboard() {
     }
   };
 
+  const toggleManualSessionInline = () => {
+    setShowManualSessionInline((prev) => {
+      const next = !prev;
+      if (next) {
+        setNewMeetingNum(activeCourseSessions.length + 1);
+        const times = activeCourse?.time?.match(/(\d{2}:\d{2})\s*[-–]\s*(\d{2}:\d{2})/);
+        if (times) {
+          setNewStartTime(times[1]);
+          setNewEndTime(times[2]);
+        }
+      }
+      return next;
+    });
+  };
+
   const handleCreateSession = (e: React.FormEvent) => {
     e.preventDefault();
     if (!isUserAssignedToActiveCourse || !activeCourse) return;
@@ -380,14 +393,15 @@ export default function PjDashboard() {
       endTime: newEndTime,
       topic: newTopic || `Pertemuan ke-${newMeetingNum}`,
       dosenPresent: true,
-      isOpenForSelfCheckin: newSelfCheckin,
-      checkinCode: newSelfCheckin ? newCheckinCode : undefined,
+      isOpenForSelfCheckin: false,
+      checkinCode: undefined,
       createdByNim: userNim || 'ADMIN',
     });
 
     appStore.batchMarkAll(created.id, activeCourse.id, 'HADIR', 'PJ');
-    setShowNewSessionModal(false);
+    setShowManualSessionInline(false);
     setActiveSessionId(created.id);
+    setActiveTab('ABSENSI');
     setNewTopic('');
     showToast(`Pertemuan ke-${newMeetingNum} berhasil dibuat.`);
   };
@@ -830,19 +844,28 @@ export default function PjDashboard() {
                         )}
                       </div>
 
-                      {/* Tombol Cetak PDF, CSV, Sesi Manual */}
+                      {/* Tombol Sesi Manual, CSV, Cetak PDF */}
                       <div className="grid grid-cols-3 sm:flex sm:items-center sm:justify-end gap-2 w-full pt-1 pb-3.5 border-b border-slate-100">
+                        <button
+                          type="button"
+                          onClick={toggleManualSessionInline}
+                          aria-expanded={showManualSessionInline}
+                          className={`w-full sm:w-auto btn-sscasn-secondary px-3.5 py-2 text-xs font-bold rounded-full flex items-center justify-center space-x-1.5 text-center transition-colors ${
+                            showManualSessionInline
+                              ? '!bg-[#FDF3E6] !border-[#9A5B13] !text-[#7A460C]'
+                              : ''
+                          }`}
+                          title="Buka atau Jadwalkan Sesi Baru Manual"
+                        >
+                          {showManualSessionInline ? (
+                            <X className="w-3.5 h-3.5 text-[#9A5B13] shrink-0" />
+                          ) : (
+                            <Plus className="w-3.5 h-3.5 text-[#9A5B13] shrink-0" />
+                          )}
+                          <span>Sesi Manual</span>
+                        </button>
                         {currentSession && (
                           <>
-                            <button
-                              type="button"
-                              onClick={() => setShowPrintModal(true)}
-                              className="w-full sm:w-auto px-3.5 py-2 bg-[#5C320E] hover:bg-[#2C1A0E] text-white text-xs font-bold rounded-full transition-all flex items-center justify-center space-x-1.5 text-center"
-                              title="Cetak Berita Acara & Absensi Resmi (PDF)"
-                            >
-                              <Printer className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                              <span>Cetak PDF</span>
-                            </button>
                             <button
                               type="button"
                               onClick={() =>
@@ -859,21 +882,123 @@ export default function PjDashboard() {
                               <Download className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                               <span>CSV</span>
                             </button>
+                            <button
+                              type="button"
+                              onClick={() => setShowPrintModal(true)}
+                              className="w-full sm:w-auto px-3.5 py-2 bg-[#5C320E] hover:bg-[#2C1A0E] text-white text-xs font-bold rounded-full transition-all flex items-center justify-center space-x-1.5 text-center"
+                              title="Cetak Berita Acara & Absensi Resmi (PDF)"
+                            >
+                              <Printer className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                              <span>Cetak PDF</span>
+                            </button>
                           </>
                         )}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setNewMeetingNum(activeCourseSessions.length + 1);
-                            setShowNewSessionModal(true);
-                          }}
-                          className="w-full sm:w-auto btn-sscasn-secondary px-3.5 py-2 text-xs font-bold rounded-full flex items-center justify-center space-x-1.5 text-center"
-                          title="Buka atau Jadwalkan Sesi Baru Manual"
-                        >
-                          <Plus className="w-3.5 h-3.5 text-[#9A5B13]" />
-                          <span>Sesi Manual</span>
-                        </button>
                       </div>
+
+                      {/* Form Inline: Buka Sesi Pertemuan Manual (Tanpa Pop-Up) */}
+                      {showManualSessionInline && activeCourse && (
+                        <form
+                          onSubmit={handleCreateSession}
+                          className="w-full p-4 rounded-2xl bg-[#FDF7EF] border border-[#E5D2BA] space-y-3 text-xs animate-in fade-in duration-150"
+                        >
+                          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#EAD9C4]">
+                            <div>
+                              <h4 className="font-display font-bold text-sm text-[#2C1A0E]">
+                                Buka Sesi Presensi Manual
+                              </h4>
+                              <p className="text-[11px] text-stone-500">
+                                Mata Kuliah: <span className="font-bold text-[#9A5B13]">{activeCourse.name}</span>
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setShowManualSessionInline(false)}
+                              aria-label="Tutup form sesi manual"
+                              className="w-7 h-7 rounded-full border border-[#DFC9B1] bg-white text-stone-500 hover:text-[#2C1A0E] flex items-center justify-center shrink-0"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-3">
+                            <div>
+                              <label className="block font-bold text-[#2C1A0E] mb-1">Pertemuan Ke</label>
+                              <input
+                                type="number"
+                                min={1}
+                                max={16}
+                                value={newMeetingNum}
+                                onChange={(e) => setNewMeetingNum(Number(e.target.value))}
+                                className="w-full px-3 py-2 rounded-xl border border-[#DFC9B1] bg-white text-[#2C1A0E] font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-[#9A5B13]/30 focus:border-[#9A5B13]"
+                                required
+                              />
+                            </div>
+                            <div>
+                              <label className="block font-bold text-[#2C1A0E] mb-1">Tanggal</label>
+                              <input
+                                type="date"
+                                value={newDate}
+                                onChange={(e) => setNewDate(e.target.value)}
+                                className="w-full px-3 py-2 rounded-xl border border-[#DFC9B1] bg-white text-[#2C1A0E] font-semibold focus:outline-none focus:ring-2 focus:ring-[#9A5B13]/30 focus:border-[#9A5B13]"
+                                required
+                              />
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-3">
+                            <div>
+                              <label className="block font-bold text-[#2C1A0E] mb-1">Jam Mulai</label>
+                              <input
+                                type="time"
+                                value={newStartTime}
+                                onChange={(e) => setNewStartTime(e.target.value)}
+                                className="w-full px-3 py-2 rounded-xl border border-[#DFC9B1] bg-white text-[#2C1A0E] font-semibold focus:outline-none focus:ring-2 focus:ring-[#9A5B13]/30 focus:border-[#9A5B13]"
+                                required
+                              />
+                            </div>
+                            <div>
+                              <label className="block font-bold text-[#2C1A0E] mb-1">Jam Selesai</label>
+                              <input
+                                type="time"
+                                value={newEndTime}
+                                onChange={(e) => setNewEndTime(e.target.value)}
+                                className="w-full px-3 py-2 rounded-xl border border-[#DFC9B1] bg-white text-[#2C1A0E] font-semibold focus:outline-none focus:ring-2 focus:ring-[#9A5B13]/30 focus:border-[#9A5B13]"
+                                required
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block font-bold text-[#2C1A0E] mb-1">
+                              Materi / Topik Pembahasan
+                            </label>
+                            <textarea
+                              rows={2}
+                              placeholder="Contoh: Rukun dan Syarat Waris, Ahli Waris Ashabah..."
+                              value={newTopic}
+                              onChange={(e) => setNewTopic(e.target.value)}
+                              className="w-full px-3 py-2 rounded-xl border border-[#DFC9B1] bg-white text-[#2C1A0E] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#9A5B13]/30 focus:border-[#9A5B13]"
+                              required
+                            />
+                          </div>
+
+                          <div className="pt-1 flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setShowManualSessionInline(false)}
+                              className="btn-sscasn-secondary w-1/3 py-2 rounded-full font-bold"
+                            >
+                              Batal
+                            </button>
+                            <button
+                              type="submit"
+                              className="btn-sscasn-primary w-2/3 py-2 rounded-full font-bold"
+                            >
+                              Simpan &amp; Buka Sesi
+                            </button>
+                          </div>
+                        </form>
+                      )}
 
                       {/* Rekap 5 Status Kehadiran */}
                       <div className="grid grid-cols-5 gap-1.5 sm:gap-2 w-full text-center">
@@ -1145,16 +1270,123 @@ export default function PjDashboard() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => {
-                      setNewMeetingNum(activeCourseSessions.length + 1);
-                      setShowNewSessionModal(true);
-                    }}
-                    className="btn-sscasn-primary px-4 py-2 rounded-full text-xs font-bold flex items-center space-x-1.5"
+                    onClick={toggleManualSessionInline}
+                    aria-expanded={showManualSessionInline}
+                    className="btn-sscasn-primary px-4 py-2 rounded-full text-xs font-bold flex items-center space-x-1.5 shrink-0"
                   >
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>Tambah Pertemuan Manual</span>
+                    {showManualSessionInline ? (
+                      <X className="w-3.5 h-3.5" />
+                    ) : (
+                      <Plus className="w-3.5 h-3.5" />
+                    )}
+                    <span>{showManualSessionInline ? 'Tutup Form' : 'Tambah Pertemuan Manual'}</span>
                   </button>
                 </div>
+
+                {/* Form Inline Tambah Pertemuan Manual pada Tab Arsip */}
+                {showManualSessionInline && activeCourse && (
+                  <form
+                    onSubmit={handleCreateSession}
+                    className="sscasn-card p-5 border-[#E5D2BA] bg-[#FDF7EF] space-y-3.5 text-xs animate-in fade-in duration-150"
+                  >
+                    <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#EAD9C4]">
+                      <div>
+                        <h4 className="font-display font-bold text-sm text-[#2C1A0E]">
+                          Buka Sesi Presensi Manual
+                        </h4>
+                        <p className="text-[11px] text-stone-500">
+                          Mata Kuliah: <span className="font-bold text-[#9A5B13]">{activeCourse.name}</span>
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowManualSessionInline(false)}
+                        aria-label="Tutup form sesi manual"
+                        className="w-7 h-7 rounded-full border border-[#DFC9B1] bg-white text-stone-500 hover:text-[#2C1A0E] flex items-center justify-center shrink-0"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block font-bold text-[#2C1A0E] mb-1">Pertemuan Ke</label>
+                        <input
+                          type="number"
+                          min={1}
+                          max={16}
+                          value={newMeetingNum}
+                          onChange={(e) => setNewMeetingNum(Number(e.target.value))}
+                          className="w-full px-3 py-2 rounded-xl border border-[#DFC9B1] bg-white text-[#2C1A0E] font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-[#9A5B13]/30 focus:border-[#9A5B13]"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-bold text-[#2C1A0E] mb-1">Tanggal</label>
+                        <input
+                          type="date"
+                          value={newDate}
+                          onChange={(e) => setNewDate(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-[#DFC9B1] bg-white text-[#2C1A0E] font-semibold focus:outline-none focus:ring-2 focus:ring-[#9A5B13]/30 focus:border-[#9A5B13]"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block font-bold text-[#2C1A0E] mb-1">Jam Mulai</label>
+                        <input
+                          type="time"
+                          value={newStartTime}
+                          onChange={(e) => setNewStartTime(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-[#DFC9B1] bg-white text-[#2C1A0E] font-semibold focus:outline-none focus:ring-2 focus:ring-[#9A5B13]/30 focus:border-[#9A5B13]"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-bold text-[#2C1A0E] mb-1">Jam Selesai</label>
+                        <input
+                          type="time"
+                          value={newEndTime}
+                          onChange={(e) => setNewEndTime(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-[#DFC9B1] bg-white text-[#2C1A0E] font-semibold focus:outline-none focus:ring-2 focus:ring-[#9A5B13]/30 focus:border-[#9A5B13]"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-[#2C1A0E] mb-1">
+                        Materi / Topik Pembahasan
+                      </label>
+                      <textarea
+                        rows={2}
+                        placeholder="Contoh: Rukun dan Syarat Waris, Ahli Waris Ashabah..."
+                        value={newTopic}
+                        onChange={(e) => setNewTopic(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl border border-[#DFC9B1] bg-white text-[#2C1A0E] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#9A5B13]/30 focus:border-[#9A5B13]"
+                        required
+                      />
+                    </div>
+
+                    <div className="pt-1 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowManualSessionInline(false)}
+                        className="btn-sscasn-secondary w-1/3 py-2.5 rounded-full font-bold"
+                      >
+                        Batal
+                      </button>
+                      <button
+                        type="submit"
+                        className="btn-sscasn-primary w-2/3 py-2.5 rounded-full font-bold"
+                      >
+                        Simpan &amp; Buka Sesi
+                      </button>
+                    </div>
+                  </form>
+                )}
 
                 {activeCourseSessions.length === 0 ? (
                   <div className="sscasn-card p-10 border-dashed text-center space-y-3">
@@ -1315,130 +1547,6 @@ export default function PjDashboard() {
                 )}
               </div>
             )}
-          </div>
-        )}
-
-        {/* Modal: Buka Sesi Pertemuan Baru */}
-        {showNewSessionModal && activeCourse && (
-          <div className="fixed inset-0 z-50 bg-[#2C1A0E]/55 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
-              <h3 className="text-base font-extrabold text-[#2C1A0E]">Buka Sesi Presensi Perkuliahan</h3>
-              <p className="text-xs text-slate-500 mt-0.5 mb-4">
-                Mata Kuliah: <span className="font-bold text-[#9A5B13]">{activeCourse.name}</span>
-              </p>
-
-              <form onSubmit={handleCreateSession} className="space-y-3.5 text-xs">
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block font-bold text-slate-700 mb-1">Pertemuan Ke</label>
-                    <input
-                      type="number"
-                      min={1}
-                      max={16}
-                      value={newMeetingNum}
-                      onChange={(e) => setNewMeetingNum(Number(e.target.value))}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#9A5B13]"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-bold text-slate-700 mb-1">Tanggal</label>
-                    <input
-                      type="date"
-                      value={newDate}
-                      onChange={(e) => setNewDate(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#9A5B13]"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block font-bold text-slate-700 mb-1">Jam Mulai</label>
-                    <input
-                      type="time"
-                      value={newStartTime}
-                      onChange={(e) => setNewStartTime(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#9A5B13]"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-bold text-slate-700 mb-1">Jam Selesai</label>
-                    <input
-                      type="time"
-                      value={newEndTime}
-                      onChange={(e) => setNewEndTime(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#9A5B13]"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block font-bold text-slate-700 mb-1">
-                    Materi / Topik Pembahasan
-                  </label>
-                  <textarea
-                    rows={2}
-                    placeholder="Contoh: Rukun dan Syarat Waris, Ahli Waris Ashabah..."
-                    value={newTopic}
-                    onChange={(e) => setNewTopic(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#9A5B13]"
-                    required
-                  />
-                </div>
-
-                <div className="p-3.5 bg-[#FDF3E6] border border-[#EAD6BE] rounded-xl space-y-2">
-                  <label className="flex items-center space-x-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={newSelfCheckin}
-                      onChange={(e) => setNewSelfCheckin(e.target.checked)}
-                      className="rounded text-[#9A5B13] focus:ring-[#9A5B13]"
-                    />
-                    <span className="font-bold text-[#2C1A0E]">
-                      Buka Presensi Mandiri Mahasiswa
-                    </span>
-                  </label>
-                  {newSelfCheckin && (
-                    <div>
-                      <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                        Kode Token Verifikasi (4-Digit)
-                      </label>
-                      <input
-                        type="text"
-                        maxLength={6}
-                        value={newCheckinCode}
-                        onChange={(e) => setNewCheckinCode(e.target.value)}
-                        placeholder="Contoh: 2501"
-                        className="w-full px-3 py-1.5 font-sans tabular-nums text-center tracking-widest rounded-lg border border-[#EAD6BE] bg-white font-bold text-[#9A5B13]"
-                      />
-                      <p className="text-[10px] text-slate-500 mt-1">
-                        Bagikan kode ini ke rekan kelas yang hadir di ruangan.
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                <div className="pt-2 flex items-center space-x-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowNewSessionModal(false)}
-                    className="btn-sscasn-secondary w-1/3 py-2.5 rounded-full font-bold"
-                  >
-                    Batal
-                  </button>
-                  <button
-                    type="submit"
-                    className="btn-sscasn-primary w-2/3 py-2.5 rounded-full font-bold"
-                  >
-                    Simpan & Buka Sesi
-                  </button>
-                </div>
-              </form>
-            </div>
           </div>
         )}
 
