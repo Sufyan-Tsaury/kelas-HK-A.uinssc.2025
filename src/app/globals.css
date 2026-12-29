@@ -3,20 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --primary-sscasn: #1D70B8;
-  --primary-hover: #155A96;
-  --primary-dark: #0B3B66;
-  --primary-navy: #0F2942;
-  --primary-soft: #EBF5FF;
-  --surface-bg: #F4F7FA;
-  --card-border: #E2E8F0;
-  --accent-cyan: #0EA5E9;
+  --primary-sscasn: #9A5B13;
+  --primary-hover: #7A460C;
+  --primary-dark: #5C320E;
+  --primary-navy: #2C1A0E;
+  --primary-soft: #FDF3E6;
+  --surface-bg: #FAF7F3;
+  --card-border: #E8DDD1;
+  --accent-gold: #D49A3A;
   --accent-danger: #E11D48;
+  color-scheme: light;
 }
 
 body {
-  color: #0F2942;
-  background-color: #F4F7FA;
+  color: #2C1A0E;
+  background-color: #FAF7F3;
   font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -30,7 +31,7 @@ body {
 }
 
 :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2.5px solid #1D70B8 !important;
+  outline: 2.5px solid #9A5B13 !important;
   outline-offset: 2px !important;
 }
 
@@ -46,32 +47,32 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(15, 41, 66, 0.55);
+  background: rgba(44, 26, 14, 0.58);
   backdrop-filter: blur(4px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
 /* =========================================================
-   KOMPONEN UI & ELEVASI PERMUKAAN (SOFT ELEVATION 20PX)
+   KOMPONEN UI & ELEVASI PERMUKAAN (WARM HERITAGE ELEVATION)
    ========================================================= */
 
-/* Kartu Putih Bersih dengan Sudut 20px & Bayangan Halus Bertingkat */
+/* Kartu Putih Bersih dengan Sudut 20px & Bayangan Hangat Halus */
 .sscasn-card {
   background-color: #FFFFFF;
-  border: 1px solid rgba(226, 232, 240, 0.85);
+  border: 1px solid rgba(232, 221, 209, 0.9);
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(15, 41, 66, 0.045), 0 1px 3px rgba(15, 41, 66, 0.025);
+  box-shadow: 0 10px 30px rgba(44, 26, 14, 0.05), 0 1px 3px rgba(44, 26, 14, 0.025);
 }
 
-/* Kartu Profil Atas dengan Garis Aksen Gradasi Biru di Bagian Atas */
+/* Kartu Profil Atas dengan Garis Aksen Gradasi Coklat-Emas */
 .sscasn-profile-card {
   position: relative;
   overflow: hidden;
   background-color: #FFFFFF;
-  border: 1px solid rgba(226, 232, 240, 0.85);
+  border: 1px solid rgba(232, 221, 209, 0.9);
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(15, 41, 66, 0.045);
+  box-shadow: 0 10px 30px rgba(44, 26, 14, 0.05);
 }
 
 .sscasn-profile-card::before {
@@ -81,27 +82,27 @@ dialog::backdrop {
   left: 0;
   right: 0;
   height: 6px;
-  background: linear-gradient(90deg, #1D70B8 0%, #38BDF8 100%);
+  background: linear-gradient(90deg, #7A460C 0%, #D49A3A 100%);
 }
 
-/* Tombol Utama Biru (Pill & Elevated Hover) */
+/* Tombol Utama Coklat Amber (Pill & Elevated Hover) */
 .btn-sscasn-primary,
 .btn-3d-bronze {
-  background-color: #1D70B8;
+  background-color: #9A5B13;
   color: #FFFFFF;
-  border: 1px solid #1D70B8;
+  border: 1px solid #9A5B13;
   border-radius: 9999px;
   font-weight: 600;
-  box-shadow: 0 2px 6px rgba(29, 112, 184, 0.24);
+  box-shadow: 0 2px 6px rgba(154, 91, 19, 0.26);
   transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
 }
 
 .btn-sscasn-primary:hover,
 .btn-3d-bronze:hover {
-  background-color: #155A96;
-  border-color: #155A96;
+  background-color: #7A460C;
+  border-color: #7A460C;
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(29, 112, 184, 0.32);
+  box-shadow: 0 10px 22px rgba(122, 70, 12, 0.32);
 }
 
 .btn-sscasn-primary:active,
@@ -113,62 +114,62 @@ dialog::backdrop {
 .btn-sscasn-secondary,
 .btn-3d-cream {
   background-color: #FFFFFF;
-  color: #1D70B8;
-  border: 1px solid #CBD5E1;
+  color: #9A5B13;
+  border: 1px solid #DECBB4;
   border-radius: 9999px;
   font-weight: 600;
-  box-shadow: 0 2px 6px rgba(15, 41, 66, 0.04);
+  box-shadow: 0 2px 6px rgba(44, 26, 14, 0.04);
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn-sscasn-secondary:hover,
 .btn-3d-cream:hover {
-  background-color: #F0F7FF;
-  border-color: #93C5FD;
+  background-color: #FDF3E6;
+  border-color: #DFB883;
   transform: translateY(-2px);
 }
 
 /* Tile Kartu Bersih (Sudut 20px & Hover Lift) */
 .tile-3d-cream {
   background-color: #FFFFFF;
-  border: 1px solid rgba(226, 232, 240, 0.85);
+  border: 1px solid rgba(232, 221, 209, 0.9);
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(15, 41, 66, 0.04);
+  box-shadow: 0 10px 30px rgba(44, 26, 14, 0.045);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .tile-3d-cream:hover {
   transform: translateY(-4px);
-  border-color: #93C5FD;
-  box-shadow: 0 16px 36px rgba(29, 112, 184, 0.11);
+  border-color: #DFB883;
+  box-shadow: 0 16px 36px rgba(154, 91, 19, 0.12);
 }
 
 .tile-3d-bronze {
-  background: linear-gradient(135deg, #0E4D8B 0%, #1D70B8 100%);
+  background: linear-gradient(135deg, #5C320E 0%, #9A5B13 100%);
   color: #FFFFFF;
-  border: 1px solid #2582D4;
+  border: 1px solid #B87324;
   border-radius: 20px;
-  box-shadow: 0 10px 26px -4px rgba(14, 77, 139, 0.32);
+  box-shadow: 0 10px 26px -4px rgba(92, 50, 14, 0.34);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
 }
 
 .tile-3d-bronze:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px -4px rgba(14, 77, 139, 0.40);
+  box-shadow: 0 16px 32px -4px rgba(92, 50, 14, 0.42);
 }
 
-/* Hero Banner Biru Gradasi Halus */
+/* Hero Banner Coklat Karamel-Mahoni Gradasi Halus */
 .sscasn-hero-bg,
 .pattern-bg {
-  background: linear-gradient(135deg, #092B4E 0%, #135796 55%, #1D70B8 100%);
+  background: linear-gradient(135deg, #2B1609 0%, #6B3C12 54%, #A8671E 100%);
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.07) 1.2px, transparent 1.2px),
-    linear-gradient(135deg, #092B4E 0%, #135796 55%, #1D70B8 100%);
+    radial-gradient(rgba(255, 241, 214, 0.08) 1.2px, transparent 1.2px),
+    linear-gradient(135deg, #2B1609 0%, #6B3C12 54%, #A8671E 100%);
   background-size: 26px 26px, 100% 100%;
 }
 
 .pattern-light {
-  background-color: #F4F7FA;
+  background-color: #FAF7F3;
 }
 
 /* Tipografi Heading Geometris (Outfit) */
@@ -211,20 +212,31 @@ h4, h5, h6 {
 .delay-500 { animation-delay: 500ms; }
 .delay-600 { animation-delay: 600ms; }
 
-/* Custom Scrollbar Bersih */
+/* Custom Scrollbar Hangat Bersih */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #EDF2F7;
+  background: #F3ECE3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #D6C4B0;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #1D70B8;
+  background: #9A5B13;
+}
+
+/* Forced Colors fallback for accessibility */
+@media (forced-colors: active) {
+  .sscasn-card,
+  .sscasn-profile-card,
+  .tile-3d-cream,
+  .btn-sscasn-primary,
+  .btn-sscasn-secondary {
+    border: 1px solid CanvasText;
+  }
 }
 
 /* Print Page Descriptor (Root Level, W3C Compliant without !important) */

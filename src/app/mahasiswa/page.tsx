@@ -73,8 +73,8 @@ export default function MahasiswaDashboard() {
 
   if (!auth) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center bg-[#F4F7FA]">
-        <div className="w-8 h-8 border-4 border-[#1D70B8] border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-[70vh] flex items-center justify-center bg-[#FAF7F3]">
+        <div className="w-8 h-8 border-4 border-[#9A5B13] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -129,7 +129,7 @@ export default function MahasiswaDashboard() {
         particleCount: 70,
         spread: 60,
         origin: { y: 0.6 },
-        colors: ['#1D70B8', '#38BDF8', '#10B981'],
+        colors: ['#9A5B13', '#E5B567', '#10B981'],
       });
     } catch {}
 
@@ -171,7 +171,7 @@ export default function MahasiswaDashboard() {
       <div className="sscasn-profile-card p-6 sm:p-7">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center space-x-4">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0B3B66] p-1.5 flex items-center justify-center border border-[#1D70B8]/30 shadow-xs flex-shrink-0">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#5C320E] p-1.5 flex items-center justify-center border border-[#9A5B13]/30 shadow-xs flex-shrink-0">
               <img
                 src="/logo.png"
                 alt="Logo HK A 2025"
@@ -179,15 +179,15 @@ export default function MahasiswaDashboard() {
               />
             </div>
             <div>
-              <h1 className="text-lg sm:text-2xl font-extrabold text-[#0F2942] uppercase tracking-tight">
+              <h1 className="text-lg sm:text-2xl font-extrabold text-[#2C1A0E] uppercase tracking-tight">
                 {auth.name}
               </h1>
               <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs">
-                <span className="font-mono font-bold text-slate-600">
+                <span className="font-sans tabular-nums font-bold text-slate-600">
                   NIM: {studentNim || 'SUPERADMIN'}
                 </span>
                 <span className="text-slate-300">•</span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#FDF3E6] text-[#9A5B13] border border-[#EAD6BE] font-semibold">
                   <IdCard className="w-3.5 h-3.5" />
                   <span>Hukum Keluarga A 2025</span>
                 </span>
@@ -212,7 +212,7 @@ export default function MahasiswaDashboard() {
                 onClick={() => setShowPinModal(true)}
                 className="btn-sscasn-secondary px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5"
               >
-                <KeyRound className="w-3.5 h-3.5 text-[#1D70B8]" />
+                <KeyRound className="w-3.5 h-3.5 text-[#9A5B13]" />
                 <span>Ganti PIN</span>
               </button>
             )}
@@ -227,8 +227,8 @@ export default function MahasiswaDashboard() {
           onClick={() => setActiveTab('PRESENSI')}
           className={`py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center space-x-2 transition-all ${
             activeTab === 'PRESENSI'
-              ? 'bg-white text-[#1D70B8] shadow-xs'
-              : 'text-slate-600 hover:text-[#0F2942]'
+              ? 'bg-white text-[#9A5B13] shadow-xs'
+              : 'text-slate-600 hover:text-[#2C1A0E]'
           }`}
         >
           <GraduationCap className="w-4 h-4" />
@@ -239,8 +239,8 @@ export default function MahasiswaDashboard() {
           onClick={() => setActiveTab('BIODATA')}
           className={`py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center space-x-2 transition-all ${
             activeTab === 'BIODATA'
-              ? 'bg-white text-[#1D70B8] shadow-xs'
-              : 'text-slate-600 hover:text-[#0F2942]'
+              ? 'bg-white text-[#9A5B13] shadow-xs'
+              : 'text-slate-600 hover:text-[#2C1A0E]'
           }`}
         >
           <User className="w-4 h-4" />
@@ -250,14 +250,14 @@ export default function MahasiswaDashboard() {
 
       {/* Active Check-in Alert Section (Muncul otomatis jika sesi presensi dibuka PJ) */}
       {openSessions.length > 0 && (
-        <div className="sscasn-card p-5 sm:p-6 border-[#1D70B8]/40 bg-gradient-to-br from-white to-[#EBF5FF]/40 space-y-4">
+        <div className="sscasn-card p-5 sm:p-6 border-[#9A5B13]/40 bg-gradient-to-br from-white to-[#FDF3E6]/40 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2.5">
               <span className="relative flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
               </span>
-              <h2 className="text-sm sm:text-base font-extrabold text-[#0F2942]">
+              <h2 className="text-sm sm:text-base font-extrabold text-[#2C1A0E]">
                 Sesi Presensi Mandiri Sedang Dibuka ({openSessions.length})
               </h2>
             </div>
@@ -293,11 +293,11 @@ export default function MahasiswaDashboard() {
               return (
                 <div
                   key={sess.id}
-                  className="bg-white rounded-2xl p-4 sm:p-5 border border-[#D0E4F7] shadow-xs flex flex-col justify-between space-y-3.5"
+                  className="bg-white rounded-2xl p-4 sm:p-5 border border-[#EAD6BE] shadow-xs flex flex-col justify-between space-y-3.5"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-sans tabular-nums font-bold px-2.5 py-0.5 rounded-full bg-[#FDF3E6] text-[#9A5B13] border border-[#EAD6BE]">
                         Pertemuan Ke-{sess.meetingNumber}
                       </span>
                       {alreadyChecked ? (
@@ -312,19 +312,19 @@ export default function MahasiswaDashboard() {
                       )}
                     </div>
 
-                    <h3 className="font-extrabold text-[#0F2942] text-base mt-2.5 leading-snug">
+                    <h3 className="font-extrabold text-[#2C1A0E] text-base mt-2.5 leading-snug">
                       {crs?.name}
                     </h3>
                     <p className="text-xs text-slate-500 flex items-center space-x-1.5 mt-0.5">
-                      <GraduationCap className="w-3.5 h-3.5 text-[#1D70B8] flex-shrink-0" />
+                      <GraduationCap className="w-3.5 h-3.5 text-[#9A5B13] flex-shrink-0" />
                       <span>{crs?.dosen}</span>
                     </p>
                   </div>
 
-                  <div className="bg-[#F8FAFC] p-3 rounded-xl border border-slate-200/80 text-xs space-y-1">
+                  <div className="bg-[#F9F5F0] p-3 rounded-xl border border-slate-200/80 text-xs space-y-1">
                     <div className="flex items-start space-x-2">
                       <span className="text-slate-400 font-medium text-[11px] flex-shrink-0">Topik:</span>
-                      <span className="font-semibold text-[#0F2942] line-clamp-1">{sess.topic}</span>
+                      <span className="font-semibold text-[#2C1A0E] line-clamp-1">{sess.topic}</span>
                     </div>
                     <div className="flex items-center space-x-1.5 text-[11px] text-[#E11D48] font-semibold">
                       <Clock className="w-3 h-3 flex-shrink-0" />
@@ -338,7 +338,7 @@ export default function MahasiswaDashboard() {
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                         <span>Presensi Mandiri Tercatat</span>
                       </span>
-                      <span className="text-[10px] font-mono text-slate-400">
+                      <span className="text-[10px] font-sans tabular-nums text-slate-400">
                         {alreadyChecked.timestamp || 'Tervalidasi'}
                       </span>
                     </div>
@@ -355,7 +355,7 @@ export default function MahasiswaDashboard() {
                             placeholder="Kode 4 angka"
                             value={activeCheckinCode}
                             onChange={(e) => setActiveCheckinCode(e.target.value)}
-                            className="w-full px-3 py-2 text-center font-mono text-sm tracking-widest rounded-xl bg-[#F4F7FA] text-[#0F2942] border border-slate-300 font-bold focus:bg-white focus:ring-2 focus:ring-[#1D70B8] focus:outline-none"
+                            className="w-full px-3 py-2 text-center font-sans tabular-nums text-sm tracking-widest rounded-xl bg-[#FAF7F3] text-[#2C1A0E] border border-slate-300 font-bold focus:bg-white focus:ring-2 focus:ring-[#9A5B13] focus:outline-none"
                           />
                         </div>
                       )}
@@ -383,7 +383,7 @@ export default function MahasiswaDashboard() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="sscasn-card p-4 sm:p-5">
               <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tingkat Kehadiran</p>
-              <p className="text-2xl font-extrabold text-[#1D70B8] mt-1">{overallPercentage}%</p>
+              <p className="text-2xl font-extrabold text-[#9A5B13] mt-1">{overallPercentage}%</p>
               <p className="text-[11px] text-slate-500 mt-0.5">Dari total sesi perkuliahan</p>
             </div>
             <div className="sscasn-card p-4 sm:p-5">
@@ -393,7 +393,7 @@ export default function MahasiswaDashboard() {
             </div>
             <div className="sscasn-card p-4 sm:p-5">
               <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Izin / Sakit</p>
-              <p className="text-2xl font-extrabold text-sky-600 mt-1">{myIzin + mySakit} Sesi</p>
+              <p className="text-2xl font-extrabold text-amber-700 mt-1">{myIzin + mySakit} Sesi</p>
               <p className="text-[11px] text-slate-500 mt-0.5">Dengan konfirmasi</p>
             </div>
             <div className="sscasn-card p-4 sm:p-5">
@@ -407,42 +407,42 @@ export default function MahasiswaDashboard() {
           <div className="sscasn-card p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center space-x-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#EBF5FF] text-[#1D70B8] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-[#FDF3E6] text-[#9A5B13] flex items-center justify-center">
                   <User className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-base font-extrabold text-[#0F2942]">Biodata Akademik Mahasiswa</h2>
+                  <h2 className="text-base font-extrabold text-[#2C1A0E]">Biodata Akademik Mahasiswa</h2>
                   <p className="text-xs text-slate-500">Data identitas terdaftar pada sistem kelas HK A 2025</p>
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80">
+              <div className="p-3.5 rounded-xl bg-[#F9F5F0] border border-slate-200/80">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase">Nama Lengkap</span>
-                <p className="font-bold text-[#0F2942] text-sm mt-0.5">{auth.name}</p>
+                <p className="font-bold text-[#2C1A0E] text-sm mt-0.5">{auth.name}</p>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80">
+              <div className="p-3.5 rounded-xl bg-[#F9F5F0] border border-slate-200/80">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase">Nomor Induk Mahasiswa (NIM)</span>
-                <p className="font-mono font-bold text-[#1D70B8] text-sm mt-0.5">{studentNim || '-'}</p>
+                <p className="font-sans tabular-nums font-bold text-[#9A5B13] text-sm mt-0.5">{studentNim || '-'}</p>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80">
+              <div className="p-3.5 rounded-xl bg-[#F9F5F0] border border-slate-200/80">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase">Program Studi & Fakultas</span>
-                <p className="font-bold text-[#0F2942] text-sm mt-0.5">Hukum Keluarga • Fakultas Syariah</p>
+                <p className="font-bold text-[#2C1A0E] text-sm mt-0.5">Hukum Keluarga • Fakultas Syariah</p>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80">
+              <div className="p-3.5 rounded-xl bg-[#F9F5F0] border border-slate-200/80">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase">Institusi</span>
-                <p className="font-bold text-[#0F2942] text-sm mt-0.5">UIN Siber Syekh Nurjati Cirebon</p>
+                <p className="font-bold text-[#2C1A0E] text-sm mt-0.5">UIN Siber Syekh Nurjati Cirebon</p>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80">
+              <div className="p-3.5 rounded-xl bg-[#F9F5F0] border border-slate-200/80">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase">Jenis Kelamin</span>
-                <p className="font-bold text-[#0F2942] text-sm mt-0.5">
+                <p className="font-bold text-[#2C1A0E] text-sm mt-0.5">
                   {student?.gender === 'L' ? 'Laki-laki' : student?.gender === 'P' ? 'Perempuan' : '-'}
                 </p>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80">
+              <div className="p-3.5 rounded-xl bg-[#F9F5F0] border border-slate-200/80">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase">Peran Penanggung Jawab (PJ)</span>
-                <p className="font-bold text-[#0F2942] text-sm mt-0.5">
+                <p className="font-bold text-[#2C1A0E] text-sm mt-0.5">
                   {myPjCourses.length > 0 ? myPjCourses.map((c) => c.name).join(', ') : 'Mahasiswa Reguler'}
                 </p>
               </div>
@@ -454,11 +454,11 @@ export default function MahasiswaDashboard() {
         <div className="sscasn-card overflow-hidden animate-fade-in">
           <div className="p-5 sm:p-6 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#FDF3E6] text-[#9A5B13] border border-[#EAD6BE] flex items-center justify-center flex-shrink-0">
                 <BookOpen className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-base sm:text-lg font-extrabold text-[#0F2942]">
+                <h2 className="text-base sm:text-lg font-extrabold text-[#2C1A0E]">
                   Riwayat Presensi & Mata Kuliah
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -468,7 +468,7 @@ export default function MahasiswaDashboard() {
             </div>
 
             <div className="flex items-center space-x-2 self-start sm:self-center">
-              <span className="text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7]">
+              <span className="text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#FDF3E6] text-[#9A5B13] border border-[#EAD6BE]">
                 Kehadiran: {overallPercentage}%
               </span>
               <span className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600">
@@ -478,7 +478,7 @@ export default function MahasiswaDashboard() {
           </div>
 
           {/* Header Kolom Gaya Tabel SSCASN (Desktop) */}
-          <div className="hidden md:grid md:grid-cols-12 gap-4 px-6 py-3 bg-[#F4F7FA] border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">
+          <div className="hidden md:grid md:grid-cols-12 gap-4 px-6 py-3 bg-[#FAF7F3] border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">
             <div className="col-span-1">No</div>
             <div className="col-span-2">Kode / SKS</div>
             <div className="col-span-5">Mata Kuliah & Dosen Pengampu</div>
@@ -509,7 +509,7 @@ export default function MahasiswaDashboard() {
                 <div key={c.id} className="transition-colors">
                   <div
                     onClick={() => setExpandedCourseId(isExpanded ? null : c.id)}
-                    className={`p-4 sm:px-6 sm:py-4 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center cursor-pointer hover:bg-[#F8FAFC] transition-colors ${
+                    className={`p-4 sm:px-6 sm:py-4 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center cursor-pointer hover:bg-[#F9F5F0] transition-colors ${
                       !isEnrolled ? 'opacity-60 bg-slate-50/50' : ''
                     }`}
                   >
@@ -520,7 +520,7 @@ export default function MahasiswaDashboard() {
 
                     {/* Kode & SKS Badge (Gaya Jenjang/Tingkat SSCASN) */}
                     <div className="md:col-span-2 flex items-center md:block gap-2">
-                      <span className="inline-block px-2.5 py-1 rounded-lg bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] font-mono font-bold text-xs">
+                      <span className="inline-block px-2.5 py-1 rounded-lg bg-[#FDF3E6] text-[#9A5B13] border border-[#EAD6BE] font-sans tabular-nums font-bold text-xs">
                         {c.code}
                       </span>
                       <span className="block text-[11px] font-semibold text-slate-500 md:mt-1">
@@ -531,7 +531,7 @@ export default function MahasiswaDashboard() {
                     {/* Nama Mata Kuliah & Dosen */}
                     <div className="md:col-span-5">
                       <div className="flex items-center flex-wrap gap-2">
-                        <h3 className="text-sm font-extrabold text-[#0F2942]">{c.name}</h3>
+                        <h3 className="text-sm font-extrabold text-[#2C1A0E]">{c.name}</h3>
                         {!isEnrolled && (
                           <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">
                             Tidak Mengontrak
@@ -553,7 +553,7 @@ export default function MahasiswaDashboard() {
                               {cHadir} Hadir
                             </span>
                             {cIzin > 0 && (
-                              <span className="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-semibold text-[11px]">
+                              <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold text-[11px]">
                                 {cIzin} Izin
                               </span>
                             )}
@@ -579,7 +579,7 @@ export default function MahasiswaDashboard() {
 
                     {/* Tombol Aksi Expand */}
                     <div className="md:col-span-1 flex justify-end">
-                      <div className="w-8 h-8 rounded-lg bg-[#EBF5FF] text-[#1D70B8] flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-lg bg-[#FDF3E6] text-[#9A5B13] flex items-center justify-center">
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                       </div>
                     </div>
@@ -587,9 +587,9 @@ export default function MahasiswaDashboard() {
 
                   {/* Expanded Meeting Sessions Breakdown */}
                   {isExpanded && (
-                    <div className="px-5 pb-5 pt-3 bg-[#F4F7FA] border-t border-slate-200/70 animate-in fade-in duration-150">
+                    <div className="px-5 pb-5 pt-3 bg-[#FAF7F3] border-t border-slate-200/70 animate-in fade-in duration-150">
                       <div className="flex items-center justify-between mb-3 text-xs">
-                        <span className="font-extrabold text-[#0F2942] uppercase tracking-wider text-[11px]">
+                        <span className="font-extrabold text-[#2C1A0E] uppercase tracking-wider text-[11px]">
                           Rincian Pertemuan & Status Kehadiran
                         </span>
                         {c.driveLink && (
@@ -597,7 +597,7 @@ export default function MahasiswaDashboard() {
                             href={c.driveLink}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-[#1D70B8] hover:underline flex items-center space-x-1 font-bold"
+                            className="text-[#9A5B13] hover:underline flex items-center space-x-1 font-bold"
                           >
                             <span>Buka Drive Materi</span>
                             <ExternalLink className="w-3 h-3" />
@@ -622,10 +622,10 @@ export default function MahasiswaDashboard() {
                               >
                                 <div>
                                   <div className="flex items-center space-x-2">
-                                    <span className="font-extrabold text-[#0F2942]">
+                                    <span className="font-extrabold text-[#2C1A0E]">
                                       Pertemuan Ke-{sess.meetingNumber}
                                     </span>
-                                    <span className="text-[#E11D48] font-mono text-[11px] font-semibold">
+                                    <span className="text-[#E11D48] font-sans tabular-nums text-[11px] font-semibold">
                                       ({sess.date} • {sess.startTime} WIB)
                                     </span>
                                   </div>
@@ -658,9 +658,9 @@ export default function MahasiswaDashboard() {
 
       {/* Change PIN Modal */}
       {showPinModal && (
-        <div className="fixed inset-0 z-50 bg-[#0F2942]/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#2C1A0E]/55 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
-            <h3 className="text-base font-extrabold text-[#0F2942] mb-1">Ganti PIN Keamanan</h3>
+            <h3 className="text-base font-extrabold text-[#2C1A0E] mb-1">Ganti PIN Keamanan</h3>
             <p className="text-xs text-slate-500 mb-4">
               Perbarui 6-digit PIN keamanan untuk akun {student?.name}.
             </p>
@@ -686,7 +686,7 @@ export default function MahasiswaDashboard() {
                     maxLength={6}
                     value={oldPin}
                     onChange={(e) => setOldPin(e.target.value.replace(/\D/g, ''))}
-                    className="w-full px-3 py-2 text-center font-mono tracking-widest rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1D70B8]"
+                    className="w-full px-3 py-2 text-center font-sans tabular-nums tracking-widest rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#9A5B13]"
                     required
                   />
                 </div>
@@ -700,7 +700,7 @@ export default function MahasiswaDashboard() {
                   value={newPin}
                   onChange={(e) => setNewPin(e.target.value.replace(/\D/g, ''))}
                   placeholder="Contoh: 654321"
-                  className="w-full px-3 py-2 text-center font-mono tracking-widest rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1D70B8]"
+                  className="w-full px-3 py-2 text-center font-sans tabular-nums tracking-widest rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#9A5B13]"
                   required
                 />
               </div>

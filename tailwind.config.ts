@@ -11,34 +11,34 @@ const config: Config = {
     extend: {
       colors: {
         sscasn: {
-          primary: "#1D70B8",    // Biru utama tombol & highlight SSCASN
-          hover: "#155A96",      // Biru hover tombol
-          dark: "#0B3B66",       // Biru tua hero banner & header teks
-          navy: "#0F2942",       // Teks judul utama
-          soft: "#EBF5FF",       // Latar badge / pill aktif lembut
-          border: "#D0E4F7",     // Garis tepi kartu & badge biru muda
-          surface: "#F4F7FA",    // Latar belakang halaman abu-abu kebiruan bersih
+          primary: "#9A5B13",    // Coklat karamel-amber utama tombol & highlight
+          hover: "#7A460C",      // Coklat tua hover tombol
+          dark: "#5C320E",       // Coklat mahoni banner & aksen gelap
+          navy: "#2C1A0E",       // Espresso gelap untuk teks judul utama
+          soft: "#FDF3E6",       // Latar badge / pill aktif krem hangat
+          border: "#EAD6BE",     // Garis tepi kartu & badge pasir hangat
+          surface: "#FAF7F3",    // Latar belakang halaman gading hangat bersih
           card: "#FFFFFF",       // Putih bersih untuk card
           danger: "#E11D48",     // Merah aksen tanggal jadwal & tombol hapus
           dangerSoft: "#FFF1F2", // Latar lembut tombol hapus
         },
-        // Alias kompatibilitas agar halaman lama tetap jalan mulus saat transisi
+        // Alias kompatibilitas agar halaman lama tetap konsisten dengan tema coklat hangat
         uin: {
-          primary: "#1D70B8",
-          50: "#F4F7FA",
-          100: "#EBF5FF",
-          200: "#D0E4F7",
-          300: "#93C5FD",
-          400: "#38BDF8",
-          500: "#1D70B8",
-          600: "#155A96",
-          700: "#0F4C81",
-          800: "#0B3B66",
-          900: "#0F2942",
-          950: "#081A2C",
-          accent: "#0284C7",
-          cream: "#F8FAFC",
-          sand: "#F1F5F9",
+          primary: "#9A5B13",
+          50: "#FAF7F3",
+          100: "#FDF3E6",
+          200: "#EAD6BE",
+          300: "#DFB883",
+          400: "#C98A32",
+          500: "#9A5B13",
+          600: "#7A460C",
+          700: "#63380C",
+          800: "#5C320E",
+          900: "#2C1A0E",
+          950: "#1D1008",
+          accent: "#B87324",
+          cream: "#FAF7F3",
+          sand: "#F3ECE3",
           card: "#FFFFFF",
         },
       },
@@ -47,8 +47,8 @@ const config: Config = {
         serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       boxShadow: {
-        "sscasn-card": "0 4px 20px -2px rgba(15, 41, 66, 0.05), 0 1px 3px 0 rgba(15, 41, 66, 0.03)",
-        "sscasn-pill": "0 2px 10px -1px rgba(29, 112, 184, 0.14)",
+        "sscasn-card": "0 4px 20px -2px rgba(44, 26, 14, 0.055), 0 1px 3px 0 rgba(44, 26, 14, 0.03)",
+        "sscasn-pill": "0 2px 10px -1px rgba(154, 91, 19, 0.16)",
       },
       keyframes: {
         "fade-up": {

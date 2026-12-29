@@ -50,12 +50,12 @@ export default function CourseTileIcon({
 
   return (
     <div className="relative inline-flex items-center justify-center">
-      {/* Clean Soft-Blue Icon Box ala SSCASN */}
+      {/* Clean Warm-Amber Icon Box */}
       <div
         className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center transition-all duration-200 group-hover:scale-105 ${
           isHighlighted
-            ? 'bg-[#1D70B8] text-white border border-[#155A96] shadow-[0_6px_14px_-3px_rgba(29,112,184,0.38)]'
-            : 'bg-[#EBF5FF] text-[#1D70B8] border border-[#D0E4F7] group-hover:bg-[#1D70B8] group-hover:text-white group-hover:border-[#1D70B8]'
+            ? 'bg-[#9A5B13] text-white border border-[#7A460C] shadow-[0_6px_14px_-3px_rgba(154,91,19,0.38)]'
+            : 'bg-[#FDF3E6] text-[#9A5B13] border border-[#EAD6BE] group-hover:bg-[#9A5B13] group-hover:text-white group-hover:border-[#9A5B13]'
         }`}
       >
         <Icon className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2]" aria-hidden="true" />

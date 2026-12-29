@@ -42,7 +42,7 @@ export default function ErrorBoundary({
         </div>
 
         {error?.message && (
-          <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 text-[11px] text-stone-500 font-mono text-left overflow-x-auto max-h-24">
+          <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 text-[11px] text-stone-500 font-sans tabular-nums text-left overflow-x-auto max-h-24">
             {error.message}
           </div>
         )}

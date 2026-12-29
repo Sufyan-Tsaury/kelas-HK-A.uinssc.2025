@@ -104,7 +104,7 @@ export default function AttendanceSheetPrint({
     <div
       id="printable-attendance-sheet-wrapper"
       data-lenis-prevent
-      className="fixed inset-0 z-50 bg-[#0F2942]/60 backdrop-blur-xs overflow-y-auto p-4 sm:p-6 flex justify-center items-start print:static print:p-0 print:m-0 print:bg-white print:overflow-visible print:w-full print:h-auto print:block"
+      className="fixed inset-0 z-50 bg-[#2C1A0E]/60 backdrop-blur-xs overflow-y-auto p-4 sm:p-6 flex justify-center items-start print:static print:p-0 print:m-0 print:bg-white print:overflow-visible print:w-full print:h-auto print:block"
     >
       {/* Strict inline print stylesheet to guarantee desktop portrait orientation */}
       <style
@@ -132,33 +132,33 @@ export default function AttendanceSheetPrint({
         className="bg-white text-slate-900 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200 my-6 print:m-0 print:p-0 print:w-[186mm] print:max-w-[186mm] print:shadow-none print:border-none print:rounded-none print:overflow-visible"
       >
         {/* Action Header - Hidden when printing */}
-        <div className="no-print bg-[#F4F7FA] p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div className="no-print bg-[#FAF7F3] p-4 border-b border-[#E8DDD1] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center space-x-2.5">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#0F2942]">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#2C1A0E]">
               Pratinjau Cetak Daftar Hadir
             </span>
-            <span className="text-[11px] px-2.5 py-1 rounded-lg bg-[#EBF5FF] text-[#1D70B8] font-bold border border-[#D0E4F7]">
+            <span className="text-[11px] px-2.5 py-1 rounded-lg bg-[#FDF3E6] text-[#9A5B13] font-bold border border-[#EAD6BE]">
               Siap Cetak / Simpan PDF
             </span>
           </div>
           <div className="flex items-center space-x-2">
             <button
               onClick={handleCsvDownload}
-              className="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:border-slate-400 text-xs font-bold shadow-2xs transition-colors"
+              className="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#DFCBB5] text-stone-700 hover:bg-[#FAF5EE] hover:border-[#C9A882] text-xs font-bold shadow-2xs transition-colors"
             >
-              <Download className="w-3.5 h-3.5 text-[#1D70B8]" />
+              <Download className="w-3.5 h-3.5 text-[#9A5B13]" />
               <span>Unduh Excel (CSV)</span>
             </button>
             <button
               onClick={handlePrint}
-              className="flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-[#1D70B8] hover:bg-[#155996] text-white text-xs font-bold shadow-sm transition-all active:scale-95"
+              className="flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-[#9A5B13] hover:bg-[#7A460C] text-white text-xs font-bold shadow-sm transition-all active:scale-95"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Cetak / Simpan PDF</span>
             </button>
             <button
               onClick={onClose}
-              className="p-2 text-slate-400 hover:text-[#0F2942] hover:bg-slate-200/70 rounded-xl transition-colors ml-1"
+              className="p-2 text-stone-400 hover:text-[#2C1A0E] hover:bg-[#EDE3D6] rounded-xl transition-colors ml-1"
               title="Tutup Pratinjau"
             >
               <X className="w-4 h-4" />
@@ -215,7 +215,7 @@ export default function AttendanceSheetPrint({
             <thead>
               <tr className="bg-slate-100 print:bg-slate-200/80 text-slate-900">
                 <th className="border border-slate-600 px-2 py-1.5 text-center w-10">No</th>
-                <th className="border border-slate-600 px-2 py-1.5 text-center w-32 font-mono">NIM</th>
+                <th className="border border-slate-600 px-2 py-1.5 text-center w-32 font-sans tabular-nums">NIM</th>
                 <th className="border border-slate-600 px-2.5 py-1.5">Nama Mahasiswa</th>
                 <th className="border border-slate-600 px-2 py-1.5 text-center w-12">L/P</th>
                 <th className="border border-slate-600 px-2 py-1.5 text-center w-32">Status</th>
@@ -232,7 +232,7 @@ export default function AttendanceSheetPrint({
                     className={index % 2 === 0 ? 'bg-white' : 'bg-slate-50/40 print:bg-transparent'}
                   >
                     <td className="border border-slate-400 px-2 py-1 text-center text-slate-700">{index + 1}</td>
-                    <td className="border border-slate-400 px-2 py-1 text-center font-mono text-slate-800">{st.nim}</td>
+                    <td className="border border-slate-400 px-2 py-1 text-center font-sans tabular-nums text-slate-800">{st.nim}</td>
                     <td className="border border-slate-400 px-2.5 py-1 font-semibold text-slate-900">{st.name}</td>
                     <td className="border border-slate-400 px-2 py-1 text-center text-slate-700">{st.gender}</td>
                     <td className="border border-slate-400 px-2 py-1 text-center font-bold">

@@ -10,7 +10,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: baseUrl + '/library',
+      url: baseUrl + '/portal',
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.95,
+    },
+    {
+      url: baseUrl + '/pengumuman',
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.9,

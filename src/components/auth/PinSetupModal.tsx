@@ -40,23 +40,23 @@ export default function PinSetupModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0F2942]/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-[#2C1A0E]/55 backdrop-blur-xs flex items-center justify-center p-4">
       <div
         data-lenis-prevent
-        className="bg-white rounded-[24px] max-w-md w-full overflow-hidden shadow-[0_20px_50px_rgba(15,41,66,0.22)] border border-slate-200/80 animate-in fade-in zoom-in-95 duration-150"
+        className="bg-white rounded-[24px] max-w-md w-full overflow-hidden shadow-[0_20px_50px_rgba(44,26,14,0.24)] border border-[#E8DDD1] animate-in fade-in zoom-in-95 duration-150"
       >
-        {/* Header Biru Selaras Tema Utama */}
+        {/* Header Coklat Selaras Tema Utama */}
         <div className="sscasn-hero-bg px-6 py-7 text-white text-center relative overflow-hidden">
           <div className="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center mx-auto mb-3 shadow-2xs">
-            <Lock className="w-5 h-5 text-sky-100" />
+            <Lock className="w-5 h-5 text-amber-100" />
           </div>
           <h3 className="font-display text-lg font-extrabold tracking-tight text-white">
             Aktivasi PIN Keamanan
           </h3>
-          <p className="text-xs text-sky-100/90 mt-1">
+          <p className="text-xs text-amber-100/90 mt-1">
             Selamat datang, <strong className="text-white font-bold">{studentName}</strong>
           </p>
-          <span className="inline-block mt-2 px-3 py-0.5 rounded-full bg-white/10 border border-white/20 font-mono text-[11px] font-bold text-sky-100">
+          <span className="inline-block mt-2 px-3 py-0.5 rounded-full bg-white/10 border border-white/20 font-sans tabular-nums text-[11px] font-bold text-amber-100">
             NIM: {nim}
           </span>
         </div>
@@ -71,7 +71,7 @@ export default function PinSetupModal({
           )}
 
           <div>
-            <label className="block text-xs font-bold text-[#0F2942] mb-1.5">
+            <label className="block text-xs font-bold text-[#2C1A0E] mb-1.5">
               Buat 6-Digit PIN Baru
             </label>
             <div className="relative">
@@ -85,7 +85,7 @@ export default function PinSetupModal({
                   setNewPin(e.target.value.replace(/\D/g, '').slice(0, 6));
                   if (errorMsg) setErrorMsg(null);
                 }}
-                className="w-full px-4 py-2.5 pr-11 text-sm font-mono font-bold tracking-[0.25em] text-center rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1D70B8]/25 focus:border-[#1D70B8] bg-[#F4F7FA] focus:bg-white text-[#0F2942] placeholder:tracking-normal placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 transition-colors"
+                className="w-full px-4 py-2.5 pr-11 text-sm font-sans tabular-nums font-bold tracking-[0.25em] text-center rounded-2xl border border-[#E8DDD1] focus:outline-none focus:ring-2 focus:ring-[#9A5B13]/25 focus:border-[#9A5B13] bg-[#FAF7F3] focus:bg-white text-[#2C1A0E] placeholder:tracking-normal placeholder:font-sans placeholder:font-normal placeholder:text-stone-400 transition-colors"
                 autoFocus
                 required
               />
@@ -94,7 +94,7 @@ export default function PinSetupModal({
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => setShowNewPin(!showNewPin)}
                 aria-label={showNewPin ? 'Sembunyikan PIN' : 'Tampilkan PIN'}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1D70B8] p-1.5 rounded-full transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#9A5B13] p-1.5 rounded-full transition-colors"
               >
                 {showNewPin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -102,7 +102,7 @@ export default function PinSetupModal({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#0F2942] mb-1.5">
+            <label className="block text-xs font-bold text-[#2C1A0E] mb-1.5">
               Konfirmasi 6-Digit PIN
             </label>
             <div className="relative">
@@ -116,7 +116,7 @@ export default function PinSetupModal({
                   setConfirmPin(e.target.value.replace(/\D/g, '').slice(0, 6));
                   if (errorMsg) setErrorMsg(null);
                 }}
-                className="w-full px-4 py-2.5 pr-11 text-sm font-mono font-bold tracking-[0.25em] text-center rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1D70B8]/25 focus:border-[#1D70B8] bg-[#F4F7FA] focus:bg-white text-[#0F2942] placeholder:tracking-normal placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 transition-colors"
+                className="w-full px-4 py-2.5 pr-11 text-sm font-sans tabular-nums font-bold tracking-[0.25em] text-center rounded-2xl border border-[#E8DDD1] focus:outline-none focus:ring-2 focus:ring-[#9A5B13]/25 focus:border-[#9A5B13] bg-[#FAF7F3] focus:bg-white text-[#2C1A0E] placeholder:tracking-normal placeholder:font-sans placeholder:font-normal placeholder:text-stone-400 transition-colors"
                 required
               />
               <button
@@ -124,7 +124,7 @@ export default function PinSetupModal({
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => setShowConfirmPin(!showConfirmPin)}
                 aria-label={showConfirmPin ? 'Sembunyikan Konfirmasi PIN' : 'Tampilkan Konfirmasi PIN'}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1D70B8] p-1.5 rounded-full transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#9A5B13] p-1.5 rounded-full transition-colors"
               >
                 {showConfirmPin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -135,7 +135,7 @@ export default function PinSetupModal({
             <button
               type="button"
               onClick={onCancel}
-              className="w-1/3 py-2.5 rounded-full bg-white hover:bg-[#F4F7FA] text-slate-700 border border-slate-200 text-xs font-bold transition-colors"
+              className="w-1/3 py-2.5 rounded-full bg-white hover:bg-[#FAF7F3] text-stone-700 border border-[#E8DDD1] text-xs font-bold transition-colors"
             >
               Batal
             </button>

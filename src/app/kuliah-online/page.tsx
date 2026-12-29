@@ -190,7 +190,7 @@ export default function KuliahOnlineIndexPage() {
               <span className="text-[11px] text-amber-100/80">Otomatis dosen tanpa login</span>
             </div>
             <div className="bg-black/25 backdrop-blur-xs p-3 rounded-2xl border border-white/10">
-              <span className="text-sky-300 font-bold block mb-0.5">🔒 Akses Terproteksi</span>
+              <span className="text-amber-300 font-bold block mb-0.5">🔒 Akses Terproteksi</span>
               <span className="text-[11px] text-amber-100/80">Hanya mahasiswa login & dosen</span>
             </div>
             <div className="bg-black/25 backdrop-blur-xs p-3 rounded-2xl border border-white/10">
@@ -253,7 +253,7 @@ export default function KuliahOnlineIndexPage() {
                       <IconComponent className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="font-mono text-[11px] font-bold text-stone-600 bg-stone-100 px-2 py-0.5 rounded border border-stone-200">
+                      <span className="font-sans tabular-nums text-[11px] font-bold text-stone-600 bg-stone-100 px-2 py-0.5 rounded border border-stone-200">
                         {c.code}
                       </span>
                       <span className="text-[10px] text-stone-400 ml-1.5 font-medium">
@@ -532,7 +532,7 @@ export default function KuliahOnlineIndexPage() {
                   value={quickMeetingUrl}
                   onChange={(e) => setQuickMeetingUrl(e.target.value)}
                   placeholder="https://meet.google.com/... atau https://zoom.us/..."
-                  className="w-full px-3.5 py-2 text-xs font-mono rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#8c4e24]/30 focus:border-[#8c4e24]"
+                  className="w-full px-3.5 py-2 text-xs font-sans tabular-nums rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#8c4e24]/30 focus:border-[#8c4e24]"
                 />
                 <p className="text-[10px] text-stone-400 mt-1">
                   Kosongkan jika perkuliahan selesai agar tombol mahasiswa kembali abu-abu.

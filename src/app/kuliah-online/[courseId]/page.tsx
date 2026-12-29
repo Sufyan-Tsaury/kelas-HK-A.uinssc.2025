@@ -144,7 +144,7 @@ function CourseMeetingGatewayContent() {
         {/* Navigation Bar */}
         <div className="flex items-center justify-between text-xs text-stone-400 pb-2 border-b border-white/5">
           <Link
-            href="/"
+            href="/portal"
             className="hover:text-amber-300 transition-colors flex items-center space-x-1.5 group"
           >
             <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
@@ -160,7 +160,7 @@ function CourseMeetingGatewayContent() {
 
         {/* Top Badges */}
         <div className="flex flex-wrap items-center justify-center gap-2">
-          <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-amber-300 border border-white/15">
+          <span className="font-sans tabular-nums text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-amber-300 border border-white/15">
             {course.code}
           </span>
           <span className="text-xs px-3 py-1 rounded-full bg-amber-500/15 text-amber-200 border border-amber-500/30 font-semibold">
@@ -239,7 +239,7 @@ function CourseMeetingGatewayContent() {
                 value={editUrl}
                 onChange={(e) => setEditUrl(e.target.value)}
                 placeholder="https://meet.google.com/abc-defg-hij atau https://zoom.us/j/..."
-                className="w-full px-4 py-2.5 rounded-xl bg-stone-900 border border-stone-700 text-white placeholder-stone-500 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono"
+                className="w-full px-4 py-2.5 rounded-xl bg-stone-900 border border-stone-700 text-white placeholder-stone-500 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 font-sans tabular-nums"
               />
 
               <div className="flex items-center justify-between gap-2 pt-1">

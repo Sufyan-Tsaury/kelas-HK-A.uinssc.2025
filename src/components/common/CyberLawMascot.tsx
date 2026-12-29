@@ -147,26 +147,26 @@ export default function CyberLawMascot({
         aria-label="Maskot Robot Siber HK A 2025"
       >
         <defs>
-          {/* Gradasi Tubuh Putih-Biru Halus */}
+          {/* Gradasi Tubuh Putih-Krem Hangat Halus */}
           <linearGradient id="hkaBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="70%" stopColor="#F1F6FC" />
-            <stop offset="100%" stopColor="#DCE8F8" />
+            <stop offset="70%" stopColor="#FAF3EA" />
+            <stop offset="100%" stopColor="#EDD8BF" />
           </linearGradient>
 
-          {/* Gradasi Bingkai Biru Royal */}
+          {/* Gradasi Bingkai Coklat Karamel-Mahoni */}
           <linearGradient id="hkaRoyalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#2B7CE9" />
-            <stop offset="100%" stopColor="#0B3B66" />
+            <stop offset="0%" stopColor="#B87324" />
+            <stop offset="100%" stopColor="#5C320E" />
           </linearGradient>
 
-          {/* Gradasi Layar Wajah Navy Gelap */}
+          {/* Gradasi Layar Wajah Espresso Gelap */}
           <linearGradient id="hkaScreenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#071E36" />
-            <stop offset="100%" stopColor="#0F2942" />
+            <stop offset="0%" stopColor="#1B0F08" />
+            <stop offset="100%" stopColor="#2C1A0E" />
           </linearGradient>
 
-          {/* Efek Cahaya Mata Siber */}
+          {/* Efek Cahaya Mata Emas Siber */}
           <filter id="cyberGlow" x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="2.8" result="blur" />
             <feMerge>
@@ -182,7 +182,7 @@ export default function CyberLawMascot({
           cy="218"
           rx="48"
           ry="8"
-          fill="#0F2942"
+          fill="#2C1A0E"
           className="mascot-floor-shadow"
         />
 
@@ -196,7 +196,7 @@ export default function CyberLawMascot({
               y1="0"
               x2="14"
               y2="-18"
-              stroke="#1D70B8"
+              stroke="#9A5B13"
               strokeWidth="3.5"
               strokeLinecap="round"
             />
@@ -205,7 +205,7 @@ export default function CyberLawMascot({
               cx="16"
               cy="-20"
               r="5.5"
-              fill="#38BDF8"
+              fill="#F3CE84"
               filter="url(#cyberGlow)"
             />
             <circle cx="14.5" cy="-21.5" r="1.8" fill="#FFFFFF" />
@@ -213,13 +213,13 @@ export default function CyberLawMascot({
             {/* Papan Toga Mini */}
             <polygon
               points="-24,4 0,-4 24,4 0,12"
-              fill="#0F2942"
-              stroke="#1D70B8"
+              fill="#2C1A0E"
+              stroke="#9A5B13"
               strokeWidth="1.5"
             />
             <path
               d="M-13,7 L-13,14 C-13,17 13,17 13,14 L13,7"
-              fill="#0B3B66"
+              fill="#5C320E"
             />
             {/* Rumbai Emas Toga */}
             <path
@@ -240,8 +240,8 @@ export default function CyberLawMascot({
             />
             <path
               d="M-4,12 C-16,12 -22,20 -16,26 C-11,30 -3,24 0,18 Z"
-              fill="#38BDF8"
-              opacity="0.85"
+              fill="#E5B567"
+              opacity="0.88"
             />
           </g>
 
@@ -253,8 +253,8 @@ export default function CyberLawMascot({
             />
             <path
               d="M4,12 C16,12 22,20 16,26 C11,30 3,24 0,18 Z"
-              fill="#38BDF8"
-              opacity="0.85"
+              fill="#E5B567"
+              opacity="0.88"
             />
           </g>
 
@@ -266,7 +266,7 @@ export default function CyberLawMascot({
               y1="176"
               x2="86"
               y2="192"
-              stroke="#94A3B8"
+              stroke="#A89382"
               strokeWidth="4"
               strokeLinecap="round"
             />
@@ -276,7 +276,7 @@ export default function CyberLawMascot({
               rx="12"
               ry="7"
               fill="url(#hkaRoyalGrad)"
-              stroke="#E2E8F0"
+              stroke="#EAD6BE"
               strokeWidth="2"
             />
 
@@ -286,7 +286,7 @@ export default function CyberLawMascot({
               y1="176"
               x2="154"
               y2="192"
-              stroke="#94A3B8"
+              stroke="#A89382"
               strokeWidth="4"
               strokeLinecap="round"
             />
@@ -296,7 +296,7 @@ export default function CyberLawMascot({
               rx="12"
               ry="7"
               fill="url(#hkaRoyalGrad)"
-              stroke="#E2E8F0"
+              stroke="#EAD6BE"
               strokeWidth="2"
             />
           </g>
@@ -307,15 +307,15 @@ export default function CyberLawMascot({
             cy="122"
             r="64"
             fill="url(#hkaBodyGrad)"
-            stroke="#CBD5E1"
+            stroke="#DFCBB5"
             strokeWidth="2.5"
           />
 
-          {/* Ring Aksen Biru di Sekeliling Helm */}
+          {/* Ring Aksen Coklat di Sekeliling Helm */}
           <path
             d="M66,94 A60,60 0 0,1 174,94"
             fill="none"
-            stroke="#1D70B8"
+            stroke="#9A5B13"
             strokeWidth="4"
             strokeLinecap="round"
           />
@@ -328,7 +328,7 @@ export default function CyberLawMascot({
             height="66"
             rx="33"
             fill="url(#hkaScreenGrad)"
-            stroke="#1D70B8"
+            stroke="#9A5B13"
             strokeWidth="3.5"
           />
 
@@ -336,7 +336,7 @@ export default function CyberLawMascot({
           <path
             d="M88,96 Q120,91 152,96"
             fill="none"
-            stroke="#38BDF8"
+            stroke="#F3CE84"
             strokeWidth="2"
             strokeLinecap="round"
             opacity="0.35"
@@ -349,14 +349,14 @@ export default function CyberLawMascot({
               cy="0"
               r="11"
               fill="#FFFFFF"
-              stroke="#1D70B8"
+              stroke="#9A5B13"
               strokeWidth="2.5"
             />
             {/* Ikon Neraca Minimalis */}
-            <line x1="0" y1="-5" x2="0" y2="5" stroke="#0F2942" strokeWidth="1.6" strokeLinecap="round" />
-            <line x1="-5" y1="-3" x2="5" y2="-3" stroke="#1D70B8" strokeWidth="1.6" strokeLinecap="round" />
-            <circle cx="-5" cy="1" r="1.8" fill="#38BDF8" />
-            <circle cx="5" cy="1" r="1.8" fill="#38BDF8" />
+            <line x1="0" y1="-5" x2="0" y2="5" stroke="#2C1A0E" strokeWidth="1.6" strokeLinecap="round" />
+            <line x1="-5" y1="-3" x2="5" y2="-3" stroke="#9A5B13" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="-5" cy="1" r="1.8" fill="#E5B567" />
+            <circle cx="5" cy="1" r="1.8" fill="#E5B567" />
           </g>
 
           {/* GRUP WAJAH (MATA & MULUT) */}
@@ -367,7 +367,7 @@ export default function CyberLawMascot({
                 /* Mata Tersenyum Bahagia (^ ^) */
                 <g
                   fill="none"
-                  stroke="#38BDF8"
+                  stroke="#F3CE84"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                   filter="url(#cyberGlow)"
@@ -395,7 +395,7 @@ export default function CyberLawMascot({
                     cx="100"
                     cy="116"
                     r="8.5"
-                    fill="#38BDF8"
+                    fill="#F3CE84"
                     filter="url(#cyberGlow)"
                   />
                   <circle cx="97.5" cy="113.5" r="2.8" fill="#FFFFFF" />
@@ -405,7 +405,7 @@ export default function CyberLawMascot({
                     cx="140"
                     cy="116"
                     r="8.5"
-                    fill="#38BDF8"
+                    fill="#F3CE84"
                     filter="url(#cyberGlow)"
                   />
                   <circle cx="137.5" cy="113.5" r="2.8" fill="#FFFFFF" />
@@ -426,7 +426,7 @@ export default function CyberLawMascot({
               <path
                 d="M112,133 Q120,140 128,133"
                 fill="none"
-                stroke="#38BDF8"
+                stroke="#F3CE84"
                 strokeWidth="2.8"
                 strokeLinecap="round"
                 filter="url(#cyberGlow)"
@@ -452,7 +452,7 @@ export default function CyberLawMascot({
               height="28"
               rx="12"
               fill="#FFFFFF"
-              stroke="#1D70B8"
+              stroke="#9A5B13"
               strokeWidth="2.5"
             />
             <line
@@ -460,7 +460,7 @@ export default function CyberLawMascot({
               y1="145"
               x2="81"
               y2="145"
-              stroke="#93C5FD"
+              stroke="#DFB883"
               strokeWidth="2"
               strokeLinecap="round"
             />
@@ -485,7 +485,7 @@ export default function CyberLawMascot({
               height="28"
               rx="12"
               fill="#FFFFFF"
-              stroke="#1D70B8"
+              stroke="#9A5B13"
               strokeWidth="2.5"
             />
             <line
@@ -493,7 +493,7 @@ export default function CyberLawMascot({
               y1="145"
               x2="169"
               y2="145"
-              stroke="#93C5FD"
+              stroke="#DFB883"
               strokeWidth="2"
               strokeLinecap="round"
             />
