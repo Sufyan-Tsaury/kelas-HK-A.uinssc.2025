@@ -2,6 +2,7 @@ export type BankMateriCategory =
   | 'Hukum Bisnis Islam'
   | 'Hukum Perdata'
   | 'Hukum Agraria'
+  | 'Hukum Pidana'
   | 'Hukum Keluarga';
 
 export interface VideoChapter {
@@ -626,6 +627,172 @@ export const BANK_MATERI_EPISODES: BankMateriEpisode[] = [
       'Peraturan Pemerintah Nomor 27 Tahun 2014 jo. Peraturan Pemerintah Nomor 28 Tahun 2020 tentang Pengelolaan Barang Milik Negara/Daerah.',
       'Undang-Undang Nomor 41 Tahun 2004 tentang Wakaf, Pasal 40 dan Pasal 41.',
       'Naskah Episode 3 Hukum Agraria — Hukum Keluarga Kelas A 2025 UINSSC.',
+    ],
+  },
+  {
+    id: 'ep-4',
+    slug: 'ep-4-tabrak-lari-pasal-312-uu-llaj',
+    episodeNumber: 4,
+    series: 'Pojok Fasya · Kajian Hukum Pidana HK A',
+    category: 'Hukum Pidana',
+    courseName: 'Hukum Pidana',
+    title: 'Tabrak Lari Depan Gerbang Pasca: Ancaman Penjara & Denda Menurut UU LLAJ',
+    subtitle: 'Bedah tindak pidana tabrak lari dari Pasal 231, Pasal 312, hingga Pasal 310 UU No. 22 Tahun 2009 serta pengecualian keadaan darurat.',
+    location: 'Gerbang Pascasarjana & Warung Ayam Bumbu Hitam, Jl. Perjuangan',
+    duration: '01:39',
+    readingTime: '4 menit baca',
+    publishedAt: '1 Januari 2027',
+    video: {
+      provider: 'youtube',
+      // Tautan YouTube Episode 4 — Hukum Pidana (Tabrak Lari · Mudabir Rehan)
+      youtubeUrlOrId: 'https://youtube.com/shorts/qwZSSkeR9IE',
+      aspect: '9:16',
+      posterUrl: '/images/bank-materi/ep4-poster.jpg',
+      secondaryVisualUrl: '/images/bank-materi/ep4-scene.jpg',
+      secondaryCaption: 'Visual malam Jl. Perjuangan di depan Gerbang Pascasarjana & Warung Ayam Bumbu Hitam',
+      chapters: [
+        {
+          time: '00:00',
+          seconds: 0,
+          label: 'Tengah Malam di Gerbang Pasca & Warung Ayam Hitam',
+          description: 'Mudabir Rehan keluar dari Ma\'had Al-Jami\'ah membeli ayam bumbu hitam di seberang Jl. Perjuangan.',
+        },
+        {
+          time: '00:14',
+          seconds: 14,
+          label: 'Insiden Tabrak Lari Mobil Putih',
+          description: 'Mobil putih ngebut menabrak saat menyeberang lalu tancap gas meninggalkan lokasi.',
+        },
+        {
+          time: '00:23',
+          seconds: 23,
+          label: 'Plot Twist Animasi vs Realitas Hukum',
+          description: 'Meski di animasi Rehan kuat karena "nu teuas", di dunia nyata tabrak lari adalah pidana serius.',
+        },
+        {
+          time: '00:39',
+          seconds: 39,
+          label: 'Pasal 231 & Pasal 312 UU LLAJ',
+          description: 'Empat kewajiban wajib pengemudi dan pidana khusus tabrak lari (maks. 3 tahun / Rp75 juta).',
+        },
+        {
+          time: '01:05',
+          seconds: 65,
+          label: 'Pasal 310 UU LLAJ (Pidana Kelalaian)',
+          description: 'Ancaman penjara 1 hingga 6 tahun jika kelalaian menyebabkan luka ringan, berat, atau meninggal.',
+        },
+        {
+          time: '01:17',
+          seconds: 77,
+          label: 'Takut Diamuk Massa & Langkah Saksi',
+          description: 'Pengecualian Pasal 231 ayat (2) wajib lapor polisi, serta langkah mencatat plat nomor & CCTV.',
+        },
+      ],
+    },
+    summary:
+      'Tengah malam keluar dari Gerbang Pascasarjana UINSSC untuk membeli ayam bumbu hitam, Mudabir Rehan mengalami tabrak lari oleh mobil putih di Jl. Perjuangan. Di balik bumbu komedi animasinya, studi kasus ini membedah secara tegas sanksi pidana tabrak lari menurut Pasal 231, 312, dan 310 UU No. 22 Tahun 2009 tentang LLAJ.',
+    caseChronology: [
+      'Suatu tengah malam di Ma\'had Al-Jami\'ah UINSSC, Mudabir Rehan (pengurus ma\'had sekaligus mahasiswa Hukum Keluarga) merasa lapar dan berjalan keluar lewat Gerbang Pascasarjana menuju warung Ayam Goreng Bumbu Hitam di seberang Jalan Perjuangan.',
+      'Setelah menerima bungkusan ayam dan hendak menyeberang kembali ke arah gerbang, sebuah mobil hatchback putih melaju kencang dari arah barat, menabrak Rehan, lalu bukannya berhenti menolong justru tancap gas melarikan diri (tabrak lari).',
+      'Dalam balutan humor animasi, Rehan digambarkan tetap selamat tanpa luka dan langsung merapikan pecinya. Namun dalam kenyataan hukum pidana lalu lintas di Indonesia, perbuatan melarikan diri setelah menabrak merupakan tindak pidana tersendiri yang diancam sanksi penjara dan denda berat.',
+    ],
+    legalQuestion:
+      'Apa saja kewajiban hukum pengemudi saat terjadi kecelakaan lalu lintas, apa ancaman pidana khusus bagi pelaku tabrak lari, dan bagaimana hukum mengatur kondisi jika pengemudi takut diamuk massa di lokasi?',
+    legalBasis: [
+      {
+        code: 'Pasal 231 ayat (1) UU No. 22/2009',
+        title: 'Empat Kewajiban Pengemudi Saat Kecelakaan Lalu Lintas',
+        excerpt:
+          'Pengemudi kendaraan bermotor yang terlibat kecelakaan lalu lintas wajib: (a) menghentikan kendaraan yang dikemudikannya; (b) memberikan pertolongan kepada korban; (c) melaporkan kecelakaan kepada Kepolisian Negara Republik Indonesia terdekat; dan (d) memberikan keterangan yang terkait dengan kejadian kecelakaan.',
+        explanation:
+          'Menetapkan standar perilaku hukum wajib di lokasi kejadian. Melanggar salah satu kewajiban ini tanpa alasan patut membuka pintu jeratan pidana tabrak lari.',
+      },
+      {
+        code: 'Pasal 312 UU No. 22/2009',
+        title: 'Tindak Pidana Khusus Tabrak Lari',
+        excerpt:
+          'Setiap orang yang mengemudikan kendaraan bermotor yang terlibat kecelakaan lalu lintas dan dengan sengaja tidak menghentikan kendaraannya, tidak memberikan pertolongan, atau tidak melaporkan kecelakaan kepada Kepolisian terdekat tanpa alasan yang patut dipidana dengan pidana penjara paling lama 3 (tiga) tahun atau denda paling banyak Rp75.000.000,00.',
+        explanation:
+          'Delik khusus atas sikap kabur/lepas tangan. Bahkan jika korban tidak mengalami luka parah, tindakan sengaja melarikan diri tetap dapat dipidana.',
+      },
+      {
+        code: 'Pasal 310 UU No. 22/2009',
+        title: 'Pidana Kelalaian Mengakibatkan Kecelakaan',
+        excerpt:
+          'Pengemudi yang karena kelalaiannya mengakibatkan kecelakaan lalu lintas diancam pidana berjenjang: kerusakan barang maks. 6 bulan/Rp1 juta (ayat 1), luka ringan maks. 1 tahun/Rp2 juta (ayat 2), luka berat maks. 5 tahun/Rp10 juta (ayat 3), hingga korban meninggal dunia maks. 6 tahun penjara dan/atau denda Rp12 juta (ayat 4).',
+        explanation:
+          'Menjerat akibat nyata dari kelalaian berkendara secara kumulatif bersama delik tabrak lari bila pelaku juga melarikan diri.',
+      },
+      {
+        code: 'Pasal 231 ayat (2) UU No. 22/2009',
+        title: 'Pengecualian Keadaan Memaksa (Takut Diamuk Massa)',
+        excerpt:
+          'Pengemudi kendaraan bermotor yang karena keadaan memaksa tidak dapat melaksanakan kewajiban berhenti dan menolong korban di lokasi, tetap wajib segera melaporkan diri kepada Kepolisian Negara Republik Indonesia terdekat.',
+        explanation:
+          'Rasa takut diamuk massa hanya membenarkan pengemudi menyingkir sementara menuju kantor polisi terdekat, bukan pulang ke rumah atau bersembunyi.',
+      },
+    ],
+    analysisSections: [
+      {
+        id: 'mengapa-kabur-tetap-pidana',
+        heading: '1. Mengapa Tindakan Kabur Tetap Dipidana Meski Korban Selamat?',
+        paragraphs: [
+          'Banyak pengendara mengira bahwa selama korban masih bisa berdiri atau tidak mengalami cedera fatal, mereka aman jika langsung tancap gas meninggalkan lokasi. Anggapan tersebut keliru di hadapan Pasal 312 UU LLAJ.',
+          'Fokus Pasal 312 bukan hanya pada tingkat keparahan luka korban, melainkan pada sikap batin kesengajaan pengemudi yang menolak berhenti, menolak menolong, dan tidak melapor ke polisi tanpa alasan yang patut.',
+        ],
+        bullets: [
+          {
+            label: 'Unsur Delik Tabrak Lari (Pasal 312)',
+            detail: 'Sengaja tidak berhenti, tidak memberi pertolongan, atau tidak melapor ke polisi terdekat — ancaman maks. 3 tahun penjara atau denda Rp75 juta.',
+          },
+          {
+            label: 'Akumulasi Kelalaian (Pasal 310)',
+            detail: 'Jika korban mengalami luka ringan (maks. 1 tahun), luka berat (maks. 5 tahun), atau meninggal dunia (maks. 6 tahun), ancaman pidananya jauh lebih berat.',
+          },
+        ],
+      },
+      {
+        id: 'batas-keadaan-memaksa-dan-peran-saksi',
+        heading: '2. Batas "Takut Diamuk Massa" & Langkah Tepat Korban/Saksi',
+        paragraphs: [
+          'UU LLAJ memahami realitas sosial di lapangan saat pengemudi terancam keselamatan jiwanya oleh kerumunan emosi. Karena itu Pasal 231 ayat (2) memberi jalan keluar: pengemudi diperbolehkan meninggalkan TKP menuju kantor kepolisian terdekat untuk menyerahkan diri dan melapor.',
+          'Sebaliknya, jika pengemudi pulang, menyembunyikan kendaraan, atau memperbaiki bemper diam-diam tanpa melapor, dalih "keadaan memaksa" gugur dan pelaku tetap dijerat penuh Pasal 312.',
+        ],
+        callout: {
+          title: 'Catatan Penting bagi Saksi di Jalan',
+          body: 'Saat menyaksikan tabrak lari, hindari aksi main hakim sendiri. Fokus pada tiga hal: menolong/mengamankan korban, mencatat plat nomor serta ciri kendaraan (warna/jenis), dan mengarahkan polisi ke titik CCTV sekitar lokasi.',
+        },
+      },
+    ],
+    practicalChecklist: [
+      {
+        number: '01',
+        title: 'Catat Plat Nomor & Ciri Kendaraan',
+        detail: 'Segera hafalkan atau rekam nomor polisi, warna, dan jenis mobil pelaku sebelum menjauh dari lokasi.',
+      },
+      {
+        number: '02',
+        title: 'Prioritaskan Pertolongan Korban',
+        detail: 'Pindahkan korban ke tepi aman jika memungkinkan dan segera hubungi layanan darurat/ambulans bila ada cedera.',
+      },
+      {
+        number: '03',
+        title: 'Amankan Rekaman CCTV & Saksi',
+        detail: 'Tanyakan kamera CCTV milik warung, toko, atau gerbang kampus di sekitar TKP untuk diserahkan kepada penyidik.',
+      },
+      {
+        number: '04',
+        title: 'Lapor Cepat ke Polisi (110)',
+        detail: 'Segera buat laporan kecelakaan lalu lintas ke unit Laka Lantas Polres terdekat agar pengejaran pelaku cepat dilakukan.',
+      },
+    ],
+    keyTakeaway:
+      'Tabrak lari bukan pelanggaran lalu lintas biasa: berdasarkan Pasal 231 jo. Pasal 312 UU No. 22 Tahun 2009, pengemudi yang sengaja kabur tanpa alasan patut diancam penjara hingga 3 tahun atau denda Rp75 juta, ditambah jeratan Pasal 310 (1–6 tahun) jika menimbulkan luka hingga korban jiwa.',
+    discussionPrompt:
+      'Menurutmu, ancaman penjara maksimal 3 tahun untuk pelaku tabrak lari di Pasal 312 UU LLAJ sudah cukup memberi efek jera, atau seharusnya diperberat lagi?',
+    references: [
+      'Undang-Undang Nomor 22 Tahun 2009 tentang Lalu Lintas dan Angkutan Jalan (UU LLAJ), Pasal 231, Pasal 310, Pasal 311, dan Pasal 312.',
+      'Naskah Diskusi Episode 4 Pojok Fasya — Hukum Keluarga Kelas A 2025 UINSSC.',
     ],
   },
 ];
