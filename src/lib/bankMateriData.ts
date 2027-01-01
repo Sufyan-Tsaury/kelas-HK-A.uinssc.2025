@@ -1,6 +1,7 @@
 export type BankMateriCategory =
   | 'Hukum Bisnis Islam'
   | 'Hukum Perdata'
+  | 'Hukum Agraria'
   | 'Hukum Keluarga';
 
 export interface VideoChapter {
@@ -446,6 +447,185 @@ export const BANK_MATERI_EPISODES: BankMateriEpisode[] = [
       'Kitab Undang-Undang Hukum Perdata (Burgerlijk Wetboek), Pasal 1365 dan Pasal 1368.',
       'PERMA Nomor 2 Tahun 2015 jo. PERMA Nomor 4 Tahun 2019 tentang Tata Cara Penyelesaian Gugatan Sederhana.',
       'Naskah Diskusi Episode 2 Pojok Fasya — Hukum Keluarga Kelas A 2025 UINSSC.',
+    ],
+  },
+  {
+    id: 'ep-3',
+    slug: 'ep-3-status-tanah-kampus-hukum-agraria',
+    episodeNumber: 3,
+    series: 'Keliling Kampus · Kajian Agraria HK A',
+    category: 'Hukum Agraria',
+    courseName: 'Hukum Agraria',
+    title: 'Tanah Kampus yang Kita Injak Ini Punya Siapa? Bedah 4 Status Hak Atas Tanah',
+    subtitle: 'Menyusuri FASYA, FDKI, FEBI, hingga Rektorat untuk membedah perbedaan Hak Pakai BMN, SHM, HGB, Hak Sewa, dan Tanah Wakaf.',
+    location: 'FASYA → FDKI → FEBI → Rektorat UINSSC',
+    duration: '01:37',
+    readingTime: '4 menit baca',
+    publishedAt: '1 Januari 2027',
+    video: {
+      provider: 'youtube',
+      // Tautan YouTube Episode 3 — Hukum Agraria (Keliling 4 Gedung UINSSC)
+      youtubeUrlOrId: 'https://youtube.com/shorts/mFYno97VZ18',
+      aspect: '9:16',
+      posterUrl: '/images/bank-materi/ep3-poster.jpg',
+      secondaryVisualUrl: '/images/bank-materi/ep3-scene.jpg',
+      secondaryCaption: 'Rute 3D kampus UINSSC dari Gedung FASYA menuju Gedung Rektorat',
+      chapters: [
+        {
+          time: '00:00',
+          seconds: 0,
+          label: 'Intro · Jalan dari FASYA',
+          description: 'Pertanyaan pemantik: tanah kampus yang kita injak setiap hari sebenarnya milik siapa?',
+        },
+        {
+          time: '00:14',
+          seconds: 14,
+          label: 'Pos 1 · FASYA (Hak Pakai & BMN)',
+          description: 'Mengapa tanah kampus negeri bukan SHM pribadi dan tidak bisa diperjualbelikan bebas.',
+        },
+        {
+          time: '00:35',
+          seconds: 35,
+          label: 'Pos 2 · FDKI (SHM Warga vs HGB)',
+          description: 'Membandingkan rumah/kosan warga sekitar kampus dengan bangunan komersial milik PT.',
+        },
+        {
+          time: '00:55',
+          seconds: 55,
+          label: 'Pos 3 · FEBI (Hak Sewa / Pemanfaatan BMN)',
+          description: 'Status hukum kantin, koperasi, dan gerai ATM di lingkungan kampus negeri.',
+        },
+        {
+          time: '01:09',
+          seconds: 69,
+          label: 'Pos 4 · Rektorat (Tanah Wakaf vs Aset Negara)',
+          description: 'Larangan menjual, mewariskan, atau menyita tanah wakaf menurut Pasal 40 UU Wakaf.',
+        },
+        {
+          time: '01:23',
+          seconds: 83,
+          label: 'Rekap 4 Gedung · 4 Status Tanah',
+          description: 'Ringkasan Hak Pakai BMN, SHM & HGB, Hak Sewa, dan Tanah Wakaf di depan Rektorat.',
+        },
+      ],
+    },
+    summary:
+      'Setiap hari mahasiswa berjalan kaki dari FASYA melewati FDKI dan FEBI hingga Gedung Rektorat. Namun sebenarnya apa status hukum tanah yang kita injak? Studi kasus ini membedah empat status hak atas tanah di sekitar kampus menurut UUPA No. 5/1960, aturan BMN, dan UU Wakaf.',
+    caseChronology: [
+      'Dalam satu rute jalan kaki harian di lingkungan kampus UIN Siber Syekh Nurjati Cirebon—dimulai dari halaman Fakultas Syariah (FASYA), menyusuri sisi Fakultas Dakwah dan Komunikasi Islam (FDKI) yang berbatasan dengan permukiman warga, melintasi Fakultas Ekonomi dan Bisnis Islam (FEBI), hingga tiba di Gedung Rektorat—mahasiswa sebenarnya melewati empat rezim hukum pertanahan sekaligus.',
+      'Di dalam area kampus negeri terdapat lahan pendidikan milik negara dan ruang usaha seperti kantin atau gerai ATM. Tepat di luar pagar berdiri rumah warga, kosan mahasiswa, hingga ruko komersial. Sementara di sekitar masyarakat juga terdapat masjid dan pesantren yang berdiri di atas tanah wakaf.',
+      'Banyak masyarakat maupun mahasiswa yang menyamaratakan seluruh tanah tersebut sebagai "hak milik" atau mencampuradukkan status aset kampus negeri dengan tanah wakaf. Padahal dalam Hukum Agraria Indonesia, masing-masing memiliki hak, subjek pemegang, jangka waktu, dan batasan peralihan yang sangat berbeda.',
+    ],
+    legalQuestion:
+      'Apa perbedaan status hukum tanah kampus negeri (BMN), rumah warga (SHM), bangunan komersial (HGB), tenant di dalam kampus (Hak Sewa), serta tanah wakaf menurut UUPA dan peraturan perundang-undangan di Indonesia?',
+    legalBasis: [
+      {
+        code: 'Pasal 41 UUPA & PP No. 18/2021',
+        title: 'Hak Pakai Instansi Pemerintah atas Tanah Negara',
+        excerpt:
+          'Instansi pemerintah pusat (termasuk PTKIN di bawah Kementerian Agama) diberikan Hak Pakai atas tanah negara selama tanah tersebut dipergunakan untuk pelaksanaan tugas pemerintahan dan pendidikan, serta dicatat sebagai Barang Milik Negara (BMN).',
+        explanation:
+          'Menjelaskan mengapa lahan kampus negeri tidak berstatus SHM pribadi dan tidak dapat diperjualbelikan atau dialihkan secara bebas tanpa prosedur penghapusan/pemindahtanganan BMN.',
+      },
+      {
+        code: 'Pasal 20 & Pasal 35 UUPA',
+        title: 'Hak Milik (SHM) vs Hak Guna Bangunan (HGB)',
+        excerpt:
+          'Hak Milik adalah hak turun-temurun, terkuat, dan terpenuh yang hanya dapat dipunyai Warga Negara Indonesia (dan badan hukum tertentu). Hak Guna Bangunan (HGB) adalah hak mendirikan dan mempunyai bangunan atas tanah yang bukan miliknya sendiri dalam jangka waktu terbatas.',
+        explanation:
+          'Membedakan rumah atau kosan pribadi milik warga sekitar kampus (umumnya SHM) dengan gedung komersial atau ruko yang dimiliki perusahaan berbentuk PT (menggunakan HGB).',
+      },
+      {
+        code: 'Pasal 44 UUPA & PP No. 28/2020',
+        title: 'Hak Sewa untuk Bangunan & Pemanfaatan BMN',
+        excerpt:
+          'Pihak ketiga seperti pengelola kantin, koperasi, atau gerai ATM di atas lahan instansi pemerintah hanya memperoleh hak pakai/sewa pemanfaatan sementara berdasarkan perjanjian sewa BMN dengan jangka waktu tertentu.',
+        explanation:
+          'Hak sewa memberi kewenangan berusaha secara sah di dalam kampus tanpa pernah mengubah status kepemilikan tanah negara.',
+      },
+      {
+        code: 'Pasal 40–41 UU No. 41/2004',
+        title: 'Perlindungan Hukum Harta Benda Wakaf',
+        excerpt:
+          'Harta benda wakaf yang sudah diwakafkan dilarang dijadikan jaminan, disita, dihibahkan, dijual, diwariskan, ditukar, atau dialihkan dalam bentuk pengalihan hak lainnya—kecuali tukar-menukar (ruislag) untuk kepentingan umum dengan izin tertulis Menteri atas persetujuan BWI.',
+        explanation:
+          'Memisahkan secara tegas antara aset negara (BMN) yang dikelola instansi pemerintah dengan tanah wakaf yang kepemilikan pribadinya telah putus dan dikelola oleh Nazhir untuk kemaslahatan umat.',
+      },
+    ],
+    analysisSections: [
+      {
+        id: 'hak-pakai-bmn-vs-shm',
+        heading: '1. Mengapa Kampus Negeri Berstatus Hak Pakai BMN, Bukan SHM?',
+        paragraphs: [
+          'Menurut Pasal 21 UUPA, pada prinsipnya hanya Warga Negara Indonesia (perorangan) yang dapat mempunyai Hak Milik (SHM). Instansi pemerintah pusat seperti kementerian dan perguruan tinggi negeri tidak memegang SHM, melainkan Hak Pakai selama dipergunakan atas tanah negara.',
+          'Karena tercatat sebagai Barang Milik Negara (BMN) sesuai PP No. 27 Tahun 2014 jo. PP No. 28 Tahun 2020, setiap pemanfaatan, sewa, maupun perubahan status lahan kampus tunduk pada pengawasan ketat Kementerian Keuangan dan tidak boleh dikuasai pribadi.',
+        ],
+        bullets: [
+          {
+            label: 'Pos 1 · FASYA (Hak Pakai Instansi Pemerintah)',
+            detail: 'Berlaku tanpa batas waktu selama digunakan untuk tugas penyelenggaraan pendidikan negeri; bukan objek jual beli bebas.',
+          },
+          {
+            label: 'Pos 2 · Sekitar FDKI (SHM Warga & HGB PT)',
+            detail: 'Rumah/kosan warga di luar pagar umumnya bersertifikat SHM (turun-temurun), sedangkan badan hukum swasta/PT memakai HGB berjangka waktu.',
+          },
+        ],
+      },
+      {
+        id: 'sewa-bmn-dan-wakaf',
+        heading: '2. Hak Sewa di Area Kampus vs Kekhususan Tanah Wakaf',
+        paragraphs: [
+          'Kehadiran kantin, gerai fotokopi, atau ATM di sekitar FEBI dan gedung kampus lainnya sering disalahpahami seolah penyewa menguasai lahan secara permanen. Secara agraria, hubungan hukumnya murni sewa/pemanfaatan sementara yang wajib disetorkan sebagai Penerimaan Negara Bukan Pajak (PNBP).',
+          'Sementara itu, mahasiswa Syariah juga perlu jeli membedakan aset negara (BMN) dengan tanah wakaf. Pada tanah wakaf (Pasal 49 ayat (3) UUPA jo. UU No. 41 Tahun 2004), hak milik wakif telah dilepaskan untuk kepentingan ibadah/sosial selamanya di bawah amanah Nazhir.',
+        ],
+        bullets: [
+          {
+            label: 'Pos 3 · FEBI (Sewa Pemanfaatan BMN)',
+            detail: 'Penyewa hanya punya hak operasional selama masa kontrak sewa; tanah dan bangunan tetap milik negara.',
+          },
+          {
+            label: 'Pos 4 · Rektorat (Prinsip Tanah Wakaf)',
+            detail: 'Tanah wakaf dilindungi Pasal 40 UU Wakaf: tidak dapat dijual, diwariskan, dihibahkan, disita, ataupun dijadikan agunan bank.',
+          },
+        ],
+        callout: {
+          title: 'Pengecualian Tukar-Menukar (Ruislag) Tanah Wakaf',
+          body: 'Berdasarkan Pasal 41 UU No. 41 Tahun 2004, tanah wakaf hanya dapat ditukar apabila digunakan untuk kepentingan umum sesuai RTRW, dengan izin tertulis Menteri Agama atas persetujuan Badan Wakaf Indonesia (BWI), serta harta penggantinya minimal bernilai dan bermanfaat sama.',
+        },
+      },
+    ],
+    practicalChecklist: [
+      {
+        number: '01',
+        title: 'Kenali Jenis Sertifikat Sebelum Transaksi',
+        detail: 'Selalu bedakan apakah sebidang tanah berstatus SHM, HGB, Hak Pakai, atau Sertifikat Tanah Wakaf sebelum membeli atau menyewa.',
+      },
+      {
+        number: '02',
+        title: 'Cek Subjek Hukum Pemegang Hak',
+        detail: 'Pastikan kesesuaian subjek hukumnya: SHM untuk WNI perorangan, HGB untuk WNI/badan hukum Indonesia, dan Hak Pakai BMN untuk instansi pemerintah.',
+      },
+      {
+        number: '03',
+        title: 'Pastikan Perjanjian Sewa Tertulis',
+        detail: 'Untuk usaha di atas lahan pihak lain atau BMN, pastikan masa sewa, ruang lingkup pemanfaatan, dan izin pengelola tercatat resmi.',
+      },
+      {
+        number: '04',
+        title: 'Verifikasi Akta Ikrar Wakaf (AIW)',
+        detail: 'Tanah masjid/pesantren yang diwakafkan wajib dibuatkan AIW di hadapan PPAIW dan didaftarkan ke BPN agar terlindungi dari sengketa ahli waris.',
+      },
+    ],
+    keyTakeaway:
+      'Satu rute jalan kaki dari FASYA hingga Rektorat memperlihatkan empat rezim Hukum Agraria yang berbeda: Hak Pakai BMN (aset pendidikan negara), SHM/HGB (warga & badan hukum), Hak Sewa (tenant sementara), dan Tanah Wakaf (dilindungi Pasal 40 UU Wakaf dan dikelola Nazhir).',
+    discussionPrompt:
+      'Setelah keliling 4 gedung membahas Hukum Agraria, menurutmu mata kuliah apa lagi yang paling seru buat rute jalan kaki berikutnya—Hukum Perkawinan Islam, Kewarisan, atau Kewenangan Pengadilan Agama?',
+    references: [
+      'Undang-Undang Nomor 5 Tahun 1960 tentang Peraturan Dasar Pokok-Pokok Agraria (UUPA), Pasal 2, 16, 20, 35, 41, 44, dan 49.',
+      'Peraturan Pemerintah Nomor 18 Tahun 2021 tentang Hak Pengelolaan, Hak Atas Tanah, Satuan Rumah Susun, dan Pendaftaran Tanah.',
+      'Peraturan Pemerintah Nomor 27 Tahun 2014 jo. Peraturan Pemerintah Nomor 28 Tahun 2020 tentang Pengelolaan Barang Milik Negara/Daerah.',
+      'Undang-Undang Nomor 41 Tahun 2004 tentang Wakaf, Pasal 40 dan Pasal 41.',
+      'Naskah Episode 3 Hukum Agraria — Hukum Keluarga Kelas A 2025 UINSSC.',
     ],
   },
 ];
