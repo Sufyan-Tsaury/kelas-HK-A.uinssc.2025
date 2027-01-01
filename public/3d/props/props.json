@@ -54,24 +54,24 @@
     "id": "materi",
     "file": "kitab.glb",
     "name": "Bank Materi",
-    "nameEn": "Literatur & Kitab Hukum",
+    "nameEn": "Studi Kasus & Kitab Hukum",
     "category": "Arsip Akademik",
-    "blurb": "Kumpulan RPS, makalah kelompok, jurnal, serta rujukan utama Hukum Keluarga—mulai dari UU Perkawinan, Kompilasi Hukum Islam, hingga Hukum Perdata.",
-    "badge": "RPS · Makalah · Regulasi",
+    "blurb": "Kumpulan materi hukum terstruktur berbasis studi kasus sekitar kampus—memadukan bedah pasal, analisis fikih dan perdata, serta video ilustrasi ringan via YouTube.",
+    "badge": "Materi Teks · Video Studi Kasus",
     "ctaLabel": "Buka Bank Materi",
-    "url": "/portal#matakuliah",
+    "url": "/bank-materi",
     "details": [
       {
-        "label": "Regulasi Utama",
-        "value": "UU No. 1 Tahun 1974 jo. UU No. 16 Tahun 2019, KHI, & KUHPerdata"
+        "label": "Materi Studi Kasus",
+        "value": "Uraian duduk perkara, dasar pasal (PP, KUHPerdata, QS/Fikih), & checklist praktis"
       },
       {
-        "label": "Arsip Perkuliahan",
-        "value": "RPS dosen, slide presentasi, makalah kelompok, & catatan UTS/UAS"
+        "label": "Video Ilustrasi",
+        "value": "Seri Kopi Pasal & Pojok Fasya HK A 2025 diputar langsung lewat YouTube"
       },
       {
-        "label": "Referensi Ilmiah",
-        "value": "E-book fikih munakahat, hukum waris, peradilan agama, & jurnal"
+        "label": "Rujukan Tambahan",
+        "value": "Terhubung dengan repositori mata kuliah, RPS, dan berkas tugas kelas"
       }
     ]
   },

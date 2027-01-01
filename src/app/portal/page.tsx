@@ -335,12 +335,20 @@ export default function PortalPage() {
 
           {/* SECTION 2: MATA KULIAH & REPOSITORI */}
           <section id="matakuliah" className="scroll-mt-24">
-            <div className="flex flex-wrap items-end justify-between gap-2 mb-5">
+            <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
               <div>
                 <h2 className="font-display text-xl sm:text-2xl font-bold text-[#2C1A0E] tracking-tight mt-0.5">
                   Mata Kuliah & Berkas Tugas
                 </h2>
               </div>
+              <Link
+                href="/bank-materi"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FDF3E6] hover:bg-[#9A5B13] text-[#9A5B13] hover:text-white border border-[#EAD6BE] text-xs font-bold transition-colors"
+              >
+                <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Bank Materi Studi Kasus</span>
+                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
 
             <div className="sscasn-card p-6 sm:p-8">

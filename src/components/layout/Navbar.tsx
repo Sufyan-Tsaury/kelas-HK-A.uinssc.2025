@@ -37,7 +37,7 @@ type NavItem =
 const NAV_ITEMS: NavItem[] = [
   { id: 'beranda', label: 'Beranda', kind: 'section' },
   { id: 'jadwal', label: 'Jadwal', kind: 'section' },
-  { id: 'matakuliah', label: 'Materi', kind: 'section' },
+  { id: 'bank-materi', label: 'Bank Materi', kind: 'route', href: '/bank-materi' },
   { id: 'pengumuman', label: 'Pengumuman', kind: 'route', href: '/pengumuman' },
   { id: 'struktur', label: 'Struktur', kind: 'route', href: '/struktur-kelas' },
   { id: 'ruang-3d', label: 'Ruang 3D', kind: 'route', href: '/' },
@@ -289,7 +289,7 @@ export default function Navbar() {
 
   const getActiveBottomIndex = () => {
     if (pathname?.startsWith('/pengumuman')) return 3;
-    if (pathname?.startsWith('/mata-kuliah')) return 2;
+    if (pathname?.startsWith('/bank-materi') || pathname?.startsWith('/mata-kuliah')) return 2;
     if (pathname?.startsWith('/pj') || pathname?.startsWith('/admin') || pathname?.startsWith('/mahasiswa')) {
       return 4;
     }
@@ -320,7 +320,10 @@ export default function Navbar() {
       key: 'materi',
       label: 'Materi',
       icon: BookOpen,
-      onClick: () => scrollToSection('matakuliah'),
+      onClick: () => {
+        setIsMobileMenuOpen(false);
+        router.push('/bank-materi');
+      },
     },
     {
       key: 'pengumuman',
@@ -722,7 +725,7 @@ export default function Navbar() {
                         ? Home
                         : item.id === 'jadwal' || item.id === 'jadwal-seminggu'
                         ? CalendarDays
-                        : item.id === 'matakuliah'
+                        : item.id === 'matakuliah' || item.id === 'bank-materi'
                         ? BookOpen
                         : item.id === 'pengumuman'
                         ? Bell

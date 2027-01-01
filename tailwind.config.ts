@@ -44,7 +44,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-jakarta)", "Plus Jakarta Sans", "system-ui", "-apple-system", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
+        serif: ["var(--font-bitter)", "Bitter", "Georgia", "serif"],
       },
       boxShadow: {
         "sscasn-card": "0 4px 20px -2px rgba(44, 26, 14, 0.055), 0 1px 3px 0 rgba(44, 26, 14, 0.03)",
