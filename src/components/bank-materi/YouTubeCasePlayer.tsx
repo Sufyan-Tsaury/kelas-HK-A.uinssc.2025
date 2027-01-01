@@ -130,18 +130,20 @@ export default function YouTubeCasePlayer({
                 </span>
               </div>
 
-              {/* Tombol Play Tengah */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
-                {activeVideoId ? (
-                  <button
-                    type="button"
-                    onClick={() => handlePlayFrom(startSeconds)}
-                    aria-label={`Putar video ${title} dari YouTube`}
-                    className="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full bg-[#D49A3A] hover:bg-[#E4AC4B] text-[#1E1107] flex items-center justify-center shadow-[0_12px_32px_rgba(0,0,0,0.45)] ring-4 ring-amber-200/30 transition-all duration-200 group-hover:scale-105 active:scale-95"
-                  >
+              {/* Tombol Play Tengah (seluruh area poster dapat diklik saat ID YouTube siap) */}
+              {activeVideoId ? (
+                <button
+                  type="button"
+                  onClick={() => handlePlayFrom(startSeconds)}
+                  aria-label={`Putar video ${title} dari YouTube`}
+                  className="absolute inset-0 z-10 w-full h-full flex items-center justify-center p-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300"
+                >
+                  <span className="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full bg-[#D49A3A] group-hover:bg-[#E4AC4B] text-[#1E1107] flex items-center justify-center shadow-[0_12px_32px_rgba(0,0,0,0.45)] ring-4 ring-amber-200/30 transition-all duration-200 group-hover:scale-105 active:scale-95">
                     <Play className="w-7 h-7 fill-current ml-1" aria-hidden="true" />
-                  </button>
-                ) : (
+                  </span>
+                </button>
+              ) : (
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
                   <div className="max-w-[240px] rounded-2xl bg-[#1A1008]/88 backdrop-blur-md border border-amber-300/30 p-4 text-center shadow-xl">
                     <div className="w-11 h-11 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-300 flex items-center justify-center mx-auto mb-2.5">
                       <Youtube className="w-5 h-5" aria-hidden="true" />
@@ -153,8 +155,8 @@ export default function YouTubeCasePlayer({
                       Upload video ke YouTube (Unlisted/Public), lalu pasang ID-nya agar dapat diputar langsung di sini.
                     </p>
                   </div>
-                )}
-              </div>
+                </div>
+              )}
 
               {/* Caption Bawah */}
               <div className="absolute bottom-3 inset-x-3 flex items-end justify-between gap-2">

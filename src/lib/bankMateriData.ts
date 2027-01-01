@@ -137,8 +137,8 @@ export const BANK_MATERI_EPISODES: BankMateriEpisode[] = [
     publishedAt: '30 Desember 2026',
     video: {
       provider: 'youtube',
-      // TODO: Tempel ID atau URL YouTube Unlisted/Public untuk HK_A_2025_Ep1_Waralaba_UIN_Cirebon_HD.mp4 di sini
-      youtubeUrlOrId: '',
+      // Tautan YouTube Episode 1 — Waralaba dalam Hukum Bisnis Islam
+      youtubeUrlOrId: 'https://youtube.com/shorts/Wkm6LLlvmBo',
       aspect: '9:16',
       posterUrl: '/images/bank-materi/ep1-poster.jpg',
       secondaryVisualUrl: '/images/bank-materi/ep1-host.jpg',
@@ -301,8 +301,8 @@ export const BANK_MATERI_EPISODES: BankMateriEpisode[] = [
     publishedAt: '1 Januari 2027',
     video: {
       provider: 'youtube',
-      // TODO: Tempel ID atau URL YouTube Unlisted/Public untuk HK_A_2025_Ep2_Hukum_Perdata_Ayam_Warga.mp4 di sini
-      youtubeUrlOrId: '',
+      // Tautan YouTube Episode 2 — Hukum Perdata Ayam Warga (Pasal 1368 KUHPerdata)
+      youtubeUrlOrId: 'https://youtube.com/shorts/vKEAgQVfCv0',
       aspect: '9:16',
       posterUrl: '/images/bank-materi/ep2-poster.jpg',
       secondaryVisualUrl: '/images/bank-materi/ep2-scene.jpg',
